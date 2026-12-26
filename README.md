@@ -13,9 +13,11 @@ Mọi số là số đo thật, không chỉnh cho khớp. Cột "container" là
 | Hình 14c, 30 / 60 / 90 data product | 30,7 / 129,5 / 307,8 s | 20,9 / 94,6 / 203,4 s | 36,4 / 155,2 / 361,1 s |
 | Hình 14c, số phép toán khớp | | | 100/100 điểm |
 | Cỡ dữ liệu mà RDFValidator và framework hỏng | 687.104 và 43.974.656 dòng | trùng | |
+| Framework nhanh hơn RDFValidator, 343.552 dòng | 1.782 lần | 1.436 lần | 1.069 lần |
+| Hình 14a, planner mỗi policy | 526 đến 616 ms | 271 đến 316 ms | 537 đến 642 ms |
 | **Hình 13a, P2 trên DP1** | **false** | **true (không khớp)** | **true (không khớp)** |
 
-Kết luận và xu hướng khớp với bài báo, trừ Hình 13a. Số giây khác nhau, và chỉ giải thích được một phần: một phần do bản Python (đã kiểm chứng), phần còn lại hợp với việc khác máy nhưng không thử trực tiếp được. Bảng đầy đủ các chỗ lệch, nguyên nhân và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
+Kết luận và xu hướng khớp với bài báo, trừ Hình 13a. Số giây khác nhau, và chỉ giải thích được một phần: một phần do bản Python (đã kiểm chứng), phần còn lại hợp với việc khác máy nhưng không thử trực tiếp được. Khi đo xen kẽ mọi phần trong cùng một buổi, sáu tỉ lệ giữa các phần bằng 0,84 đến 1,17 lần bài báo; riêng tỉ lệ 1.782 lần thì vẫn chỉ đạt khoảng 1.400. Bảng đầy đủ các chỗ lệch, nguyên nhân và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
 
 Phần mở rộng và các giới hạn của nó nằm trong [extension/README.md](extension/README.md).
 
@@ -37,9 +39,11 @@ Chạy đầy đủ dễ nhất là trên Kaggle: mở [reproduction_kaggle.ipyn
 | Hình 14b | `e3_framework_vs_rdf.py`; script gốc của tác giả: `e8_authors_scripts.sh`, `e12_authors_python.sh` |
 | Hình 14c | `e4_ecosystem.py` |
 | Tìm nguyên nhân lệch số giây | `e10_cause_probe.py`, `e11_build_python.sh`, `e13_cause_table.py`, `e15_one_machine_factor.py` |
+| Số chính xác của Hình 14a, và các phiên bản mã | `e16_digitize_fig14a.py`, `e17_policy_times_versions.py` |
+| Đo xen kẽ trong cùng một buổi | `e18_interleaved.sh`, `e19_ratios_between_workloads.py`, `e20_headline_interleaved.sh` |
 | Bổ sung, không có trong bài báo: GPU | `e5_gpu.py` |
 
-Các script `.sh` dùng thư mục `work/`, đổi được bằng biến `REPRO_BASE`. `e8` và `e12` cần chạy `e7_prepare_history.sh` trước. `e12` còn cần bản Python dựng bằng `e11_build_python.sh`, với mã nguồn CPython 3.11.9 giải nén sẵn vào `work/fpy/cpython-3.11.9`, và hai môi trường `flatpak`, `flatpakml` tạo từ bản Python đó. `setup.sh` không tự làm bước này.
+Các script `.sh` dùng thư mục `work/`, đổi được bằng biến `REPRO_BASE`. `e8`, `e12` và `e17` cần chạy `e7_prepare_history.sh` trước. `e12`, `e18` và `e20` còn cần bản Python dựng bằng `e11_build_python.sh`, với mã nguồn CPython 3.11.9 giải nén sẵn vào `work/fpy/cpython-3.11.9`, và hai môi trường `flatpak`, `flatpakml` tạo từ bản Python đó. `setup.sh` không tự làm bước này.
 
 ## Cấu trúc
 - `reproduction/`: script, notebook, số liệu thô (`results/`) và kết quả các lần chạy Kaggle (`kaggle/`).

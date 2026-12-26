@@ -18,6 +18,8 @@ run hinh_14c               "$B/main/bin/python" e4_ecosystem.py 0 10 nov2024
 cp -r "$ROOT/reproduction" "$C/reproduction_copy"
 run bang_nguyen_nhan       "$B/main/bin/python" e13_cause_table.py "$C/reproduction_copy" "$B/repo"
 run mot_he_so_may          "$B/main/bin/python" e15_one_machine_factor.py "$C/reproduction_copy" "$B/repo"
+run doc_so_hinh_14a        "$B/main/bin/python" e16_digitize_fig14a.py "$B/repo/Connector/ValidationFramework/experiments/policy_times/policy_times.png" "$C/fig14a.csv"
+run ti_le_cung_buoi        "$B/main/bin/python" e19_ratios_between_workloads.py "$C/reproduction_copy" "$B/repo"
 ) &
 (
 cd "$ROOT/extension/src"; export PY=$B/ext/bin/python
