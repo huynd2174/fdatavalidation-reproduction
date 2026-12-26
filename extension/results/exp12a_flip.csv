@@ -1,0 +1,801 @@
+data,parties,rows,report_eps,mechanism,policy,kind,group,wrong_pct
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,đủ chol >= 90%,nonnull_pct,có khoảng cách,23.5
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,33.5
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,đủ thalch >= 90%,nonnull_pct,có khoảng cách,30.0
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,cấm trestbps <= 0,rows,lật bởi 1 người,6.25
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,cấm age < 18,rows,lật bởi 1 người,92.0
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,96.75
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,97.5
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,4.75
+UCI,4,920,0.5,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,32.25
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),đủ chol >= 90%,nonnull_pct,có khoảng cách,24.0
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,35.25
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),đủ thalch >= 90%,nonnull_pct,có khoảng cách,34.0
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),cấm chol <= 0,rows,lật bởi 1 người,1.0
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),cấm trestbps <= 0,rows,lật bởi 1 người,74.75
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),cấm age < 18,rows,lật bởi 1 người,28.0
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,3.5
+UCI,4,920,0.5,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,34.0
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô",đủ chol >= 90%,nonnull_pct,có khoảng cách,20.0
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,32.0
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô",đủ thalch >= 90%,nonnull_pct,có khoảng cách,30.0
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô",cấm trestbps <= 0,rows,lật bởi 1 người,11.0
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô",cấm age < 18,rows,lật bởi 1 người,92.5
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,45.75
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.75
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,2.0
+UCI,4,920,0.5,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,19.5
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ chol >= 90%,nonnull_pct,có khoảng cách,22.25
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,34.25
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ thalch >= 90%,nonnull_pct,có khoảng cách,32.25
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chol <= 0,rows,lật bởi 1 người,1.0
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm trestbps <= 0,rows,lật bởi 1 người,49.75
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm age < 18,rows,lật bởi 1 người,52.0
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,58.25
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,6.25
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,2.0
+UCI,4,920,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,10.75
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P",đủ chol >= 90%,nonnull_pct,có khoảng cách,4.75
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,21.0
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P",đủ thalch >= 90%,nonnull_pct,có khoảng cách,17.5
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P",cấm trestbps <= 0,rows,lật bởi 1 người,50.25
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P",cấm age < 18,rows,lật bởi 1 người,48.5
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,30.25
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.5
+UCI,4,920,0.5,"D1. DSV+ bản cũ, h = P",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,5.0
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ chol >= 90%,nonnull_pct,có khoảng cách,9.75
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,21.75
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ thalch >= 90%,nonnull_pct,có khoảng cách,17.5
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm trestbps <= 0,rows,lật bởi 1 người,54.5
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm age < 18,rows,lật bởi 1 người,53.75
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,38.75
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.25
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.25
+UCI,4,920,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,7.0
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,21.0
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,36.25
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,33.0
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,1.0
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,51.25
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,49.25
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,97.25
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,44.0
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,65.25
+UCI,4,920,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,57.0
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,4.5
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,18.5
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,13.25
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,47.25
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,50.75
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,68.0
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,12.75
+UCI,4,920,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,8.5
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,đủ chol >= 90%,nonnull_pct,có khoảng cách,8.5
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,24.5
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,đủ thalch >= 90%,nonnull_pct,có khoảng cách,21.25
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,cấm trestbps <= 0,rows,lật bởi 1 người,6.0
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,cấm age < 18,rows,lật bởi 1 người,93.75
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,91.5
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,91.75
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,3.25
+UCI,4,920,1.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,32.75
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),đủ chol >= 90%,nonnull_pct,có khoảng cách,8.75
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,21.0
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),đủ thalch >= 90%,nonnull_pct,có khoảng cách,20.75
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),cấm trestbps <= 0,rows,lật bởi 1 người,96.0
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),cấm age < 18,rows,lật bởi 1 người,3.0
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,4.5
+UCI,4,920,1.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,32.5
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ chol >= 90%,nonnull_pct,có khoảng cách,12.75
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,23.25
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ thalch >= 90%,nonnull_pct,có khoảng cách,19.25
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm trestbps <= 0,rows,lật bởi 1 người,4.75
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm age < 18,rows,lật bởi 1 người,94.5
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,29.75
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.25
+UCI,4,920,1.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,3.5
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ chol >= 90%,nonnull_pct,có khoảng cách,7.25
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,21.5
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ thalch >= 90%,nonnull_pct,có khoảng cách,18.75
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm trestbps <= 0,rows,lật bởi 1 người,47.75
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm age < 18,rows,lật bởi 1 người,52.5
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,41.75
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.75
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,1.25
+UCI,4,920,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,4.75
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P",đủ chol >= 90%,nonnull_pct,có khoảng cách,1.0
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,4.75
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P",đủ thalch >= 90%,nonnull_pct,có khoảng cách,6.0
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P",cấm trestbps <= 0,rows,lật bởi 1 người,51.5
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P",cấm age < 18,rows,lật bởi 1 người,44.5
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,9.25
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,1.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.5
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ chol >= 90%,nonnull_pct,có khoảng cách,1.5
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,7.5
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ thalch >= 90%,nonnull_pct,có khoảng cách,4.75
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm trestbps <= 0,rows,lật bởi 1 người,39.75
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm age < 18,rows,lật bởi 1 người,51.25
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,17.0
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.25
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,7.0
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,22.75
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,20.25
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,49.0
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,42.75
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,98.25
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,7.0
+UCI,4,920,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,3.75
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.5
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,6.0
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,3.0
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,51.75
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,51.25
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.25
+UCI,4,920,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.25
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.25
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,7.0
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,đủ thalch >= 90%,nonnull_pct,có khoảng cách,6.25
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,cấm trestbps <= 0,rows,lật bởi 1 người,6.75
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,cấm age < 18,rows,lật bởi 1 người,94.5
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,90.0
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,84.25
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,4.0
+UCI,4,920,2.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,35.0
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),đủ chol >= 90%,nonnull_pct,có khoảng cách,0.75
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,6.5
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),đủ thalch >= 90%,nonnull_pct,có khoảng cách,3.5
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),cấm trestbps <= 0,rows,lật bởi 1 người,100.0
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),cấm age < 18,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,2.75
+UCI,4,920,2.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,30.0
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ chol >= 90%,nonnull_pct,có khoảng cách,0.25
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,7.25
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ thalch >= 90%,nonnull_pct,có khoảng cách,4.25
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm trestbps <= 0,rows,lật bởi 1 người,6.25
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm age < 18,rows,lật bởi 1 người,92.0
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,4.5
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,2.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.25
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ chol >= 90%,nonnull_pct,có khoảng cách,1.0
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,6.75
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ thalch >= 90%,nonnull_pct,có khoảng cách,4.0
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm trestbps <= 0,rows,lật bởi 1 người,50.25
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm age < 18,rows,lật bởi 1 người,51.25
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,20.25
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.25
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P",đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P",đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P",cấm trestbps <= 0,rows,lật bởi 1 người,48.75
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P",cấm age < 18,rows,lật bởi 1 người,46.5
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,2.25
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,2.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.5
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.75
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm trestbps <= 0,rows,lật bởi 1 người,45.5
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm age < 18,rows,lật bởi 1 người,46.0
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,4.75
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.75
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,5.5
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,4.75
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,48.75
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,44.5
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.5
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,1.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,45.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,45.5
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,1.0
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.75
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,cấm trestbps <= 0,rows,lật bởi 1 người,8.5
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,cấm age < 18,rows,lật bởi 1 người,90.75
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,82.5
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,78.75
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,1.5
+UCI,4,920,3.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,33.75
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,1.75
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.5
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),cấm trestbps <= 0,rows,lật bởi 1 người,100.0
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),cấm age < 18,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,1.75
+UCI,4,920,3.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,26.5
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,1.75
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.75
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm trestbps <= 0,rows,lật bởi 1 người,6.75
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm age < 18,rows,lật bởi 1 người,93.5
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,1.5
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,3.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.5
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ thalch >= 90%,nonnull_pct,có khoảng cách,1.0
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm trestbps <= 0,rows,lật bởi 1 người,47.75
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm age < 18,rows,lật bởi 1 người,45.75
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,9.25
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P",đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.25
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P",đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P",cấm trestbps <= 0,rows,lật bởi 1 người,45.25
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P",cấm age < 18,rows,lật bởi 1 người,44.5
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,3.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm trestbps <= 0,rows,lật bởi 1 người,40.25
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm age < 18,rows,lật bởi 1 người,45.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,2.25
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,2.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,1.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,49.75
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,48.5
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,45.5
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,47.5
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,cấm trestbps <= 0,rows,lật bởi 1 người,7.0
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,cấm age < 18,rows,lật bởi 1 người,78.75
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,58.75
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,47.0
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.25
+UCI,4,920,10.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,9.25
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),cấm trestbps <= 0,rows,lật bởi 1 người,100.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),cấm age < 18,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.75
+UCI,4,920,10.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,5.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm trestbps <= 0,rows,lật bởi 1 người,7.75
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm age < 18,rows,lật bởi 1 người,84.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,10.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm trestbps <= 0,rows,lật bởi 1 người,43.25
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm age < 18,rows,lật bởi 1 người,43.75
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.25
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P",đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P",đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P",đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P",cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P",cấm trestbps <= 0,rows,lật bởi 1 người,27.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P",cấm age < 18,rows,lật bởi 1 người,32.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,10.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm trestbps <= 0,rows,lật bởi 1 người,34.75
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm age < 18,rows,lật bởi 1 người,33.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,44.25
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,45.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ chol >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ trestbps >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ thalch >= 90%,nonnull_pct,có khoảng cách,0.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chol <= 0,rows,lật bởi 1 người,0.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm trestbps <= 0,rows,lật bởi 1 người,27.75
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm age < 18,rows,lật bởi 1 người,31.5
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cp) >= 5",KAnonymity,lật bởi 1 người,100.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ bệnh theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+UCI,4,920,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán bệnh từ cp <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,98.25
+Mexico,32,8830345,0.5,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),cấm chết trước khi nhập viện,rows,lật bởi 1 người,7.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),cấm nam mang thai,rows,lật bởi 1 người,88.75
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,97.25
+Mexico,32,8830345,0.5,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô",cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,99.5
+Mexico,32,8830345,0.5,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chết trước khi nhập viện,rows,lật bởi 1 người,32.75
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm nam mang thai,rows,lật bởi 1 người,50.25
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,12.0
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,1.75
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,43.0
+Mexico,32,8830345,0.5,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P",cấm chết trước khi nhập viện,rows,lật bởi 1 người,3.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P",cấm nam mang thai,rows,lật bởi 1 người,51.5
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,73.5
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,47.0
+Mexico,32,8830345,0.5,"D1. DSV+ bản cũ, h = P",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chết trước khi nhập viện,rows,lật bởi 1 người,3.25
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm nam mang thai,rows,lật bởi 1 người,51.75
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,61.5
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,43.5
+Mexico,32,8830345,0.5,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,31.75
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,51.5
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,1.5
+Mexico,32,8830345,0.5,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,3.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,48.25
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,0.25
+Mexico,32,8830345,0.5,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,99.5
+Mexico,32,8830345,1.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),cấm chết trước khi nhập viện,rows,lật bởi 1 người,67.75
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),cấm nam mang thai,rows,lật bởi 1 người,24.75
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,97.25
+Mexico,32,8830345,1.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,99.25
+Mexico,32,8830345,1.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chết trước khi nhập viện,rows,lật bởi 1 người,21.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm nam mang thai,rows,lật bởi 1 người,46.25
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,27.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,46.75
+Mexico,32,8830345,1.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P",cấm nam mang thai,rows,lật bởi 1 người,49.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,88.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,39.25
+Mexico,32,8830345,1.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.75
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm nam mang thai,rows,lật bởi 1 người,48.25
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,84.5
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,42.0
+Mexico,32,8830345,1.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,20.5
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,45.25
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,0.0
+Mexico,32,8830345,1.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,48.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,1.25
+Mexico,32,8830345,1.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,98.75
+Mexico,32,8830345,2.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),cấm chết trước khi nhập viện,rows,lật bởi 1 người,97.25
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),cấm nam mang thai,rows,lật bởi 1 người,0.5
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,93.75
+Mexico,32,8830345,2.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,99.0
+Mexico,32,8830345,2.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chết trước khi nhập viện,rows,lật bởi 1 người,6.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm nam mang thai,rows,lật bởi 1 người,46.75
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,43.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,46.5
+Mexico,32,8830345,2.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P",cấm nam mang thai,rows,lật bởi 1 người,47.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,97.25
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,44.0
+Mexico,32,8830345,2.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm nam mang thai,rows,lật bởi 1 người,47.5
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,96.25
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,40.5
+Mexico,32,8830345,2.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,3.25
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,47.75
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,0.5
+Mexico,32,8830345,2.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,47.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,0.5
+Mexico,32,8830345,2.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,98.75
+Mexico,32,8830345,3.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),cấm chết trước khi nhập viện,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),cấm nam mang thai,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,92.25
+Mexico,32,8830345,3.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,99.75
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,98.5
+Mexico,32,8830345,3.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chết trước khi nhập viện,rows,lật bởi 1 người,1.5
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm nam mang thai,rows,lật bởi 1 người,49.25
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,48.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,42.0
+Mexico,32,8830345,3.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P",cấm nam mang thai,rows,lật bởi 1 người,42.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,99.75
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,39.75
+Mexico,32,8830345,3.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm nam mang thai,rows,lật bởi 1 người,41.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,99.25
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,40.25
+Mexico,32,8830345,3.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,1.5
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,52.5
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,0.75
+Mexico,32,8830345,3.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,46.5
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,1.25
+Mexico,32,8830345,3.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,98.5
+Mexico,32,8830345,10.0,B1. nhiễu tại chỗ như mã của bài B,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),cấm chết trước khi nhập viện,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),cấm nam mang thai,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,18.25
+Mexico,32,8830345,10.0,B2. B1 + xoá số < 50 (mặc định),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô",cấm nam mang thai,rows,lật bởi 1 người,100.0
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.25
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,86.75
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,99.5
+Mexico,32,8830345,10.0,"B3. nhiễu tại chỗ, không chia theo ô",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),cấm nam mang thai,rows,lật bởi 1 người,45.25
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,93.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,44.0
+Mexico,32,8830345,10.0,B4. B3 và không chặn dưới 0 (có lợi nhất),lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P",đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P",đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P",đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P",cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P",cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P",cấm nam mang thai,rows,lật bởi 1 người,29.25
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,99.75
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P","k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P","chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,31.5
+Mexico,32,8830345,10.0,"D1. DSV+ bản cũ, h = P",lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,cấm nam mang thai,rows,lật bởi 1 người,35.5
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,99.5
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,30.75
+Mexico,32,8830345,10.0,D2. DSV+ chịu được 1/4 số bên vắng hoặc thông đồng,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,46.25
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,0.5
+Mexico,32,8830345,10.0,B5. B4 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ INDIGENA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ NEUMONIA >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,đủ DIABETES >= 90%,nonnull_pct,có khoảng cách,0.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm EDAD > 120,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm chết trước khi nhập viện,rows,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,cấm nam mang thai,rows,lật bởi 1 người,33.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới) >= 5",KAnonymity,lật bởi 1 người,0.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"k-ẩn danh (tuổi, giới, cơ sở) >= 5",KAnonymity,lật bởi 1 người,100.0
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,"chênh tỉ lệ nhập viện theo giới <= 0,1",DemographicParity,có khoảng cách,1.25
+Mexico,32,8830345,10.0,D3. D1 + bỏ ô nhỏ hơn mức nhiễu,lợi thế đoán tử vong từ nhập viện <= 10 điểm,AttributeInferenceAdvantage,có khoảng cách,0.0

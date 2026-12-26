@@ -1,0 +1,100 @@
+{
+  "tp3_success": {
+    "original|0002DCM|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1v2": "0/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p5": "13/20",
+    "original|modelpkl|p4": "20/20",
+    "patched|0002DCM|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1v2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p5": "20/20",
+    "patched|modelpkl|p4": "20/20"
+  },
+  "fig14a_original_median_ms": {
+    "Privacy": {
+      "planner_ms": 641.7693,
+      "translator_ms": 0.0396
+    },
+    "Statistical Properties": {
+      "planner_ms": 548.3427,
+      "translator_ms": 0.0401
+    },
+    "Schema Validation": {
+      "planner_ms": 537.5527,
+      "translator_ms": 0.0395
+    },
+    "Fairness": {
+      "planner_ms": 556.532,
+      "translator_ms": 0.0393
+    },
+    "Data Consistency": {
+      "planner_ms": 581.9439,
+      "translator_ms": 0.0401
+    }
+  },
+  "fig14a_corrected_median_ms": {
+    "Privacy": {
+      "planner_ms": 508.52,
+      "translator_ms": 80.43,
+      "udf_ms": 98.98
+    },
+    "Statistical Properties": {
+      "planner_ms": 511.81,
+      "translator_ms": 61.68,
+      "udf_ms": 33.29
+    },
+    "Schema Validation": {
+      "planner_ms": 516.25,
+      "translator_ms": 40.19,
+      "udf_ms": 32.73
+    },
+    "Fairness": {
+      "planner_ms": 509.3,
+      "translator_ms": 84.61,
+      "udf_ms": 332.07
+    },
+    "Data Consistency": {
+      "planner_ms": 778.53,
+      "translator_ms": 74.49,
+      "udf_ms": 33.64
+    }
+  },
+  "fig14b": {
+    "rdfvalidator_rows": 343552,
+    "rdfvalidator_s": 731.2928681373596,
+    "shacl_share": 0.6805714396595772,
+    "framework_s_same_rows": 0.6841487884521484,
+    "framework_max_rows": 21987328,
+    "framework_max_s": 44.265955686569214,
+    "loglog_slope_rdfvalidator_ours": 1.020070779513157,
+    "loglog_slope_rdfvalidator_paper": 1.0177126908036949,
+    "focus_nodes_published_shape": 0,
+    "fixed_no_inference_s": 250.5062758922577,
+    "failures": []
+  },
+  "fig14c": {
+    "points": 100,
+    "operations_all_match": true,
+    "median_time_ratio": 3.4661943274905096,
+    "30_products": {
+      "operations": 180,
+      "ours_s": 87.41438722610474,
+      "paper_s": 30.681531190872192
+    },
+    "90_products": {
+      "operations": 1620,
+      "ours_s": 1158.5237929821014,
+      "paper_s": 307.8103413581848
+    },
+    "100_products": {
+      "operations": 2000,
+      "ours_s": 1525.1225407123566,
+      "paper_s": 386.25659918785095
+    }
+  }
+}

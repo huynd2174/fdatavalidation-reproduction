@@ -1,0 +1,11 @@
+policy,union_value,union,sites_pass,sites,and_of_sites,differs
+đủ INDIGENA >= 90%,91.93,True,28,32,False,True
+đủ NEUMONIA >= 90%,98.62,True,31,32,False,True
+đủ DIABETES >= 90%,99.34,True,32,32,True,False
+cấm EDAD > 120,3641.0,False,20,32,False,False
+cấm chết trước khi nhập viện,74.0,False,10,32,False,False
+cấm nam mang thai,0.0,True,32,32,True,False
+"k-ẩn danh (tuổi, giới) >= 5",93.0,True,4,32,False,True
+"k-ẩn danh (tuổi, giới, cơ sở) >= 5",1.0,False,0,32,False,False
+"chênh tỉ lệ nhập viện theo giới <= 0,1",0.0188,True,32,32,True,False
+lợi thế đoán tử vong từ nhập viện <= 10 điểm,0.0,True,32,32,True,False

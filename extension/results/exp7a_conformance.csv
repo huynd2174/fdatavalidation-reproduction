@@ -1,0 +1,19 @@
+policy,tool,valid_before,valid_after,conflicts_after,message_before,same_plan
+p1,0.1.0 (bản của bài),True,True,0,Target should be a Asset or AssetCollection.,True
+p1v2,0.1.0 (bản của bài),False,True,0,Target should be a Asset or AssetCollection.; A collection with refinement must have one source.,True
+p2,0.1.0 (bản của bài),False,True,0,A Rule must have one action.; Target should be a Asset or AssetCollection.; The constraint leftOperand should be part of the ODRL vocabulary or typed as odrl:LeftOperand.,True
+p3,0.1.0 (bản của bài),False,True,0,"Policies must have at least one permission, obligation or prohibition.; A Rule must have one action.; Target should be a Asset or AssetCollection.",True
+p4,0.1.0 (bản của bài),False,True,0,A Rule must have one action.; Target should be a Asset or AssetCollection.; The constraint leftOperand should be part of the ODRL vocabulary or typed as odrl:LeftOperand.,True
+p5,0.1.0 (bản của bài),False,True,0,A Rule must have one action.; Target should be a Asset or AssetCollection.; The constraint leftOperand should be part of the ODRL vocabulary or typed as odrl:LeftOperand.,True
+p1,0.2.0,False,True,0,"Policies must have at least one permission, obligation or prohibition.; Target should be a Asset or AssetCollection.",True
+p1v2,0.2.0,False,True,0,"Policies must have at least one permission, obligation or prohibition.; Target should be a Asset or AssetCollection.; A collection with refinement must have one source.",True
+p2,0.2.0,False,True,0,No valid policy provided,True
+p3,0.2.0,False,True,0,"Policies must have at least one permission, obligation or prohibition.; A Rule must have one action.; Target should be a Asset or AssetCollection.",True
+p4,0.2.0,False,True,0,No valid policy provided,True
+p5,0.2.0,False,True,0,"Value is not in http://www.w3.org/ns/odrl/2/Policy, http://www.w3.org/ns/odrl/2/Agreement, http://www.w3.org/ns/odrl/2/Assertion, http://www.w3.org/ns/odrl/2/Offer, http://www.w3.org/ns/odrl/2/Privacy",True
+p1,GitHub 985389c,False,True,0,"Policies must be identified by an IRI.; Policies must have at least one permission, obligation or prohibition.; Target should be a Asset or AssetCollection.",True
+p1v2,GitHub 985389c,False,True,0,"Policies must be identified by an IRI.; Policies must have at least one permission, obligation or prohibition.; Target should be a Asset or AssetCollection.",True
+p2,GitHub 985389c,False,True,0,No valid policy provided,True
+p3,GitHub 985389c,False,True,0,"Policies must be identified by an IRI.; Policies must have at least one permission, obligation or prohibition.; A Rule must have one action.",True
+p4,GitHub 985389c,False,True,0,No valid policy provided,True
+p5,GitHub 985389c,False,True,0,"The policy type must be an ODRL policy class, or a subclass of odrl:Policy defined in a loaded profile.; A Rule must have one action.; Target should be a Asset or AssetCollection.",True

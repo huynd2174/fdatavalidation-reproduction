@@ -1,0 +1,10 @@
+policy,result,measured,violating_rows
+ai,true,4.619970193740685,
+c60,true,,
+fd,true,0.0,
+k5,false,1.0,
+p1,false,,1 2 3 4 5
+p2,true,,
+p3,true,,
+p5,false,,1 2 3 4 5
+uq,true,100.0,

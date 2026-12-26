@@ -1,0 +1,19 @@
+{
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-a473065e-c19d-2c23-1af2-56203f681c47)\nGPU 1: Tesla T4 (UUID: GPU-6a22c459-0e72-7d4d-c19b-68115597a8cd)",
+ "python": "3.11.18",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+ "cores": 4,
+ "ram_GiB": 31.3,
+ "libs": {
+  "pandas": "2.2.2",
+  "numpy": "2.1.0",
+  "rdflib": "7.0.0",
+  "pyparsing": "3.1.4",
+  "pyshacl": "0.25.0",
+  "duckdb": "2.0.1",
+  "pandera": "0.37.1",
+  "great_expectations": "1.25.0",
+  "cudf-cu12": null
+ },
+ "repo_commit": "9b88655"
+}

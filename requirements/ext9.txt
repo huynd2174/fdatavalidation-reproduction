@@ -1,0 +1,15 @@
+# TN9a: đối chiếu với thư viện độc lập. fairlearn 0.16.0 và scikit-learn 1.10.0 cần Python 3.12 trở lên;
+# pycanon 1.3.7 tự ghim phiên bản pandas, numpy và scipy riêng, nên không ghim ở đây.
+rdflib==7.0.0
+owlrl==6.0.2
+pyshacl==0.25.0
+pyparsing==3.1.4
+matplotlib
+Jinja2==3.1.4
+autopep8==2.3.1
+psutil==6.0.0
+pydicom==2.4.4
+duckdb==2.0.1
+fairlearn==0.16.0
+pycanon==1.3.7
+scikit-learn==1.10.0

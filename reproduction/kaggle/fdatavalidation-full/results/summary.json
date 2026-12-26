@@ -1,0 +1,177 @@
+{
+  "tp3_success": {
+    "original|0002DCM|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1v2": "0/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p5": "9/20",
+    "original|modelpkl|p4": "20/20",
+    "patched|0002DCM|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1v2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p5": "20/20",
+    "patched|modelpkl|p4": "20/20"
+  },
+  "fig14a_original_median_ms": {
+    "Privacy": {
+      "planner_ms": 453.2391,
+      "translator_ms": 0.0285
+    },
+    "Statistical Properties": {
+      "planner_ms": 413.5127,
+      "translator_ms": 0.0294
+    },
+    "Schema Validation": {
+      "planner_ms": 455.2772,
+      "translator_ms": 0.0286
+    },
+    "Fairness": {
+      "planner_ms": 413.9309,
+      "translator_ms": 0.029
+    },
+    "Data Consistency": {
+      "planner_ms": 445.1783,
+      "translator_ms": 0.0291
+    }
+  },
+  "fig14a_corrected_median_ms": {
+    "Privacy": {
+      "planner_ms": 410.91,
+      "translator_ms": 63.55,
+      "udf_ms": 78.36
+    },
+    "Statistical Properties": {
+      "planner_ms": 406.22,
+      "translator_ms": 49.76,
+      "udf_ms": 27.35
+    },
+    "Schema Validation": {
+      "planner_ms": 404.6,
+      "translator_ms": 32.41,
+      "udf_ms": 26.23
+    },
+    "Fairness": {
+      "planner_ms": 403.49,
+      "translator_ms": 65.08,
+      "udf_ms": 256.61
+    },
+    "Data Consistency": {
+      "planner_ms": 587.08,
+      "translator_ms": 58.1,
+      "udf_ms": 27.87
+    }
+  },
+  "fig14b": {
+    "rdfvalidator_rows": 343552,
+    "rdfvalidator_s": 571.9124059677124,
+    "shacl_share": 0.6844188365664845,
+    "framework_s_same_rows": 0.5694997310638428,
+    "framework_max_rows": 21987328,
+    "framework_max_s": 34.139933824539185,
+    "loglog_slope_rdfvalidator_ours": 1.0173239362027158,
+    "loglog_slope_rdfvalidator_paper": 1.0177126908036949,
+    "focus_nodes_published_shape": 0,
+    "fixed_no_inference_s": 194.56506538391113,
+    "failures": []
+  },
+  "fig14c": {
+    "points": 100,
+    "operations_all_match": true,
+    "median_time_ratio": 2.550275267897616,
+    "30_products": {
+      "operations": 180,
+      "ours_s": 71.3042950630188,
+      "paper_s": 30.681531190872192
+    },
+    "90_products": {
+      "operations": 1620,
+      "ours_s": 892.7058420181274,
+      "paper_s": 307.8103413581848
+    },
+    "100_products": {
+      "operations": 2000,
+      "ours_s": 1116.4125595092771,
+      "paper_s": 386.25659918785095
+    }
+  },
+  "gpu": [
+    {
+      "size": 671,
+      "cpu_pandas": 0.0236027240753173,
+      "gpu_cudf": 0.035703659
+    },
+    {
+      "size": 1342,
+      "cpu_pandas": 0.0238840579986572,
+      "gpu_cudf": 0.034722567
+    },
+    {
+      "size": 2684,
+      "cpu_pandas": 0.0270094871520996,
+      "gpu_cudf": 0.03260231
+    },
+    {
+      "size": 5368,
+      "cpu_pandas": 0.0312201976776123,
+      "gpu_cudf": 0.034289837
+    },
+    {
+      "size": 10736,
+      "cpu_pandas": 0.039921760559082,
+      "gpu_cudf": 0.032491207
+    },
+    {
+      "size": 21472,
+      "cpu_pandas": 0.0608761310577392,
+      "gpu_cudf": 0.034039974
+    },
+    {
+      "size": 42944,
+      "cpu_pandas": 0.0972876548767089,
+      "gpu_cudf": 0.035948277
+    },
+    {
+      "size": 85888,
+      "cpu_pandas": 0.1806597709655761,
+      "gpu_cudf": 0.052103996
+    },
+    {
+      "size": 171776,
+      "cpu_pandas": 0.3007886409759521,
+      "gpu_cudf": 0.045942307
+    },
+    {
+      "size": 343552,
+      "cpu_pandas": 0.5743041038513184,
+      "gpu_cudf": 0.054224491
+    },
+    {
+      "size": 687104,
+      "cpu_pandas": 1.1063389778137207,
+      "gpu_cudf": 0.071775675
+    },
+    {
+      "size": 1374208,
+      "cpu_pandas": 2.2500967979431152,
+      "gpu_cudf": 0.108737469
+    },
+    {
+      "size": 2748416,
+      "cpu_pandas": 4.382166862487793,
+      "gpu_cudf": 0.158489466
+    },
+    {
+      "size": 5496832,
+      "cpu_pandas": 8.826195240020752,
+      "gpu_cudf": 0.339904547
+    },
+    {
+      "size": 10993664,
+      "cpu_pandas": 17.660035133361816,
+      "gpu_cudf": 0.476349354
+    }
+  ]
+}

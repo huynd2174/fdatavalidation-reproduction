@@ -1,0 +1,34 @@
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX tb: <http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/tbox#>
+PREFIX ab: <http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#>
+
+CONSTRUCT {
+    <{op_uri}> a tb:Operation ;
+               tb:hasAbstract ?metric ;
+               tb:hasInput ab:data ;
+               tb:hasGiven ?given ;
+               tb:hasTarget ?target ;
+               tb:hasOutput ab:data .
+    <{last_op}> tb:nextStep <{op_uri}> .
+    ?check a tb:Operation ;
+           tb:hasAbstract odrl:Constraint ;
+           tb:hasInput ab:data ;
+           tb:hasInput ?operator ;
+           tb:hasInput ?value ;
+           tb:hasOutput ab:boolean .
+    <{op_uri}> tb:nextStep ?check .
+}
+WHERE {
+    <{dp}> tb:hasDC ?dc .
+    ?dc tb:hasPolicy ?policy .
+    FILTER (?policy = <{policy_uri}>)
+    ?policy a tb:JointMetricPolicy ;
+            odrl:duty ?duty .
+    ?duty odrl:constraint ?constraint .
+    ?constraint odrl:leftOperand ?metric ;
+                odrl:operator ?operator ;
+                odrl:rightOperand ?value ;
+                tb:given ?given .
+    OPTIONAL { ?duty odrl:target ?target }
+    BIND(IRI(CONCAT(STR(?constraint), "-check")) AS ?check)
+}

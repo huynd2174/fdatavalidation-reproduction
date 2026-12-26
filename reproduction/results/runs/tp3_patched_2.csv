@@ -1,0 +1,8 @@
+code,run,dp,policy,ok,result,error
+patched,2,0002DCM,p1,True,False,
+patched,2,UPENN-GBM_clinical_info_v21csv,p1,True,False,
+patched,2,UPENN-GBM_clinical_info_v21csv,p1v2,True,True,
+patched,2,UPENN-GBM_clinical_info_v21csv,p2,True,True,
+patched,2,UPENN-GBM_clinical_info_v21csv,p3,True,True,
+patched,2,UPENN-GBM_clinical_info_v21csv,p5,True,True,
+patched,2,modelpkl,p4,True,False,

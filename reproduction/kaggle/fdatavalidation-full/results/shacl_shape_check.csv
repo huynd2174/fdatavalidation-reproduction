@@ -1,0 +1,13 @@
+data,shape,inference,focus_nodes,conforms,violations,seconds
+clean,published (tb:ID),rdfs,0,True,0,0.8733558654785156
+clean,published (tb:ID),none,0,True,0,0.0006825923919677734
+clean,namespace fixed (ab:ID),rdfs,671,True,0,0.7963850498199463
+clean,namespace fixed (ab:ID),none,671,True,0,0.029029369354248047
+clean,fixed + rows targeted by ab:Gender,rdfs,671,True,0,0.8681313991546631
+clean,fixed + rows targeted by ab:Gender,none,671,True,0,0.02770709991455078
+100 IDs removed,published (tb:ID),rdfs,0,True,0,0.8448388576507568
+100 IDs removed,published (tb:ID),none,0,True,0,0.0005352497100830078
+100 IDs removed,namespace fixed (ab:ID),rdfs,571,True,0,0.7727270126342773
+100 IDs removed,namespace fixed (ab:ID),none,571,True,0,0.024643659591674805
+100 IDs removed,fixed + rows targeted by ab:Gender,rdfs,671,False,100,0.7964904308319092
+100 IDs removed,fixed + rows targeted by ab:Gender,none,671,False,100,0.12234282493591309

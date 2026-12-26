@@ -1,0 +1,13 @@
+rows,fault,tool,verdicts,correct
+1374208,null_tail,original,"{""R1"": false, ""R2"": false, ""R3"": true, ""R4"": false}",True
+1374208,null_tail,dsv_pandas,"{""R1"": false, ""R2"": false, ""R3"": true, ""R4"": false}",True
+1374208,null_tail,dsv_duckdb,"{""R1"": false, ""R2"": false, ""R3"": true, ""R4"": false}",True
+1374208,null_tail,pandas_manual,"{""R1"": false, ""R2"": false, ""R3"": true, ""R4"": false}",True
+1374208,null_tail,pandera,"{""R1"": false, ""R2"": false, ""R3"": true, ""R4"": false}",True
+1374208,null_tail,great_expectations,"{""R1"": false, ""R2"": false, ""R3"": true, ""R4"": false}",True
+21987328,last_row,original,"{""R1"": false, ""R2"": true, ""R3"": true, ""R4"": false}",True
+21987328,last_row,dsv_pandas,"{""R1"": false, ""R2"": true, ""R3"": true, ""R4"": false}",True
+21987328,last_row,dsv_duckdb,"{""R1"": false, ""R2"": true, ""R3"": true, ""R4"": false}",True
+21987328,last_row,pandas_manual,"{""R1"": false, ""R2"": true, ""R3"": true, ""R4"": false}",True
+21987328,last_row,pandera,"{""R1"": false, ""R2"": true, ""R3"": true, ""R4"": false}",True
+21987328,last_row,great_expectations,"{""R1"": false, ""R2"": true, ""R3"": true, ""R4"": false}",True

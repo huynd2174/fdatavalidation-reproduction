@@ -1,0 +1,4 @@
+case,truth,original,dsv
+có mã bệnh nhân,False,False,False
+"xoá giá trị, giữ thẻ (độ dài 0)",True,False,True
+xoá hẳn thẻ,True,True,True

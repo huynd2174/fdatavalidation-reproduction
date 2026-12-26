@@ -1,0 +1,165 @@
+{
+  "tp3_success": {
+    "original|0002DCM|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1v2": "0/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p5": "10/20",
+    "original|modelpkl|p4": "20/20",
+    "patched|0002DCM|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1v2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p5": "20/20",
+    "patched|modelpkl|p4": "20/20"
+  },
+  "fig14a_original_median_ms": {
+    "Privacy": {
+      "planner_ms": 333.2769,
+      "translator_ms": 0.0288
+    },
+    "Statistical Properties": {
+      "planner_ms": 312.5874,
+      "translator_ms": 0.0285
+    },
+    "Schema Validation": {
+      "planner_ms": 349.0293,
+      "translator_ms": 0.0296
+    },
+    "Fairness": {
+      "planner_ms": 334.4734,
+      "translator_ms": 0.0303
+    },
+    "Data Consistency": {
+      "planner_ms": 326.5228,
+      "translator_ms": 0.0296
+    }
+  },
+  "fig14a_corrected_median_ms": {
+    "Privacy": {
+      "planner_ms": 299.99,
+      "translator_ms": 48.11,
+      "udf_ms": 63.99
+    },
+    "Statistical Properties": {
+      "planner_ms": 292.17,
+      "translator_ms": 37.15,
+      "udf_ms": 21.59
+    },
+    "Schema Validation": {
+      "planner_ms": 285.05,
+      "translator_ms": 20.84,
+      "udf_ms": 20.01
+    },
+    "Fairness": {
+      "planner_ms": 285.39,
+      "translator_ms": 48.15,
+      "udf_ms": 229.37
+    },
+    "Data Consistency": {
+      "planner_ms": 432.12,
+      "translator_ms": 38.82,
+      "udf_ms": 20.84
+    }
+  },
+  "fig14b": {
+    "rdfvalidator_rows": 343552,
+    "rdfvalidator_s": 593.9433438777924,
+    "shacl_share": 0.684069350493061,
+    "framework_total_s_same_rows": 0.8373615357822928,
+    "framework_udf_s_same_rows": 0.4477787017822265,
+    "framework_total_s_671": 0.5134776355648683,
+    "framework_udf_s_671": 0.0262539386749267,
+    "framework_max_total_s": 27.081440385388987,
+    "framework_max_rows": 21987328,
+    "framework_max_udf_s": 26.69927763938904,
+    "loglog_slope_rdfvalidator_ours": 0.9933815722399297,
+    "loglog_slope_rdfvalidator_paper": 1.0177126908036949,
+    "focus_nodes_published_shape": 0,
+    "fixed_no_inference_s": 200.4823225736618,
+    "failures": [
+      {
+        "size": 687104,
+        "error": "MemoryError"
+      }
+    ]
+  },
+  "fig14c_mapping_effect_s": {
+    "30": {
+      "head": 23.9,
+      "nov2024": 24.6
+    },
+    "60": {
+      "head": 97.8,
+      "nov2024": 99.5
+    },
+    "90": {
+      "head": 259.7,
+      "nov2024": 264.3
+    }
+  },
+  "fig14c": {
+    "planner_nov2024": {
+      "points": 10,
+      "operations_all_match": true,
+      "time_ratio_median": 0.7827604414520251,
+      "time_ratio_min": 0.7315916122987898,
+      "time_ratio_max": 0.8769249886474495,
+      "table_in_fig14c": [
+        {
+          "data_products": 30,
+          "policies": 3,
+          "operations": 180,
+          "ours_s": 24.6,
+          "paper_s": 30.7
+        },
+        {
+          "data_products": 60,
+          "policies": 6,
+          "operations": 720,
+          "ours_s": 99.5,
+          "paper_s": 129.5
+        },
+        {
+          "data_products": 90,
+          "policies": 9,
+          "operations": 1620,
+          "ours_s": 264.3,
+          "paper_s": 307.8
+        }
+      ]
+    },
+    "planner_head": {
+      "points": 3,
+      "operations_all_match": true,
+      "time_ratio_median": 1.4476152873304176,
+      "time_ratio_min": 1.330265901389511,
+      "time_ratio_max": 1.7196547708689853,
+      "table_in_fig14c": [
+        {
+          "data_products": 30,
+          "policies": 3,
+          "operations": 180,
+          "ours_s": 40.8,
+          "paper_s": 30.7
+        },
+        {
+          "data_products": 60,
+          "policies": 6,
+          "operations": 720,
+          "ours_s": 187.5,
+          "paper_s": 129.5
+        },
+        {
+          "data_products": 90,
+          "policies": 9,
+          "operations": 1620,
+          "ours_s": 529.3,
+          "paper_s": 307.8
+        }
+      ]
+    }
+  }
+}

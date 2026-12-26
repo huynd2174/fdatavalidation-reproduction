@@ -1,0 +1,11 @@
+policy,Cleveland,Hungary,Switzerland,VA Long Beach,đạt Cleveland,đạt Hungary,đạt Switzerland,đạt VA Long Beach,all_sites,union_value,union,differs
+đủ chol >= 90%,100.0,92.2,100.0,96.5,True,True,True,True,True,96.7,True,False
+đủ trestbps >= 90%,100.0,99.7,98.4,72.0,True,True,True,False,False,93.6,True,True
+đủ thalch >= 90%,100.0,99.7,99.2,73.5,True,True,True,False,False,94.0,True,True
+cấm chol <= 0,0.0,0.0,123.0,49.0,True,True,False,False,False,172.0,False,False
+cấm trestbps <= 0,0.0,0.0,0.0,1.0,True,True,True,False,False,1.0,False,False
+cấm age < 18,0.0,0.0,0.0,0.0,True,True,True,True,True,0.0,True,False
+"k-ẩn danh (tuổi, giới) >= 5",1.0,2.0,1.0,3.0,False,False,False,False,False,4.0,False,False
+"k-ẩn danh (tuổi, giới, cp) >= 5",1.0,1.0,1.0,1.0,False,False,False,False,False,1.0,False,False
+"chênh tỉ lệ bệnh theo giới <= 0,1",0.296,0.293,0.071,0.253,False,False,True,False,False,0.374,False,False
+lợi thế đoán bệnh từ cp <= 10 điểm,21.782,14.626,0.0,2.0,False,False,True,True,False,20.652,False,False

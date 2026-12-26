@@ -1,0 +1,2 @@
+n,size,success,error,execution_time,rdf_conversion_time,shacl_validation_time,memory_used,triples,conforms,focus_nodes_published_shape,focus_nodes_fixed_shape,fixed_shape_no_inference_time,fixed_shape_conforms
+9,343552,True,,635.225105047226,212.17136120796204,423.0537438392639,7108.3125,3809829,True,0,343552,13.804888010025024,True

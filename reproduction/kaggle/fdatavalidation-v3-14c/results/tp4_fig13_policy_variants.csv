@@ -1,0 +1,7 @@
+p2_variant,csv,age_non_null_pct,report,paper_fig13a
+repository: gteq 99,UPENN-GBM_clinical_info_v2.1.csv,100.0,True,false
+repository: gteq 99,UPENN-GBM_clinical_info_v2.1_old.csv,100.0,True,false
+Fig. 13: gte 99.9,UPENN-GBM_clinical_info_v2.1.csv,100.0,True,false
+Fig. 13: gte 99.9,UPENN-GBM_clinical_info_v2.1_old.csv,100.0,True,false
+Fig. 5d: gt 99.0,UPENN-GBM_clinical_info_v2.1.csv,100.0,None,false
+Fig. 5d: gt 99.0,UPENN-GBM_clinical_info_v2.1_old.csv,100.0,None,false

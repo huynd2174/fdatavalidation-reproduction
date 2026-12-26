@@ -1,0 +1,4 @@
+tool,rows,rep,ok,prep_s,run_s,peak_MB,verdicts
+deequ,21987328,0,True,5.214782527000125,9.248247900000024,1778.2890625,"{'R1': False, 'R2': True, 'R3': True, 'R4': True}"
+deequ,21987328,1,True,5.2597574850001365,9.426953998000045,1669.15234375,"{'R1': False, 'R2': True, 'R3': True, 'R4': True}"
+deequ,21987328,2,True,5.5910524250000435,11.0534415300001,2184.5625,"{'R1': False, 'R2': True, 'R3': True, 'R4': True}"

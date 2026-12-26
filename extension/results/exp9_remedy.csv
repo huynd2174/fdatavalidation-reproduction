@@ -1,0 +1,3 @@
+step,rows,che ID,đủ thalch,cấm chol <= 0,cấm trestbps <= 0,"k-ẩn danh (tuổi, giới, cp) >= 5",lợi thế đoán num từ cp <= 10
+0,920,False,False,False,False,False,False
+1,671,True,True,True,True,True,True

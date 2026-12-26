@@ -1,0 +1,4 @@
+scenario,planner,data_products,policies,rep,seconds,sparql_parse_s,operations,checkers,triples
+own,head,60,6,0,225.5398990709998,163.61191704600878,720,360,9182
+own,nov2024,60,6,0,142.35998781400008,111.93163946900677,720,360,9182
+own,DSV+,60,6,0,1.8510303589998784,0.0,720,360,9182

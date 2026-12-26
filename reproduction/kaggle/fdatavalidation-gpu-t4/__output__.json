@@ -1,0 +1,89 @@
+[{"stream_name":"stderr","time":12.306336295,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.306412118,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.306419779,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.306424109,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.058678218,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.058733696000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.058743572,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.058748185,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.551866581,"data":"4\r\n"}
+,{"stream_name":"stdout","time":14.551908795,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":14.55191489,"data":"Mem:              31           1          25           0           5          30\r\n"}
+,{"stream_name":"stdout","time":14.582737846,"data":"GPU 0: Tesla T4 (UUID: GPU-10e6f417-003a-4507-7105-5dca87220a7e)\r\n"}
+,{"stream_name":"stdout","time":14.58277179,"data":"GPU 1: Tesla T4 (UUID: GPU-334a50f0-02ab-88cb-04a8-e29801f5c63a)\r\n"}
+,{"stream_name":"stdout","time":14.696401413,"data":"Writing common.py\n"}
+,{"stream_name":"stdout","time":14.706148201,"data":"Writing e5_gpu.py\n"}
+,{"stream_name":"stdout","time":34.522543893,"data":"{'cpu': 'Intel(R) Xeon(R) CPU @ 2.00GHz', 'cores': 4, 'ram_gb': 31.3, 'python': '3.11.18', 'rdflib': '7.0.0', 'pandas': '2.2.2', 'numpy': '2.1.0', 'repo_commit': '9b88655'}\n"}
+,{"stream_name":"stdout","time":309.971999926,"data":"patch: policy p1v2: the generated UDF uses two scikit-learn names that nothing imports (always NameError)\n"}
+,{"stream_name":"stdout","time":309.972041581,"data":"patch: policy p4: the test-set path and the attribute name overwrite each other in set order (random FileNotFoundError)\n"}
+,{"stream_name":"stdout","time":309.972049242,"data":"patch: policy p5: two different code snippets share the id ab:Imp4Code, one is picked in set order (random TypeError)\n"}
+,{"stream_name":"stdout","time":309.972060691,"data":"CODE METADAT PATH, /kaggle/tmp/work/run_gpu_cpu_pandas/Connector/ValidationFramework/translator/code_metadata.json\n"}
+,{"stream_name":"stdout","time":309.972065294,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 0, 'size': 671, 'rep': 2, 'execution_time': 0.026279687881469727, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972069839,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 1, 'size': 1342, 'rep': 2, 'execution_time': 0.025309324264526367, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972074102,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 2, 'size': 2684, 'rep': 2, 'execution_time': 0.0279691219329834, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972078807,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 3, 'size': 5368, 'rep': 2, 'execution_time': 0.03153800964355469, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972083792,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 4, 'size': 10736, 'rep': 2, 'execution_time': 0.036107540130615234, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972088062,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 5, 'size': 21472, 'rep': 2, 'execution_time': 0.05812954902648926, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972117939,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 6, 'size': 42944, 'rep': 2, 'execution_time': 0.09505438804626465, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972122114,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 7, 'size': 85888, 'rep': 2, 'execution_time': 0.18372201919555664, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972125541,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 8, 'size': 171776, 'rep': 2, 'execution_time': 0.3037123680114746, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972129195,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 9, 'size': 343552, 'rep': 2, 'execution_time': 0.6165218353271484, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972132761,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 10, 'size': 687104, 'rep': 2, 'execution_time': 1.1153359413146973, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972138989,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 11, 'size': 1374208, 'rep': 2, 'execution_time': 2.4087302684783936, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.97214263,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 12, 'size': 2748416, 'rep': 2, 'execution_time': 4.411858558654785, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972147109,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 13, 'size': 5496832, 'rep': 2, 'execution_time': 8.999253511428833, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972151031,"data":"{'engine': 'cpu_pandas', 'policy': 'p3', 'n': 14, 'size': 10993664, 'rep': 2, 'execution_time': 18.034015893936157, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972155256,"data":"patch: policy p1v2: the generated UDF uses two scikit-learn names that nothing imports (always NameError)\n"}
+,{"stream_name":"stdout","time":309.972159051,"data":"patch: policy p4: the test-set path and the attribute name overwrite each other in set order (random FileNotFoundError)\n"}
+,{"stream_name":"stdout","time":309.972163124,"data":"patch: policy p5: two different code snippets share the id ab:Imp4Code, one is picked in set order (random TypeError)\n"}
+,{"stream_name":"stdout","time":309.972167323,"data":"CODE METADAT PATH, /kaggle/tmp/work/run_gpu_gpu_cudf/Connector/ValidationFramework/translator/code_metadata.json\n"}
+,{"stream_name":"stdout","time":309.972171261,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 0, 'size': 671, 'rep': 2, 'execution_time': 0.03522634506225586, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972175299,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 1, 'size': 1342, 'rep': 2, 'execution_time': 0.03445005416870117, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.9721791,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 2, 'size': 2684, 'rep': 2, 'execution_time': 0.032512664794921875, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972183101,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 3, 'size': 5368, 'rep': 2, 'execution_time': 0.03395485877990723, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.97218699,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 4, 'size': 10736, 'rep': 2, 'execution_time': 0.03258109092712402, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972190977,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 5, 'size': 21472, 'rep': 2, 'execution_time': 0.03464555740356445, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972198826,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 6, 'size': 42944, 'rep': 2, 'execution_time': 0.036028385162353516, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972203523,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 7, 'size': 85888, 'rep': 2, 'execution_time': 0.037964820861816406, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972207635,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 8, 'size': 171776, 'rep': 2, 'execution_time': 0.04496407508850098, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972211655,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 9, 'size': 343552, 'rep': 2, 'execution_time': 0.05430722236633301, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972216012,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 10, 'size': 687104, 'rep': 2, 'execution_time': 0.06718802452087402, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.97221995,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 11, 'size': 1374208, 'rep': 2, 'execution_time': 0.0881502628326416, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972224005,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 12, 'size': 2748416, 'rep': 2, 'execution_time': 0.13907670974731445, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972228031,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 13, 'size': 5496832, 'rep': 2, 'execution_time': 1.0782098770141602, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":309.972231953,"data":"{'engine': 'gpu_cudf', 'policy': 'p3', 'n': 14, 'size': 10993664, 'rep': 2, 'execution_time': 0.4783484935760498, 'result': 'True', 'error': ''}\n"}
+,{"stream_name":"stdout","time":310.038783785,"data":"-rw-r--r-- 1 root root 2929 Dec 24 19:00 results_gpu.zip\r\n"}
+,{"stream_name":"stdout","time":310.038821585,"data":"Thu Dec 24 19:00:50 2026       \r\n"}
+,{"stream_name":"stdout","time":310.038827194,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":310.038840675,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":310.038845048,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":310.038849284,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":310.038853309,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":310.03885747,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":310.038861665,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":310.089508188,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":310.08953934,"data":"| N/A   47C    P0             36W /   70W |       0MiB /  15360MiB |     35%      Default |\r\n"}
+,{"stream_name":"stdout","time":310.089544676,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":310.089548601,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":310.089552999,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":310.089567261,"data":"| N/A   39C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":310.089571315,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":310.089575689,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":310.089579906,"data":"\r\n"}
+,{"stream_name":"stdout","time":310.089584145,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":310.089588385,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":310.089592769,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":310.089597113,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":310.089601285,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":310.089605697,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":310.089609893,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":311.663197522,"data":"26.06.00\r\n"}
+,{"stream_name":"stderr","time":314.510763435,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":314.510818274,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":314.704296531,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":314.704332195,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":315.535477597,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":315.610908311,"data":"[NbConvertApp] Writing 23668 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":318.122605405,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":318.678481983,"data":"[NbConvertApp] Writing 328929 bytes to __results__.html\n"}
+]

@@ -1,0 +1,719 @@
+[{"stream_name":"stderr","time":9.806190404,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.806255544,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.806298121,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.806303722,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.622801076,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.62286942,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.622876846,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.622881322,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.069078431,"data":"4\r\n"}
+,{"stream_name":"stdout","time":12.069134196,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":12.069141677,"data":"Mem:              31           1          26           0           4          30\r\n"}
+,{"stream_name":"stdout","time":12.069146569,"data":"/bin/bash: line 1: nvidia-smi: command not found\r\n"}
+,{"stream_name":"stdout","time":12.189236781,"data":"Writing common.py\n"}
+,{"stream_name":"stdout","time":12.207732584,"data":"Writing e1_workflow.py\n"}
+,{"stream_name":"stdout","time":12.224983468,"data":"Writing e2_policy_times.py\n"}
+,{"stream_name":"stdout","time":12.247772339,"data":"Writing e3_framework_vs_rdf.py\n"}
+,{"stream_name":"stdout","time":12.264794083,"data":"Writing e4_ecosystem.py\n"}
+,{"stream_name":"stdout","time":12.281139744,"data":"Writing e5_gpu.py\n"}
+,{"stream_name":"stdout","time":12.301323423,"data":"Writing e6_report.py\n"}
+,{"stream_name":"stdout","time":34.728546927,"data":"{'cpu': 'Intel(R) Xeon(R) CPU @ 2.20GHz', 'cores': 4, 'ram_gb': 31.3, 'python': '3.11.18', 'rdflib': '7.0.0', 'pandas': '2.2.2', 'numpy': '2.1.0', 'repo_commit': '9b88655'}\n"}
+,{"stream_name":"stdout","time":215.380081568,"data":"1. federation metadata\n"}
+,{"stream_name":"stdout","time":215.380133374,"data":"2. register data products\n"}
+,{"stream_name":"stdout","time":215.380156232,"data":"3. data contracts\n"}
+,{"stream_name":"stdout","time":215.380162589,"data":"4. planner on ['0002DCM', 'UPENN-GBM_clinical_info_v21csv', 'modelpkl']\n"}
+,{"stream_name":"stdout","time":215.380168689,"data":"5. executor\n"}
+,{"stream_name":"stdout","time":215.380174419,"data":"CODE METADAT PATH, /kaggle/tmp/work/run_workflow_original_0/Connector/ValidationFramework/translator/code_metadata.json\n"}
+,{"stream_name":"stdout","time":215.380180644,"data":"   original 0002DCM p1 False \n"}
+,{"stream_name":"stdout","time":215.380186542,"data":"   original UPENN-GBM_clinical_info_v21csv p1 False \n"}
+,{"stream_name":"stdout","time":215.38019179,"data":"   original UPENN-GBM_clinical_info_v21csv p1v2  NameError: name 'train_test_split' is not defined\n"}
+,{"stream_name":"stdout","time":215.380197062,"data":"   original UPENN-GBM_clinical_info_v21csv p2 True \n"}
+,{"stream_name":"stdout","time":215.380202076,"data":"   original UPENN-GBM_clinical_info_v21csv p3 True \n"}
+,{"stream_name":"stdout","time":215.380207137,"data":"   original UPENN-GBM_clinical_info_v21csv p5  TypeError: '\u003e=' not supported between instances of 'str' and 'float'\n"}
+,{"stream_name":"stdout","time":215.380219495,"data":"   original modelpkl p4 False \n"}
+,{"stream_name":"stdout","time":215.380243355,"data":"saved /kaggle/working/results/runs/tp3_original_0.csv\n"}
+,{"stream_name":"stdout","time":215.380246502,"data":"6. Fig. 13 queries\n"}
+,{"stream_name":"stdout","time":215.380250492,"data":"saved /kaggle/working/results/tp4_reports_fig13a_original.csv\n"}
+,{"stream_name":"stdout","time":215.380293807,"data":"saved /kaggle/working/results/tp5_clarity_fig13b_original.csv\n"}
+,{"stream_name":"stdout","time":215.38029984,"data":"                               dp policy report authors_demo_output  match\n"}
+,{"stream_name":"stdout","time":215.380303997,"data":"4                         0002DCM     p1  false               false   True\n"}
+,{"stream_name":"stdout","time":215.380308301,"data":"0  UPENN-GBM_clinical_info_v21csv     p1  False               false   True\n"}
+,{"stream_name":"stdout","time":215.38031319,"data":"3  UPENN-GBM_clinical_info_v21csv     p2   True                true   True\n"}
+,{"stream_name":"stdout","time":215.380317361,"data":"1  UPENN-GBM_clinical_info_v21csv     p3   true                true   True\n"}
+,{"stream_name":"stdout","time":215.380322094,"data":"2                        modelpkl     p4  False               false   True\n"}
+,{"stream_name":"stdout","time":215.380326787,"data":"                               dp policy                                    op                                                                code\n"}
+,{"stream_name":"stdout","time":215.380331927,"data":"0  UPENN-GBM_clinical_info_v21csv     p2  a466408c-ba63-4257-b1a3-838122700c8b                                                  pandas.read_csv(p)\n"}
+,{"stream_name":"stdout","time":215.380336329,"data":"1  UPENN-GBM_clinical_info_v21csv     p2  8e8c2b21-2e48-42d5-b560-ad02041af5f4                                  (data[attr].count()/len(data))*100\n"}
+,{"stream_name":"stdout","time":215.38034064,"data":"2  UPENN-GBM_clinical_info_v21csv     p2  49d1f782-adff-4981-81ea-6ab2a4cf5e9f                                                          data \u003e= ro\n"}
+,{"stream_name":"stdout","time":215.380348081,"data":"3  UPENN-GBM_clinical_info_v21csv     p2  49d1f782-adff-4981-81ea-6ab2a4cf5e9f  data if not (data[attr] \u003e= ro).all() else (data[attr] \u003e= ro).all()\n"}
+,{"stream_name":"stdout","time":215.380353346,"data":"saved /kaggle/working/results/machine_e1.json\n"}
+,{"stream_name":"stdout","time":215.380358074,"data":"patch: policy p1v2: the generated UDF uses two scikit-learn names that nothing imports (always NameError)\n"}
+,{"stream_name":"stdout","time":215.380363104,"data":"patch: policy p4: the test-set path and the attribute name overwrite each other in set order (random FileNotFoundError)\n"}
+,{"stream_name":"stdout","time":215.380367379,"data":"patch: policy p5: two different code snippets share the id ab:Imp4Code, one is picked in set order (random TypeError)\n"}
+,{"stream_name":"stdout","time":215.380371665,"data":"1. federation metadata\n"}
+,{"stream_name":"stdout","time":215.380375445,"data":"2. register data products\n"}
+,{"stream_name":"stdout","time":215.380379318,"data":"3. data contracts\n"}
+,{"stream_name":"stdout","time":215.380383189,"data":"4. planner on ['0002DCM', 'UPENN-GBM_clinical_info_v21csv', 'modelpkl']\n"}
+,{"stream_name":"stdout","time":215.380387297,"data":"5. executor\n"}
+,{"stream_name":"stdout","time":215.380391424,"data":"CODE METADAT PATH, /kaggle/tmp/work/run_workflow_patched_0/Connector/ValidationFramework/translator/code_metadata.json\n"}
+,{"stream_name":"stdout","time":215.380396385,"data":"   patched 0002DCM p1 False \n"}
+,{"stream_name":"stdout","time":215.380401173,"data":"   patched UPENN-GBM_clinical_info_v21csv p1 False \n"}
+,{"stream_name":"stdout","time":215.38041356,"data":"   patched UPENN-GBM_clinical_info_v21csv p1v2 True \n"}
+,{"stream_name":"stdout","time":215.380418475,"data":"   patched UPENN-GBM_clinical_info_v21csv p2 True \n"}
+,{"stream_name":"stdout","time":215.380422956,"data":"   patched UPENN-GBM_clinical_info_v21csv p3 True \n"}
+,{"stream_name":"stdout","time":215.380427927,"data":"   patched UPENN-GBM_clinical_info_v21csv p5 True \n"}
+,{"stream_name":"stdout","time":215.380432082,"data":"   patched modelpkl p4 False \n"}
+,{"stream_name":"stdout","time":215.380436105,"data":"saved /kaggle/working/results/runs/tp3_patched_0.csv\n"}
+,{"stream_name":"stdout","time":215.380440935,"data":"6. Fig. 13 queries\n"}
+,{"stream_name":"stdout","time":215.38044541,"data":"saved /kaggle/working/results/tp4_reports_fig13a_patched.csv\n"}
+,{"stream_name":"stdout","time":215.380449426,"data":"saved /kaggle/working/results/tp5_clarity_fig13b_patched.csv\n"}
+,{"stream_name":"stdout","time":215.380453234,"data":"                               dp policy report authors_demo_output  match\n"}
+,{"stream_name":"stdout","time":215.38045759,"data":"3                         0002DCM     p1  false               false   True\n"}
+,{"stream_name":"stdout","time":215.380461298,"data":"1  UPENN-GBM_clinical_info_v21csv     p1  False               false   True\n"}
+,{"stream_name":"stdout","time":215.380465011,"data":"4  UPENN-GBM_clinical_info_v21csv   p1v2   true                true   True\n"}
+,{"stream_name":"stdout","time":215.380468536,"data":"6  UPENN-GBM_clinical_info_v21csv     p2   True                true   True\n"}
+,{"stream_name":"stdout","time":215.380472301,"data":"5  UPENN-GBM_clinical_info_v21csv     p3   true                true   True\n"}
+,{"stream_name":"stdout","time":215.380476076,"data":"0  UPENN-GBM_clinical_info_v21csv     p5   True                true   True\n"}
+,{"stream_name":"stdout","time":215.380480562,"data":"2                        modelpkl     p4  False               false   True\n"}
+,{"stream_name":"stdout","time":215.380485195,"data":"                               dp policy                                    op                                code\n"}
+,{"stream_name":"stdout","time":215.380490603,"data":"0  UPENN-GBM_clinical_info_v21csv     p2  2d15c694-6959-4f66-abd1-fa8a12477662                  pandas.read_csv(p)\n"}
+,{"stream_name":"stdout","time":215.380496189,"data":"1  UPENN-GBM_clinical_info_v21csv     p2  248e6ce1-5be0-4b5e-9940-aa2ca9dfe4d0  (data[attr].count()/len(data))*100\n"}
+,{"stream_name":"stdout","time":215.380501375,"data":"2  UPENN-GBM_clinical_info_v21csv     p2  0c755da1-2d7e-4bd3-a53b-5d1c9b5b3b33                          data \u003e= ro\n"}
+,{"stream_name":"stdout","time":215.380506286,"data":"saved /kaggle/working/results/machine_e1.json\n"}
+,{"stream_name":"stdout","time":215.380510245,"data":"40\n"}
+,{"stream_name":"stdout","time":270.771553308,"data":"saved /kaggle/working/results/fig14a_original.csv\r\n"}
+,{"stream_name":"stdout","time":270.771598656,"data":"                        planner_ms  translator_ms\r\n"}
+,{"stream_name":"stdout","time":270.771607223,"data":"pattern                                          \r\n"}
+,{"stream_name":"stdout","time":270.771614794,"data":"Data Consistency        581.943870       0.040054\r\n"}
+,{"stream_name":"stdout","time":270.771621561,"data":"Fairness                556.532025       0.039339\r\n"}
+,{"stream_name":"stdout","time":270.771628752,"data":"Privacy                 641.769290       0.039577\r\n"}
+,{"stream_name":"stdout","time":270.771635977,"data":"Privacy (p1)            536.623716       0.039458\r\n"}
+,{"stream_name":"stdout","time":270.771642981,"data":"Schema Validation       537.552714       0.039458\r\n"}
+,{"stream_name":"stdout","time":270.771661484,"data":"Statistical Properties  548.342705       0.040054\r\n"}
+,{"stream_name":"stdout","time":270.771667622,"data":"patch: policy p1v2: the generated UDF uses two scikit-learn names that nothing imports (always NameError)\r\n"}
+,{"stream_name":"stdout","time":270.771673697,"data":"patch: policy p4: the test-set path and the attribute name overwrite each other in set order (random FileNotFoundError)\r\n"}
+,{"stream_name":"stdout","time":270.771679266,"data":"patch: policy p5: two different code snippets share the id ab:Imp4Code, one is picked in set order (random TypeError)\r\n"}
+,{"stream_name":"stdout","time":271.578530512,"data":"CODE METADAT PATH, /kaggle/tmp/work/run_policy_times/Connector/ValidationFramework/translator/code_metadata.json\r\n"}
+,{"stream_name":"stdout","time":315.972415415,"data":"saved /kaggle/working/results/fig14a_corrected.csv\r\n"}
+,{"stream_name":"stdout","time":316.018332602,"data":"                        planner_ms  translator_ms      udf_ms\r\n"}
+,{"stream_name":"stdout","time":316.018376163,"data":"pattern                                                      \r\n"}
+,{"stream_name":"stdout","time":316.018382053,"data":"Data Consistency        778.525953      74.490107   33.637039\r\n"}
+,{"stream_name":"stdout","time":316.018387062,"data":"Fairness                509.301687      84.611241  332.073586\r\n"}
+,{"stream_name":"stdout","time":316.018391994,"data":"Privacy                 508.518561      80.432531   98.976348\r\n"}
+,{"stream_name":"stdout","time":316.018396706,"data":"Privacy (p1)            505.744523      39.665572   32.699116\r\n"}
+,{"stream_name":"stdout","time":316.018401594,"data":"Schema Validation       516.248292      40.189271   32.730182\r\n"}
+,{"stream_name":"stdout","time":316.018406271,"data":"Statistical Properties  511.814753      61.684593   33.292000\r\n"}
+,{"stream_name":"stdout","time":316.01841108,"data":"Empty DataFrame\r\n"}
+,{"stream_name":"stdout","time":316.018415932,"data":"Columns: [policy, udf_error]\r\n"}
+,{"stream_name":"stdout","time":316.018420601,"data":"Index: []\r\n"}
+,{"stream_name":"stdout","time":316.018425291,"data":"saved /kaggle/working/results/machine_e2.json\r\n"}
+,{"stream_name":"stdout","time":317.492015139,"data":"patch: policy p1v2: the generated UDF uses two scikit-learn names that nothing imports (always NameError)\r\n"}
+,{"stream_name":"stdout","time":317.492049643,"data":"patch: policy p4: the test-set path and the attribute name overwrite each other in set order (random FileNotFoundError)\r\n"}
+,{"stream_name":"stdout","time":317.492056849,"data":"patch: policy p5: two different code snippets share the id ab:Imp4Code, one is picked in set order (random TypeError)\r\n"}
+,{"stream_name":"stdout","time":321.520998244,"data":"CODE METADAT PATH, /kaggle/tmp/work/run_fig14b_framework_p2/Connector/ValidationFramework/translator/code_metadata.json\r\n"}
+,{"stream_name":"stdout","time":322.489880752,"data":"planner 0.846s translator 0.069s (not part of the authors' timing)\r\n"}
+,{"stream_name":"stdout","time":322.899185526,"data":"{'policy': 'p2', 'n': 0, 'size': 671, 'rep': 2, 'execution_time': 0.029434919357299805, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":322.899469989,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":323.256532543,"data":"{'policy': 'p2', 'n': 1, 'size': 1342, 'rep': 2, 'execution_time': 0.031096935272216797, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":323.256578717,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":323.665335702,"data":"{'policy': 'p2', 'n': 2, 'size': 2684, 'rep': 2, 'execution_time': 0.03611564636230469, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":323.665403403,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":324.021930507,"data":"{'policy': 'p2', 'n': 3, 'size': 5368, 'rep': 2, 'execution_time': 0.040726661682128906, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":324.021974841,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":324.429906971,"data":"{'policy': 'p2', 'n': 4, 'size': 10736, 'rep': 2, 'execution_time': 0.04818391799926758, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":324.429947149,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":324.938742247,"data":"{'policy': 'p2', 'n': 5, 'size': 21472, 'rep': 2, 'execution_time': 0.07201933860778809, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":324.938787979,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":325.603768775,"data":"{'policy': 'p2', 'n': 6, 'size': 42944, 'rep': 2, 'execution_time': 0.12158656120300293, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":325.603826004,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":326.472965864,"data":"{'policy': 'p2', 'n': 7, 'size': 85888, 'rep': 2, 'execution_time': 0.19805097579956055, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":326.473002835,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":327.798576078,"data":"{'policy': 'p2', 'n': 8, 'size': 171776, 'rep': 2, 'execution_time': 0.3358609676361084, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":327.798625993,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":330.193969005,"data":"{'policy': 'p2', 'n': 9, 'size': 343552, 'rep': 2, 'execution_time': 0.7067482471466064, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":330.194026633,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":334.63493339,"data":"{'policy': 'p2', 'n': 10, 'size': 687104, 'rep': 2, 'execution_time': 1.351175308227539, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":334.634980356,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":343.175994977,"data":"{'policy': 'p2', 'n': 11, 'size': 1374208, 'rep': 2, 'execution_time': 2.743828296661377, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":343.176055865,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":360.074892653,"data":"{'policy': 'p2', 'n': 12, 'size': 2748416, 'rep': 2, 'execution_time': 5.409597873687744, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":360.075098394,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":393.284880391,"data":"{'policy': 'p2', 'n': 13, 'size': 5496832, 'rep': 2, 'execution_time': 10.853693008422852, 'memory_used': 0.203125, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":393.28494556,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":470.943297763,"data":"{'policy': 'p2', 'n': 14, 'size': 10993664, 'rep': 2, 'execution_time': 23.838064193725586, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":470.943360759,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":608.811719191,"data":"{'policy': 'p2', 'n': 15, 'size': 21987328, 'rep': 2, 'execution_time': 44.246118783950806, 'memory_used': 0.0, 'planner_s': 0.8459464860000026, 'translator_s': 0.06948686200007614, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":608.811794246,"data":"saved /kaggle/working/results/runs/fig14b_framework_p2.csv\r\n"}
+,{"stream_name":"stdout","time":608.957972362,"data":"saved /kaggle/working/results/machine_e3_framework.json\r\n"}
+,{"stream_name":"stdout","time":651.368163378,"data":"{'policy': 'p1', 'n': 12, 'size': 2748416, 'rep': 2, 'execution_time': 5.357215881347656, 'memory_used': 0.01171875, 'planner_s': 0.8160727690000158, 'translator_s': 0.044757531999948696, 'result': 'False'}\r\n"}
+,{"stream_name":"stdout","time":651.36821642,"data":"saved /kaggle/working/results/runs/fig14b_framework_p1.csv\r\n"}
+,{"stream_name":"stdout","time":651.368222105,"data":"saved /kaggle/working/results/machine_e3_framework.json\r\n"}
+,{"stream_name":"stdout","time":691.737977998,"data":"{'policy': 'p3', 'n': 12, 'size': 2748416, 'rep': 2, 'execution_time': 5.4310009479522705, 'memory_used': 0.0, 'planner_s': 0.8039642190000222, 'translator_s': 0.045016531999976905, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":691.738033938,"data":"saved /kaggle/working/results/runs/fig14b_framework_p3.csv\r\n"}
+,{"stream_name":"stdout","time":691.738040225,"data":"saved /kaggle/working/results/machine_e3_framework.json\r\n"}
+,{"stream_name":"stdout","time":732.505770381,"data":"{'policy': 'p5', 'n': 12, 'size': 2748416, 'rep': 2, 'execution_time': 5.376156330108643, 'memory_used': 0.0, 'planner_s': 0.7996623220001311, 'translator_s': 0.07839214199998423, 'result': 'True'}\r\n"}
+,{"stream_name":"stdout","time":732.505828324,"data":"saved /kaggle/working/results/runs/fig14b_framework_p5.csv\r\n"}
+,{"stream_name":"stdout","time":732.505840118,"data":"saved /kaggle/working/results/machine_e3_framework.json\r\n"}
+,{"stream_name":"stdout","time":735.148809489,"data":"{'n': 0, 'size': 671, 'success': True, 'error': '', 'execution_time': 1.3799707889556885, 'rdf_conversion_time': 0.3494415283203125, 'shacl_validation_time': 1.030529260635376, 'memory_used': 21.32421875, 'triples': 7478, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 671}\r\n"}
+,{"stream_name":"stdout","time":735.148863636,"data":"{'n': 0, 'size': 671, 'success': True, 'error': '', 'execution_time': 1.3799707889556885, 'rdf_conversion_time': 0.3494415283203125, 'shacl_validation_time': 1.030529260635376, 'memory_used': 21.32421875, 'triples': 7478, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 671, 'fixed_shape_no_inference_time': 0.030825138092041016, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":735.148906738,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":737.855048857,"data":"{'n': 1, 'size': 1342, 'success': True, 'error': '', 'execution_time': 2.597085475921631, 'rdf_conversion_time': 0.714287281036377, 'shacl_validation_time': 1.882798194885254, 'memory_used': 26.6171875, 'triples': 14919, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 1342}\r\n"}
+,{"stream_name":"stdout","time":737.906421371,"data":"{'n': 1, 'size': 1342, 'success': True, 'error': '', 'execution_time': 2.597085475921631, 'rdf_conversion_time': 0.714287281036377, 'shacl_validation_time': 1.882798194885254, 'memory_used': 26.6171875, 'triples': 14919, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 1342, 'fixed_shape_no_inference_time': 0.06181836128234863, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":737.906477436,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":743.254751385,"data":"{'n': 2, 'size': 2684, 'success': True, 'error': '', 'execution_time': 5.158035039901733, 'rdf_conversion_time': 1.541139841079712, 'shacl_validation_time': 3.6168951988220215, 'memory_used': 44.33203125, 'triples': 29801, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 2684}\r\n"}
+,{"stream_name":"stdout","time":743.357106579,"data":"{'n': 2, 'size': 2684, 'success': True, 'error': '', 'execution_time': 5.158035039901733, 'rdf_conversion_time': 1.541139841079712, 'shacl_validation_time': 3.6168951988220215, 'memory_used': 44.33203125, 'triples': 29801, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 2684, 'fixed_shape_no_inference_time': 0.12259864807128906, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":743.357145438,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":754.162600011,"data":"{'n': 3, 'size': 5368, 'success': True, 'error': '', 'execution_time': 10.470488786697388, 'rdf_conversion_time': 3.1282317638397217, 'shacl_validation_time': 7.342257022857666, 'memory_used': 90.109375, 'triples': 59565, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 5368}\r\n"}
+,{"stream_name":"stdout","time":754.417867818,"data":"{'n': 3, 'size': 5368, 'success': True, 'error': '', 'execution_time': 10.470488786697388, 'rdf_conversion_time': 3.1282317638397217, 'shacl_validation_time': 7.342257022857666, 'memory_used': 90.109375, 'triples': 59565, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 5368, 'fixed_shape_no_inference_time': 0.2501521110534668, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":754.417911893,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":776.89118396,"data":"{'n': 4, 'size': 10736, 'success': True, 'error': '', 'execution_time': 21.894554376602173, 'rdf_conversion_time': 6.814072370529175, 'shacl_validation_time': 15.080482006072998, 'memory_used': 192.47265625, 'triples': 119093, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 10736}\r\n"}
+,{"stream_name":"stdout","time":777.398522725,"data":"{'n': 4, 'size': 10736, 'success': True, 'error': '', 'execution_time': 21.894554376602173, 'rdf_conversion_time': 6.814072370529175, 'shacl_validation_time': 15.080482006072998, 'memory_used': 192.47265625, 'triples': 119093, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 10736, 'fixed_shape_no_inference_time': 0.4986100196838379, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":777.398585041,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":822.976403493,"data":"{'n': 5, 'size': 21472, 'success': True, 'error': '', 'execution_time': 44.22292494773865, 'rdf_conversion_time': 14.027319431304932, 'shacl_validation_time': 30.195605516433716, 'memory_used': 405.359375, 'triples': 238149, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 21472}\r\n"}
+,{"stream_name":"stdout","time":823.987750943,"data":"{'n': 5, 'size': 21472, 'success': True, 'error': '', 'execution_time': 44.22292494773865, 'rdf_conversion_time': 14.027319431304932, 'shacl_validation_time': 30.195605516433716, 'memory_used': 405.359375, 'triples': 238149, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 21472, 'fixed_shape_no_inference_time': 1.0295631885528564, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":823.987821564,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":916.659893816,"data":"{'n': 6, 'size': 42944, 'success': True, 'error': '', 'execution_time': 89.73693323135376, 'rdf_conversion_time': 28.801151037216187, 'shacl_validation_time': 60.93578219413757, 'memory_used': 853.47265625, 'triples': 476261, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 42944}\r\n"}
+,{"stream_name":"stdout","time":918.696293622,"data":"{'n': 6, 'size': 42944, 'success': True, 'error': '', 'execution_time': 89.73693323135376, 'rdf_conversion_time': 28.801151037216187, 'shacl_validation_time': 60.93578219413757, 'memory_used': 853.47265625, 'triples': 476261, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 42944, 'fixed_shape_no_inference_time': 2.041935682296753, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":918.696352273,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":1107.378833398,"data":"{'n': 7, 'size': 85888, 'success': True, 'error': '', 'execution_time': 182.3403844833374, 'rdf_conversion_time': 57.44480323791504, 'shacl_validation_time': 124.89558124542236, 'memory_used': 1678.78125, 'triples': 952485, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 85888}\r\n"}
+,{"stream_name":"stdout","time":1111.615012027,"data":"{'n': 7, 'size': 85888, 'success': True, 'error': '', 'execution_time': 182.3403844833374, 'rdf_conversion_time': 57.44480323791504, 'shacl_validation_time': 124.89558124542236, 'memory_used': 1678.78125, 'triples': 952485, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 85888, 'fixed_shape_no_inference_time': 4.266944885253906, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":1111.615058276,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":1493.653913591,"data":"{'n': 8, 'size': 171776, 'success': True, 'error': '', 'execution_time': 367.7379653453827, 'rdf_conversion_time': 117.91191220283508, 'shacl_validation_time': 249.8260531425476, 'memory_used': 3374.44140625, 'triples': 1904933, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 171776}\r\n"}
+,{"stream_name":"stdout","time":1502.014965541,"data":"{'n': 8, 'size': 171776, 'success': True, 'error': '', 'execution_time': 367.7379653453827, 'rdf_conversion_time': 117.91191220283508, 'shacl_validation_time': 249.8260531425476, 'memory_used': 3374.44140625, 'triples': 1904933, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 171776, 'fixed_shape_no_inference_time': 8.35311245918274, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":1502.01501495,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":2262.455225609,"data":"{'n': 9, 'size': 343552, 'success': True, 'error': '', 'execution_time': 731.2928681373596, 'rdf_conversion_time': 233.59582805633545, 'shacl_validation_time': 497.69704008102417, 'memory_used': 6574.765625, 'triples': 3809829, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 343552}\r\n"}
+,{"stream_name":"stdout","time":2279.332802605,"data":"{'n': 9, 'size': 343552, 'success': True, 'error': '', 'execution_time': 731.2928681373596, 'rdf_conversion_time': 233.59582805633545, 'shacl_validation_time': 497.69704008102417, 'memory_used': 6574.765625, 'triples': 3809829, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 343552, 'fixed_shape_no_inference_time': 16.91044783592224, 'fixed_shape_conforms': True}\r\n"}
+,{"stream_name":"stdout","time":2279.332874368,"data":"saved /kaggle/working/results/runs/fig14b_shacl_all.csv\r\n"}
+,{"stream_name":"stdout","time":2279.3328817,"data":"saved /kaggle/working/results/machine_e3_shacl.json\r\n"}
+,{"stream_name":"stdout","time":2342.16290895,"data":"               data                               shape inference  focus_nodes  conforms  violations   seconds\r\n"}
+,{"stream_name":"stdout","time":2342.162946194,"data":"0             clean                   published (tb:ID)      rdfs            0      True           0  1.108761\r\n"}
+,{"stream_name":"stdout","time":2342.162952386,"data":"1             clean                   published (tb:ID)      none            0      True           0  0.000698\r\n"}
+,{"stream_name":"stdout","time":2342.162957651,"data":"2             clean             namespace fixed (ab:ID)      rdfs          671      True           0  0.973047\r\n"}
+,{"stream_name":"stdout","time":2342.162962966,"data":"3             clean             namespace fixed (ab:ID)      none          671      True           0  0.038188\r\n"}
+,{"stream_name":"stdout","time":2342.162967833,"data":"4             clean  fixed + rows targeted by ab:Gender      rdfs          671      True           0  1.108223\r\n"}
+,{"stream_name":"stdout","time":2342.16297284,"data":"5             clean  fixed + rows targeted by ab:Gender      none          671      True           0  0.032324\r\n"}
+,{"stream_name":"stdout","time":2342.162978001,"data":"6   100 IDs removed                   published (tb:ID)      rdfs            0      True           0  1.069714\r\n"}
+,{"stream_name":"stdout","time":2342.162983109,"data":"7   100 IDs removed                   published (tb:ID)      none            0      True           0  0.000690\r\n"}
+,{"stream_name":"stdout","time":2342.162988336,"data":"8   100 IDs removed             namespace fixed (ab:ID)      rdfs          571      True           0  0.969816\r\n"}
+,{"stream_name":"stdout","time":2342.162993368,"data":"9   100 IDs removed             namespace fixed (ab:ID)      none          571      True           0  0.029601\r\n"}
+,{"stream_name":"stdout","time":2342.162998524,"data":"10  100 IDs removed  fixed + rows targeted by ab:Gender      rdfs          671     False         100  1.035368\r\n"}
+,{"stream_name":"stdout","time":2342.163003244,"data":"11  100 IDs removed  fixed + rows targeted by ab:Gender      none          671     False         100  0.179782\r\n"}
+,{"stream_name":"stdout","time":2342.163008327,"data":"saved /kaggle/working/results/shacl_shape_check.csv\r\n"}
+,{"stream_name":"stdout","time":2342.163013468,"data":"saved /kaggle/working/results/machine_e3_shape_check.json\r\n"}
+,{"stream_name":"stdout","time":3631.394492076,"data":"{'data_products': 99, 'policies': 9, 'execution_time': 1285.6991019248962, 'operations': 1782, 'triples_before': 3845, 'triples_after': 20675}\n"}
+,{"stream_name":"stdout","time":3631.397455152,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":3631.60953005,"data":"{'data_products': 99, 'policies': 9, 'execution_time': 1285.6991019248962, 'operations': 1782, 'triples_before': 3845, 'triples_after': 20675}\n"}
+,{"stream_name":"stdout","time":3631.609584149,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":3643.040656474,"data":"{'data_products': 98, 'policies': 9, 'execution_time': 1297.0445411205292, 'operations': 1764, 'triples_before': 3808, 'triples_after': 20468}\n"}
+,{"stream_name":"stdout","time":3643.043404468,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":3643.243736151,"data":"{'data_products': 98, 'policies': 9, 'execution_time': 1297.0445411205292, 'operations': 1764, 'triples_before': 3808, 'triples_after': 20468}\n"}
+,{"stream_name":"stdout","time":3643.243813928,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":3870.596130377,"data":"{'data_products': 100, 'policies': 10, 'execution_time': 1525.1225407123566, 'operations': 2000, 'triples_before': 3882, 'triples_after': 22782}\n"}
+,{"stream_name":"stdout","time":3870.606987558,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":3870.814978093,"data":"{'data_products': 100, 'policies': 10, 'execution_time': 1525.1225407123566, 'operations': 2000, 'triples_before': 3882, 'triples_after': 22782}\n"}
+,{"stream_name":"stdout","time":3870.815008381,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":4920.530128847,"data":"{'data_products': 96, 'policies': 9, 'execution_time': 1287.927950143814, 'operations': 1728, 'triples_before': 3734, 'triples_after': 20054}\n"}
+,{"stream_name":"stdout","time":4920.534413067,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":4920.747770393,"data":"{'data_products': 96, 'policies': 9, 'execution_time': 1287.927950143814, 'operations': 1728, 'triples_before': 3734, 'triples_after': 20054}\n"}
+,{"stream_name":"stdout","time":4920.747803485,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":4927.649868751,"data":"{'data_products': 97, 'policies': 9, 'execution_time': 1283.4917480945587, 'operations': 1746, 'triples_before': 3771, 'triples_after': 20261}\n"}
+,{"stream_name":"stdout","time":4927.652669432,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":4927.853282426,"data":"{'data_products': 97, 'policies': 9, 'execution_time': 1283.4917480945587, 'operations': 1746, 'triples_before': 3771, 'triples_after': 20261}\n"}
+,{"stream_name":"stdout","time":4927.853323906,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":5106.099793621,"data":"{'data_products': 95, 'policies': 9, 'execution_time': 1234.139966249466, 'operations': 1710, 'triples_before': 3697, 'triples_after': 19847}\n"}
+,{"stream_name":"stdout","time":5106.106482262,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":5106.311489012,"data":"{'data_products': 95, 'policies': 9, 'execution_time': 1234.139966249466, 'operations': 1710, 'triples_before': 3697, 'triples_after': 19847}\n"}
+,{"stream_name":"stdout","time":5106.311546661,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":6152.885125307,"data":"{'data_products': 94, 'policies': 9, 'execution_time': 1230.7131206989288, 'operations': 1692, 'triples_before': 3660, 'triples_after': 19640}\n"}
+,{"stream_name":"stdout","time":6152.887333036,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":6153.103523343,"data":"{'data_products': 94, 'policies': 9, 'execution_time': 1230.7131206989288, 'operations': 1692, 'triples_before': 3660, 'triples_after': 19640}\n"}
+,{"stream_name":"stdout","time":6153.103586644,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":6190.320068032,"data":"{'data_products': 93, 'policies': 9, 'execution_time': 1261.2428016662598, 'operations': 1674, 'triples_before': 3623, 'triples_after': 19433}\n"}
+,{"stream_name":"stdout","time":6190.32314671,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":6190.533579292,"data":"{'data_products': 93, 'policies': 9, 'execution_time': 1261.2428016662598, 'operations': 1674, 'triples_before': 3623, 'triples_after': 19433}\n"}
+,{"stream_name":"stdout","time":6190.533608107,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":6300.459071723,"data":"{'data_products': 92, 'policies': 9, 'execution_time': 1192.980170249939, 'operations': 1656, 'triples_before': 3586, 'triples_after': 19226}\n"}
+,{"stream_name":"stdout","time":6300.462176371,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":6300.673524405,"data":"{'data_products': 92, 'policies': 9, 'execution_time': 1192.980170249939, 'operations': 1656, 'triples_before': 3586, 'triples_after': 19226}\n"}
+,{"stream_name":"stdout","time":6300.673591188,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":7313.033573321,"data":"{'data_products': 90, 'policies': 9, 'execution_time': 1158.5237929821014, 'operations': 1620, 'triples_before': 3512, 'triples_after': 18812}\n"}
+,{"stream_name":"stdout","time":7313.035958421,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":7313.249539168,"data":"{'data_products': 90, 'policies': 9, 'execution_time': 1158.5237929821014, 'operations': 1620, 'triples_before': 3512, 'triples_after': 18812}\n"}
+,{"stream_name":"stdout","time":7313.249570087,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":7332.448641576,"data":"{'data_products': 91, 'policies': 9, 'execution_time': 1140.360267162323, 'operations': 1638, 'triples_before': 3549, 'triples_after': 19019}\n"}
+,{"stream_name":"stdout","time":7332.450983716,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":7332.65278548,"data":"{'data_products': 91, 'policies': 9, 'execution_time': 1140.360267162323, 'operations': 1638, 'triples_before': 3549, 'triples_after': 19019}\n"}
+,{"stream_name":"stdout","time":7332.652848504,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":7333.97706771,"data":"{'data_products': 89, 'policies': 8, 'execution_time': 1032.2096469402313, 'operations': 1424, 'triples_before': 3475, 'triples_after': 16914}\n"}
+,{"stream_name":"stdout","time":7333.979780535,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":7334.179917787,"data":"{'data_products': 89, 'policies': 8, 'execution_time': 1032.2096469402313, 'operations': 1424, 'triples_before': 3475, 'triples_after': 16914}\n"}
+,{"stream_name":"stdout","time":7334.179955155,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":8281.050663392,"data":"{'data_products': 87, 'policies': 8, 'execution_time': 966.5424389839172, 'operations': 1392, 'triples_before': 3401, 'triples_after': 16538}\n"}
+,{"stream_name":"stdout","time":8281.055457115,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":8281.26963458,"data":"{'data_products': 87, 'policies': 8, 'execution_time': 966.5424389839172, 'operations': 1392, 'triples_before': 3401, 'triples_after': 16538}\n"}
+,{"stream_name":"stdout","time":8281.269664779,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":8296.634692104,"data":"{'data_products': 88, 'policies': 8, 'execution_time': 961.5561621189117, 'operations': 1408, 'triples_before': 3438, 'triples_after': 16726}\n"}
+,{"stream_name":"stdout","time":8296.636594817,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":8296.838226504,"data":"{'data_products': 88, 'policies': 8, 'execution_time': 961.5561621189117, 'operations': 1408, 'triples_before': 3438, 'triples_after': 16726}\n"}
+,{"stream_name":"stdout","time":8296.83828017,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":8341.736611155,"data":"{'data_products': 86, 'policies': 8, 'execution_time': 1008.3461444377899, 'operations': 1376, 'triples_before': 3364, 'triples_after': 16350}\n"}
+,{"stream_name":"stdout","time":8341.736737707,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":8341.948451886,"data":"{'data_products': 86, 'policies': 8, 'execution_time': 1008.3461444377899, 'operations': 1376, 'triples_before': 3364, 'triples_after': 16350}\n"}
+,{"stream_name":"stdout","time":8341.948504762,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":9190.154579574,"data":"{'data_products': 83, 'policies': 8, 'execution_time': 908.0729515552521, 'operations': 1328, 'triples_before': 3253, 'triples_after': 15786}\n"}
+,{"stream_name":"stdout","time":9190.156542866,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":9190.368483599,"data":"{'data_products': 83, 'policies': 8, 'execution_time': 908.0729515552521, 'operations': 1328, 'triples_before': 3253, 'triples_after': 15786}\n"}
+,{"stream_name":"stdout","time":9190.368512926,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":9266.447710822,"data":"{'data_products': 84, 'policies': 8, 'execution_time': 923.5539536476135, 'operations': 1344, 'triples_before': 3290, 'triples_after': 15974}\n"}
+,{"stream_name":"stdout","time":9266.448039593,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":9266.661794979,"data":"{'data_products': 84, 'policies': 8, 'execution_time': 923.5539536476135, 'operations': 1344, 'triples_before': 3290, 'triples_after': 15974}\n"}
+,{"stream_name":"stdout","time":9266.661832352,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":9290.88667134,"data":"{'data_products': 85, 'policies': 8, 'execution_time': 993.0046315193176, 'operations': 1360, 'triples_before': 3327, 'triples_after': 16162}\n"}
+,{"stream_name":"stdout","time":9290.888518872,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":9291.090032948,"data":"{'data_products': 85, 'policies': 8, 'execution_time': 993.0046315193176, 'operations': 1360, 'triples_before': 3327, 'triples_after': 16162}\n"}
+,{"stream_name":"stdout","time":9291.090072146,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":10058.068324637,"data":"{'data_products': 81, 'policies': 8, 'execution_time': 867.2059214115143, 'operations': 1296, 'triples_before': 3179, 'triples_after': 15410}\n"}
+,{"stream_name":"stdout","time":10058.070173565,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":10058.282329185,"data":"{'data_products': 81, 'policies': 8, 'execution_time': 867.2059214115143, 'operations': 1296, 'triples_before': 3179, 'triples_after': 15410}\n"}
+,{"stream_name":"stdout","time":10058.282409152,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":10159.396762801,"data":"{'data_products': 80, 'policies': 8, 'execution_time': 867.3359546661377, 'operations': 1280, 'triples_before': 3142, 'triples_after': 15222}\n"}
+,{"stream_name":"stdout","time":10159.400562366,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":10159.611206448,"data":"{'data_products': 80, 'policies': 8, 'execution_time': 867.3359546661377, 'operations': 1280, 'triples_before': 3142, 'triples_after': 15222}\n"}
+,{"stream_name":"stdout","time":10159.611237607,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":10177.499429821,"data":"{'data_products': 82, 'policies': 8, 'execution_time': 910.3188121318817, 'operations': 1312, 'triples_before': 3216, 'triples_after': 15598}\n"}
+,{"stream_name":"stdout","time":10177.502531376,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":10177.703505075,"data":"{'data_products': 82, 'policies': 8, 'execution_time': 910.3188121318817, 'operations': 1312, 'triples_before': 3216, 'triples_after': 15598}\n"}
+,{"stream_name":"stdout","time":10177.70355681,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":10789.112464393,"data":"{'data_products': 78, 'policies': 7, 'execution_time': 730.3800046443939, 'operations': 1092, 'triples_before': 3068, 'triples_after': 13364}\n"}
+,{"stream_name":"stdout","time":10789.119402677,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":10789.327103324,"data":"{'data_products': 78, 'policies': 7, 'execution_time': 730.3800046443939, 'operations': 1092, 'triples_before': 3068, 'triples_after': 13364}\n"}
+,{"stream_name":"stdout","time":10789.327187294,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":10876.676026461,"data":"{'data_products': 77, 'policies': 7, 'execution_time': 698.3285155296326, 'operations': 1078, 'triples_before': 3031, 'triples_after': 13195}\n"}
+,{"stream_name":"stdout","time":10876.678403775,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":10876.890080983,"data":"{'data_products': 77, 'policies': 7, 'execution_time': 698.3285155296326, 'operations': 1078, 'triples_before': 3031, 'triples_after': 13195}\n"}
+,{"stream_name":"stdout","time":10876.890160531,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":10927.52379278,"data":"{'data_products': 79, 'policies': 7, 'execution_time': 767.1493065357208, 'operations': 1106, 'triples_before': 3105, 'triples_after': 13533}\n"}
+,{"stream_name":"stdout","time":10927.525901913,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":10927.738799205,"data":"{'data_products': 79, 'policies': 7, 'execution_time': 767.1493065357208, 'operations': 1106, 'triples_before': 3105, 'triples_after': 13533}\n"}
+,{"stream_name":"stdout","time":10927.738831239,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":11498.153505178,"data":"{'data_products': 76, 'policies': 7, 'execution_time': 708.2182371616364, 'operations': 1064, 'triples_before': 2994, 'triples_after': 13026}\n"}
+,{"stream_name":"stdout","time":11498.154195157,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":11498.36834445,"data":"{'data_products': 76, 'policies': 7, 'execution_time': 708.2182371616364, 'operations': 1064, 'triples_before': 2994, 'triples_after': 13026}\n"}
+,{"stream_name":"stdout","time":11498.368380463,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":11593.990246126,"data":"{'data_products': 74, 'policies': 7, 'execution_time': 665.581090927124, 'operations': 1036, 'triples_before': 2920, 'triples_after': 12688}\n"}
+,{"stream_name":"stdout","time":11593.992093678,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":11594.204728619,"data":"{'data_products': 74, 'policies': 7, 'execution_time': 665.581090927124, 'operations': 1036, 'triples_before': 2920, 'triples_after': 12688}\n"}
+,{"stream_name":"stdout","time":11594.20481837,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":11597.159940402,"data":"{'data_products': 75, 'policies': 7, 'execution_time': 719.4449608325958, 'operations': 1050, 'triples_before': 2957, 'triples_after': 12857}\n"}
+,{"stream_name":"stdout","time":11597.164488361,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":11597.364179474,"data":"{'data_products': 75, 'policies': 7, 'execution_time': 719.4449608325958, 'operations': 1050, 'triples_before': 2957, 'triples_after': 12857}\n"}
+,{"stream_name":"stdout","time":11597.364252148,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":12134.415793207,"data":"{'data_products': 71, 'policies': 7, 'execution_time': 635.2666053771973, 'operations': 994, 'triples_before': 2809, 'triples_after': 12181}\n"}
+,{"stream_name":"stdout","time":12134.418569704,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":12134.632060905,"data":"{'data_products': 71, 'policies': 7, 'execution_time': 635.2666053771973, 'operations': 994, 'triples_before': 2809, 'triples_after': 12181}\n"}
+,{"stream_name":"stdout","time":12134.632092096,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":12256.539368991,"data":"{'data_products': 72, 'policies': 7, 'execution_time': 658.3320825099945, 'operations': 1008, 'triples_before': 2846, 'triples_after': 12350}\n"}
+,{"stream_name":"stdout","time":12256.541767581,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":12256.754557312,"data":"{'data_products': 72, 'policies': 7, 'execution_time': 658.3320825099945, 'operations': 1008, 'triples_before': 2846, 'triples_after': 12350}\n"}
+,{"stream_name":"stdout","time":12256.754638773,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":12324.714833914,"data":"{'data_products': 73, 'policies': 7, 'execution_time': 729.9564394950867, 'operations': 1022, 'triples_before': 2883, 'triples_after': 12519}\n"}
+,{"stream_name":"stdout","time":12324.717479388,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":12324.93041649,"data":"{'data_products': 73, 'policies': 7, 'execution_time': 729.9564394950867, 'operations': 1022, 'triples_before': 2883, 'triples_after': 12519}\n"}
+,{"stream_name":"stdout","time":12324.930448545,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":12770.647081223,"data":"{'data_products': 70, 'policies': 7, 'execution_time': 635.35986161232, 'operations': 980, 'triples_before': 2772, 'triples_after': 12012}\n"}
+,{"stream_name":"stdout","time":12770.649096769,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":12770.876087723,"data":"{'data_products': 70, 'policies': 7, 'execution_time': 635.35986161232, 'operations': 980, 'triples_before': 2772, 'triples_after': 12012}\n"}
+,{"stream_name":"stdout","time":12770.876119713,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":12800.930050447,"data":"{'data_products': 69, 'policies': 6, 'execution_time': 543.5466222763062, 'operations': 828, 'triples_before': 2735, 'triples_after': 10532}\n"}
+,{"stream_name":"stdout","time":12800.932422561,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":12801.152791352,"data":"{'data_products': 69, 'policies': 6, 'execution_time': 543.5466222763062, 'operations': 828, 'triples_before': 2735, 'triples_after': 10532}\n"}
+,{"stream_name":"stdout","time":12801.152822845,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":12831.941671187,"data":"{'data_products': 68, 'policies': 6, 'execution_time': 506.287880897522, 'operations': 816, 'triples_before': 2698, 'triples_after': 10382}\n"}
+,{"stream_name":"stdout","time":12831.943703444,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":12832.158799811,"data":"{'data_products': 68, 'policies': 6, 'execution_time': 506.287880897522, 'operations': 816, 'triples_before': 2698, 'triples_after': 10382}\n"}
+,{"stream_name":"stdout","time":12832.158831007,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":13238.815497021,"data":"{'data_products': 65, 'policies': 6, 'execution_time': 467.3931140899658, 'operations': 780, 'triples_before': 2587, 'triples_after': 9932}\n"}
+,{"stream_name":"stdout","time":13238.816917529,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":13239.030865897,"data":"{'data_products': 65, 'policies': 6, 'execution_time': 467.3931140899658, 'operations': 780, 'triples_before': 2587, 'triples_after': 9932}\n"}
+,{"stream_name":"stdout","time":13239.0309004,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":13321.425035875,"data":"{'data_products': 66, 'policies': 6, 'execution_time': 519.7199354171753, 'operations': 792, 'triples_before': 2624, 'triples_after': 10082}\n"}
+,{"stream_name":"stdout","time":13321.427228712,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":13321.640185706,"data":"{'data_products': 66, 'policies': 6, 'execution_time': 519.7199354171753, 'operations': 792, 'triples_before': 2624, 'triples_after': 10082}\n"}
+,{"stream_name":"stdout","time":13321.640217319,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":13369.287918737,"data":"{'data_products': 67, 'policies': 6, 'execution_time': 536.4132792949677, 'operations': 804, 'triples_before': 2661, 'triples_after': 10232}\n"}
+,{"stream_name":"stdout","time":13369.290484477,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":13369.503285362,"data":"{'data_products': 67, 'policies': 6, 'execution_time': 536.4132792949677, 'operations': 804, 'triples_before': 2661, 'triples_after': 10232}\n"}
+,{"stream_name":"stdout","time":13369.503315908,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":13718.136623389,"data":"{'data_products': 62, 'policies': 6, 'execution_time': 478.4874691963196, 'operations': 744, 'triples_before': 2476, 'triples_after': 9482}\n"}
+,{"stream_name":"stdout","time":13718.139084486,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":13718.352491578,"data":"{'data_products': 62, 'policies': 6, 'execution_time': 478.4874691963196, 'operations': 744, 'triples_before': 2476, 'triples_after': 9482}\n"}
+,{"stream_name":"stdout","time":13718.352525278,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":13796.59034578,"data":"{'data_products': 64, 'policies': 6, 'execution_time': 474.6208417415619, 'operations': 768, 'triples_before': 2550, 'triples_after': 9782}\n"}
+,{"stream_name":"stdout","time":13796.59251466,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":13796.806528495,"data":"{'data_products': 64, 'policies': 6, 'execution_time': 474.6208417415619, 'operations': 768, 'triples_before': 2550, 'triples_after': 9782}\n"}
+,{"stream_name":"stdout","time":13796.806600449,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":13827.520019403,"data":"{'data_products': 63, 'policies': 6, 'execution_time': 457.3344039916992, 'operations': 756, 'triples_before': 2513, 'triples_after': 9632}\n"}
+,{"stream_name":"stdout","time":13827.523448941,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":13827.735357171,"data":"{'data_products': 63, 'policies': 6, 'execution_time': 457.3344039916992, 'operations': 756, 'triples_before': 2513, 'triples_after': 9632}\n"}
+,{"stream_name":"stdout","time":13827.735424824,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":14083.139993343,"data":"{'data_products': 59, 'policies': 5, 'execution_time': 364.2425239086151, 'operations': 590, 'triples_before': 2365, 'triples_after': 7911}\n"}
+,{"stream_name":"stdout","time":14083.142571631,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":14083.354974858,"data":"{'data_products': 59, 'policies': 5, 'execution_time': 364.2425239086151, 'operations': 590, 'triples_before': 2365, 'triples_after': 7911}\n"}
+,{"stream_name":"stdout","time":14083.355006968,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":14239.482381522,"data":"{'data_products': 60, 'policies': 6, 'execution_time': 442.37881779670715, 'operations': 720, 'triples_before': 2402, 'triples_after': 9182}\n"}
+,{"stream_name":"stdout","time":14239.482451957,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":14239.693793824,"data":"{'data_products': 60, 'policies': 6, 'execution_time': 442.37881779670715, 'operations': 720, 'triples_before': 2402, 'triples_after': 9182}\n"}
+,{"stream_name":"stdout","time":14239.693863494,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":14305.852803188,"data":"{'data_products': 61, 'policies': 6, 'execution_time': 477.5764219760895, 'operations': 732, 'triples_before': 2439, 'triples_after': 9332}\n"}
+,{"stream_name":"stdout","time":14305.854941237,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":14306.069040547,"data":"{'data_products': 61, 'policies': 6, 'execution_time': 477.5764219760895, 'operations': 732, 'triples_before': 2439, 'triples_after': 9332}\n"}
+,{"stream_name":"stdout","time":14306.069072777,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":14428.503146921,"data":"{'data_products': 58, 'policies': 5, 'execution_time': 344.6594693660736, 'operations': 580, 'triples_before': 2328, 'triples_after': 7780}\n"}
+,{"stream_name":"stdout","time":14428.506544739,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":14428.720588001,"data":"{'data_products': 58, 'policies': 5, 'execution_time': 344.6594693660736, 'operations': 580, 'triples_before': 2328, 'triples_after': 7780}\n"}
+,{"stream_name":"stdout","time":14428.720664988,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":14580.939169852,"data":"{'data_products': 57, 'policies': 5, 'execution_time': 340.97864413261414, 'operations': 570, 'triples_before': 2291, 'triples_after': 7649}\n"}
+,{"stream_name":"stdout","time":14580.941749751,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":14581.174872275,"data":"{'data_products': 57, 'policies': 5, 'execution_time': 340.97864413261414, 'operations': 570, 'triples_before': 2291, 'triples_after': 7649}\n"}
+,{"stream_name":"stdout","time":14581.174906688,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":14652.151219588,"data":"{'data_products': 56, 'policies': 5, 'execution_time': 345.743656873703, 'operations': 560, 'triples_before': 2254, 'triples_after': 7518}\n"}
+,{"stream_name":"stdout","time":14652.153304443,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":14652.368424498,"data":"{'data_products': 56, 'policies': 5, 'execution_time': 345.743656873703, 'operations': 560, 'triples_before': 2254, 'triples_after': 7518}\n"}
+,{"stream_name":"stdout","time":14652.368471551,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":14768.734106499,"data":"{'data_products': 55, 'policies': 5, 'execution_time': 339.7711088657379, 'operations': 550, 'triples_before': 2217, 'triples_after': 7387}\n"}
+,{"stream_name":"stdout","time":14768.735748042,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":14768.94956595,"data":"{'data_products': 55, 'policies': 5, 'execution_time': 339.7711088657379, 'operations': 550, 'triples_before': 2217, 'triples_after': 7387}\n"}
+,{"stream_name":"stdout","time":14768.94963202,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":14915.129681345,"data":"{'data_products': 54, 'policies': 5, 'execution_time': 333.532386302948, 'operations': 540, 'triples_before': 2180, 'triples_after': 7256}\n"}
+,{"stream_name":"stdout","time":14915.132046534,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":14915.344389171,"data":"{'data_products': 54, 'policies': 5, 'execution_time': 333.532386302948, 'operations': 540, 'triples_before': 2180, 'triples_after': 7256}\n"}
+,{"stream_name":"stdout","time":14915.344419928,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":14972.405595021,"data":"{'data_products': 53, 'policies': 5, 'execution_time': 319.52240538597107, 'operations': 530, 'triples_before': 2143, 'triples_after': 7125}\n"}
+,{"stream_name":"stdout","time":14972.407651036,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":14972.621938736,"data":"{'data_products': 53, 'policies': 5, 'execution_time': 319.52240538597107, 'operations': 530, 'triples_before': 2143, 'triples_after': 7125}\n"}
+,{"stream_name":"stdout","time":14972.622016226,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15057.542700229,"data":"{'data_products': 50, 'policies': 5, 'execution_time': 288.389883518219, 'operations': 500, 'triples_before': 2032, 'triples_after': 6732}\n"}
+,{"stream_name":"stdout","time":15057.545195252,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15057.758949459,"data":"{'data_products': 50, 'policies': 5, 'execution_time': 288.389883518219, 'operations': 500, 'triples_before': 2032, 'triples_after': 6732}\n"}
+,{"stream_name":"stdout","time":15057.758980373,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15213.028866094,"data":"{'data_products': 51, 'policies': 5, 'execution_time': 296.99268317222595, 'operations': 510, 'triples_before': 2069, 'triples_after': 6863}\n"}
+,{"stream_name":"stdout","time":15213.031508676,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15213.245222258,"data":"{'data_products': 51, 'policies': 5, 'execution_time': 296.99268317222595, 'operations': 510, 'triples_before': 2069, 'triples_after': 6863}\n"}
+,{"stream_name":"stdout","time":15213.248302508,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15286.27969046,"data":"{'data_products': 49, 'policies': 4, 'execution_time': 228.08123636245728, 'operations': 392, 'triples_before': 1995, 'triples_after': 5670}\n"}
+,{"stream_name":"stdout","time":15286.281552855,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15286.496615855,"data":"{'data_products': 49, 'policies': 4, 'execution_time': 228.08123636245728, 'operations': 392, 'triples_before': 1995, 'triples_after': 5670}\n"}
+,{"stream_name":"stdout","time":15286.496663679,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15290.560450991,"data":"{'data_products': 52, 'policies': 5, 'execution_time': 317.4288384914398, 'operations': 520, 'triples_before': 2106, 'triples_after': 6994}\n"}
+,{"stream_name":"stdout","time":15290.562564697,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15290.763405722,"data":"{'data_products': 52, 'policies': 5, 'execution_time': 317.4288384914398, 'operations': 520, 'triples_before': 2106, 'triples_after': 6994}\n"}
+,{"stream_name":"stdout","time":15290.763444974,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15442.227517818,"data":"{'data_products': 48, 'policies': 4, 'execution_time': 228.60737252235413, 'operations': 384, 'triples_before': 1958, 'triples_after': 5558}\n"}
+,{"stream_name":"stdout","time":15442.228127815,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15442.442456621,"data":"{'data_products': 48, 'policies': 4, 'execution_time': 228.60737252235413, 'operations': 384, 'triples_before': 1958, 'triples_after': 5558}\n"}
+,{"stream_name":"stdout","time":15442.44253235,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15485.97804848,"data":"{'data_products': 44, 'policies': 4, 'execution_time': 199.04840731620789, 'operations': 352, 'triples_before': 1810, 'triples_after': 5110}\n"}
+,{"stream_name":"stdout","time":15485.979487568,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15486.194183954,"data":"{'data_products': 44, 'policies': 4, 'execution_time': 199.04840731620789, 'operations': 352, 'triples_before': 1810, 'triples_after': 5110}\n"}
+,{"stream_name":"stdout","time":15486.194215268,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15512.14416074,"data":"{'data_products': 47, 'policies': 4, 'execution_time': 220.56955456733704, 'operations': 376, 'triples_before': 1921, 'triples_after': 5446}\n"}
+,{"stream_name":"stdout","time":15512.146778567,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15512.347330709,"data":"{'data_products': 47, 'policies': 4, 'execution_time': 220.56955456733704, 'operations': 376, 'triples_before': 1921, 'triples_after': 5446}\n"}
+,{"stream_name":"stdout","time":15512.347370811,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15647.976107181,"data":"{'data_products': 45, 'policies': 4, 'execution_time': 205.32489347457886, 'operations': 360, 'triples_before': 1847, 'triples_after': 5222}\n"}
+,{"stream_name":"stdout","time":15647.978540802,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15648.193631331,"data":"{'data_products': 45, 'policies': 4, 'execution_time': 205.32489347457886, 'operations': 360, 'triples_before': 1847, 'triples_after': 5222}\n"}
+,{"stream_name":"stdout","time":15648.193664543,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15676.075619992,"data":"{'data_products': 43, 'policies': 4, 'execution_time': 189.74803137779236, 'operations': 344, 'triples_before': 1773, 'triples_after': 4998}\n"}
+,{"stream_name":"stdout","time":15676.078486819,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15676.278511708,"data":"{'data_products': 43, 'policies': 4, 'execution_time': 189.74803137779236, 'operations': 344, 'triples_before': 1773, 'triples_after': 4998}\n"}
+,{"stream_name":"stdout","time":15676.278598741,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15738.584036063,"data":"{'data_products': 46, 'policies': 4, 'execution_time': 225.8998908996582, 'operations': 368, 'triples_before': 1884, 'triples_after': 5334}\n"}
+,{"stream_name":"stdout","time":15738.586113964,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15738.800812354,"data":"{'data_products': 46, 'policies': 4, 'execution_time': 225.8998908996582, 'operations': 368, 'triples_before': 1884, 'triples_after': 5334}\n"}
+,{"stream_name":"stdout","time":15738.800843819,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15815.995987922,"data":"{'data_products': 38, 'policies': 3, 'execution_time': 139.53545832633972, 'operations': 228, 'triples_before': 1588, 'triples_after': 3716}\n"}
+,{"stream_name":"stdout","time":15815.998670624,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15816.213967397,"data":"{'data_products': 38, 'policies': 3, 'execution_time': 139.53545832633972, 'operations': 228, 'triples_before': 1588, 'triples_after': 3716}\n"}
+,{"stream_name":"stdout","time":15816.214008462,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15836.221745005,"data":"{'data_products': 42, 'policies': 4, 'execution_time': 187.67056107521057, 'operations': 336, 'triples_before': 1736, 'triples_after': 4886}\n"}
+,{"stream_name":"stdout","time":15836.225468255,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15836.428385536,"data":"{'data_products': 42, 'policies': 4, 'execution_time': 187.67056107521057, 'operations': 336, 'triples_before': 1736, 'triples_after': 4886}\n"}
+,{"stream_name":"stdout","time":15836.428429292,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15917.006140047,"data":"{'data_products': 41, 'policies': 4, 'execution_time': 178.08458971977234, 'operations': 328, 'triples_before': 1699, 'triples_after': 4774}\n"}
+,{"stream_name":"stdout","time":15917.009480687,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15917.222314919,"data":"{'data_products': 41, 'policies': 4, 'execution_time': 178.08458971977234, 'operations': 328, 'triples_before': 1699, 'triples_after': 4774}\n"}
+,{"stream_name":"stdout","time":15917.222345931,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":15953.647488612,"data":"{'data_products': 37, 'policies': 3, 'execution_time': 137.15457677841187, 'operations': 222, 'triples_before': 1551, 'triples_after': 3623}\n"}
+,{"stream_name":"stdout","time":15953.649526788,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15953.863474185,"data":"{'data_products': 37, 'policies': 3, 'execution_time': 137.15457677841187, 'operations': 222, 'triples_before': 1551, 'triples_after': 3623}\n"}
+,{"stream_name":"stdout","time":15953.863552775,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":15967.824947424,"data":"{'data_products': 39, 'policies': 3, 'execution_time': 130.96206665039062, 'operations': 234, 'triples_before': 1625, 'triples_after': 3809}\n"}
+,{"stream_name":"stdout","time":15967.829454337,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":15968.028028847,"data":"{'data_products': 39, 'policies': 3, 'execution_time': 130.96206665039062, 'operations': 234, 'triples_before': 1625, 'triples_after': 3809}\n"}
+,{"stream_name":"stdout","time":15968.028147172,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16078.409818658,"data":"{'data_products': 33, 'policies': 3, 'execution_time': 124.33088731765747, 'operations': 198, 'triples_before': 1403, 'triples_after': 3251}\n"}
+,{"stream_name":"stdout","time":16078.412386791,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16078.628030575,"data":"{'data_products': 33, 'policies': 3, 'execution_time': 124.33088731765747, 'operations': 198, 'triples_before': 1403, 'triples_after': 3251}\n"}
+,{"stream_name":"stdout","time":16078.628114634,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16085.783565808,"data":"{'data_products': 40, 'policies': 4, 'execution_time': 168.09630680084229, 'operations': 320, 'triples_before': 1662, 'triples_after': 4662}\n"}
+,{"stream_name":"stdout","time":16085.783661047,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16085.983325113,"data":"{'data_products': 40, 'policies': 4, 'execution_time': 168.09630680084229, 'operations': 320, 'triples_before': 1662, 'triples_after': 4662}\n"}
+,{"stream_name":"stdout","time":16085.98341003,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16092.598886002,"data":"{'data_products': 36, 'policies': 3, 'execution_time': 124.48435640335083, 'operations': 216, 'triples_before': 1514, 'triples_after': 3530}\n"}
+,{"stream_name":"stdout","time":16092.601488874,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16092.80212059,"data":"{'data_products': 36, 'policies': 3, 'execution_time': 124.48435640335083, 'operations': 216, 'triples_before': 1514, 'triples_after': 3530}\n"}
+,{"stream_name":"stdout","time":16092.802201425,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16180.020017884,"data":"{'data_products': 31, 'policies': 3, 'execution_time': 101.22967028617859, 'operations': 186, 'triples_before': 1329, 'triples_after': 3065}\n"}
+,{"stream_name":"stdout","time":16180.022220886,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16180.234874808,"data":"{'data_products': 31, 'policies': 3, 'execution_time': 101.22967028617859, 'operations': 186, 'triples_before': 1329, 'triples_after': 3065}\n"}
+,{"stream_name":"stdout","time":16180.234906241,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16198.743718267,"data":"{'data_products': 35, 'policies': 3, 'execution_time': 112.5093686580658, 'operations': 210, 'triples_before': 1477, 'triples_after': 3437}\n"}
+,{"stream_name":"stdout","time":16198.746055224,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16198.947043404,"data":"{'data_products': 35, 'policies': 3, 'execution_time': 112.5093686580658, 'operations': 210, 'triples_before': 1477, 'triples_after': 3437}\n"}
+,{"stream_name":"stdout","time":16198.947084622,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16207.55613976,"data":"{'data_products': 34, 'policies': 3, 'execution_time': 114.6867880821228, 'operations': 204, 'triples_before': 1440, 'triples_after': 3344}\n"}
+,{"stream_name":"stdout","time":16207.558515505,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16207.759409274,"data":"{'data_products': 34, 'policies': 3, 'execution_time': 114.6867880821228, 'operations': 204, 'triples_before': 1440, 'triples_after': 3344}\n"}
+,{"stream_name":"stdout","time":16207.759452511,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16245.26016334,"data":"{'data_products': 26, 'policies': 2, 'execution_time': 64.99673461914062, 'operations': 104, 'triples_before': 1144, 'triples_after': 2106}\n"}
+,{"stream_name":"stdout","time":16245.262909548,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16245.47807596,"data":"{'data_products': 26, 'policies': 2, 'execution_time': 64.99673461914062, 'operations': 104, 'triples_before': 1144, 'triples_after': 2106}\n"}
+,{"stream_name":"stdout","time":16245.478177542,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16295.261235033,"data":"{'data_products': 30, 'policies': 3, 'execution_time': 87.41438722610474, 'operations': 180, 'triples_before': 1292, 'triples_after': 2972}\n"}
+,{"stream_name":"stdout","time":16295.263470721,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16295.482753569,"data":"{'data_products': 30, 'policies': 3, 'execution_time': 87.41438722610474, 'operations': 180, 'triples_before': 1292, 'triples_after': 2972}\n"}
+,{"stream_name":"stdout","time":16295.482788738,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16295.932219653,"data":"{'data_products': 25, 'policies': 2, 'execution_time': 50.24056005477905, 'operations': 100, 'triples_before': 1107, 'triples_after': 2032}\n"}
+,{"stream_name":"stdout","time":16295.934472899,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16296.136080553,"data":"{'data_products': 25, 'policies': 2, 'execution_time': 50.24056005477905, 'operations': 100, 'triples_before': 1107, 'triples_after': 2032}\n"}
+,{"stream_name":"stdout","time":16296.136124885,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16321.638149237,"data":"{'data_products': 32, 'policies': 3, 'execution_time': 122.38607430458069, 'operations': 192, 'triples_before': 1366, 'triples_after': 3158}\n"}
+,{"stream_name":"stdout","time":16321.640082975,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16321.841669668,"data":"{'data_products': 32, 'policies': 3, 'execution_time': 122.38607430458069, 'operations': 192, 'triples_before': 1366, 'triples_after': 3158}\n"}
+,{"stream_name":"stdout","time":16321.841755203,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16339.490812712,"data":"{'data_products': 20, 'policies': 2, 'execution_time': 43.378926515579224, 'operations': 80, 'triples_before': 922, 'triples_after': 1662}\n"}
+,{"stream_name":"stdout","time":16339.492172711,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16339.708142249,"data":"{'data_products': 20, 'policies': 2, 'execution_time': 43.378926515579224, 'operations': 80, 'triples_before': 922, 'triples_after': 1662}\n"}
+,{"stream_name":"stdout","time":16339.708175063,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16354.961396589,"data":"{'data_products': 27, 'policies': 2, 'execution_time': 59.345465660095215, 'operations': 108, 'triples_before': 1181, 'triples_after': 2180}\n"}
+,{"stream_name":"stdout","time":16354.964163694,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16355.164059553,"data":"{'data_products': 27, 'policies': 2, 'execution_time': 59.345465660095215, 'operations': 108, 'triples_before': 1181, 'triples_after': 2180}\n"}
+,{"stream_name":"stdout","time":16355.164099708,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16355.488050822,"data":"{'data_products': 19, 'policies': 1, 'execution_time': 15.835489511489868, 'operations': 38, 'triples_before': 885, 'triples_after': 1227}\n"}
+,{"stream_name":"stdout","time":16355.491487618,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16355.691203978,"data":"{'data_products': 19, 'policies': 1, 'execution_time': 15.835489511489868, 'operations': 38, 'triples_before': 885, 'triples_after': 1227}\n"}
+,{"stream_name":"stdout","time":16355.691329559,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16374.884909006,"data":"{'data_products': 16, 'policies': 1, 'execution_time': 19.10176181793213, 'operations': 32, 'triples_before': 774, 'triples_after': 1062}\n"}
+,{"stream_name":"stdout","time":16374.887192896,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16375.103851797,"data":"{'data_products': 16, 'policies': 1, 'execution_time': 19.10176181793213, 'operations': 32, 'triples_before': 774, 'triples_after': 1062}\n"}
+,{"stream_name":"stdout","time":16375.103884379,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16379.823611385,"data":"{'data_products': 29, 'policies': 2, 'execution_time': 57.956650733947754, 'operations': 116, 'triples_before': 1255, 'triples_after': 2328}\n"}
+,{"stream_name":"stdout","time":16379.825494759,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16380.026739158,"data":"{'data_products': 29, 'policies': 2, 'execution_time': 57.956650733947754, 'operations': 116, 'triples_before': 1255, 'triples_after': 2328}\n"}
+,{"stream_name":"stdout","time":16380.026778634,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16388.989507649,"data":"{'data_products': 11, 'policies': 1, 'execution_time': 13.81579065322876, 'operations': 22, 'triples_before': 589, 'triples_after': 787}\n"}
+,{"stream_name":"stdout","time":16388.991620129,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16389.192635191,"data":"{'data_products': 11, 'policies': 1, 'execution_time': 13.81579065322876, 'operations': 22, 'triples_before': 589, 'triples_after': 787}\n"}
+,{"stream_name":"stdout","time":16389.192709668,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16401.676152925,"data":"{'data_products': 10, 'policies': 1, 'execution_time': 12.549917459487915, 'operations': 20, 'triples_before': 552, 'triples_after': 732}\n"}
+,{"stream_name":"stdout","time":16401.678518539,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16401.879966744,"data":"{'data_products': 10, 'policies': 1, 'execution_time': 12.549917459487915, 'operations': 20, 'triples_before': 552, 'triples_after': 732}\n"}
+,{"stream_name":"stdout","time":16401.880017645,"data":"saved /kaggle/working/results/fig14c_part_1.csv\n"}
+,{"stream_name":"stdout","time":16407.847619455,"data":"{'data_products': 24, 'policies': 2, 'execution_time': 52.59272003173828, 'operations': 96, 'triples_before': 1070, 'triples_after': 1958}\n"}
+,{"stream_name":"stdout","time":16407.849327399,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16408.065027876,"data":"{'data_products': 24, 'policies': 2, 'execution_time': 52.59272003173828, 'operations': 96, 'triples_before': 1070, 'triples_after': 1958}\n"}
+,{"stream_name":"stdout","time":16408.065064069,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16430.368834643,"data":"{'data_products': 28, 'policies': 2, 'execution_time': 50.324458360672, 'operations': 112, 'triples_before': 1218, 'triples_after': 2254}\n"}
+,{"stream_name":"stdout","time":16430.370825093,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16430.572023373,"data":"{'data_products': 28, 'policies': 2, 'execution_time': 50.324458360672, 'operations': 112, 'triples_before': 1218, 'triples_after': 2254}\n"}
+,{"stream_name":"stdout","time":16430.572142231,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16441.0543361,"data":"{'data_products': 21, 'policies': 2, 'execution_time': 33.027236461639404, 'operations': 84, 'triples_before': 959, 'triples_after': 1736}\n"}
+,{"stream_name":"stdout","time":16441.056239717,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16441.273694585,"data":"{'data_products': 21, 'policies': 2, 'execution_time': 33.027236461639404, 'operations': 84, 'triples_before': 959, 'triples_after': 1736}\n"}
+,{"stream_name":"stdout","time":16441.273726346,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16455.356936931,"data":"{'data_products': 18, 'policies': 1, 'execution_time': 14.012593746185303, 'operations': 36, 'triples_before': 848, 'triples_after': 1172}\n"}
+,{"stream_name":"stdout","time":16455.358991092,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16455.560162637,"data":"{'data_products': 18, 'policies': 1, 'execution_time': 14.012593746185303, 'operations': 36, 'triples_before': 848, 'triples_after': 1172}\n"}
+,{"stream_name":"stdout","time":16455.560202354,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16467.096187416,"data":"{'data_products': 15, 'policies': 1, 'execution_time': 11.529639482498169, 'operations': 30, 'triples_before': 737, 'triples_after': 1007}\n"}
+,{"stream_name":"stdout","time":16467.098252156,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16467.29949558,"data":"{'data_products': 15, 'policies': 1, 'execution_time': 11.529639482498169, 'operations': 30, 'triples_before': 737, 'triples_after': 1007}\n"}
+,{"stream_name":"stdout","time":16467.299578778,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16468.084531664,"data":"{'data_products': 23, 'policies': 2, 'execution_time': 37.42584753036499, 'operations': 92, 'triples_before': 1033, 'triples_after': 1884}\n"}
+,{"stream_name":"stdout","time":16468.086821228,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16468.288126324,"data":"{'data_products': 23, 'policies': 2, 'execution_time': 37.42584753036499, 'operations': 92, 'triples_before': 1033, 'triples_after': 1884}\n"}
+,{"stream_name":"stdout","time":16468.28820554,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16476.325170599,"data":"{'data_products': 12, 'policies': 1, 'execution_time': 9.123669862747192, 'operations': 24, 'triples_before': 626, 'triples_after': 842}\n"}
+,{"stream_name":"stdout","time":16476.327345833,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16476.544521114,"data":"{'data_products': 12, 'policies': 1, 'execution_time': 9.123669862747192, 'operations': 24, 'triples_before': 626, 'triples_after': 842}\n"}
+,{"stream_name":"stdout","time":16476.544555341,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16476.629978949,"data":"{'data_products': 9, 'policies': 0, 'execution_time': 0.21557092666625977, 'operations': 0, 'triples_before': 515, 'triples_after': 506}\n"}
+,{"stream_name":"stdout","time":16476.632105681,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16476.833479403,"data":"{'data_products': 9, 'policies': 0, 'execution_time': 0.21557092666625977, 'operations': 0, 'triples_before': 515, 'triples_after': 506}\n"}
+,{"stream_name":"stdout","time":16476.83351087,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16476.861523524,"data":"{'data_products': 7, 'policies': 0, 'execution_time': 0.15156269073486328, 'operations': 0, 'triples_before': 441, 'triples_after': 434}\n"}
+,{"stream_name":"stdout","time":16476.863486296,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16477.064846137,"data":"{'data_products': 7, 'policies': 0, 'execution_time': 0.15156269073486328, 'operations': 0, 'triples_before': 441, 'triples_after': 434}\n"}
+,{"stream_name":"stdout","time":16477.064877644,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16477.100807651,"data":"{'data_products': 5, 'policies': 0, 'execution_time': 0.17919588088989258, 'operations': 0, 'triples_before': 367, 'triples_after': 362}\n"}
+,{"stream_name":"stdout","time":16477.102775411,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16477.221870015,"data":"{'data_products': 3, 'policies': 0, 'execution_time': 0.0723581314086914, 'operations': 0, 'triples_before': 293, 'triples_after': 290}\n"}
+,{"stream_name":"stdout","time":16477.223756929,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16477.296498349,"data":"{'data_products': 1, 'policies': 0, 'execution_time': 0.03587532043457031, 'operations': 0, 'triples_before': 219, 'triples_after': 218}\n"}
+,{"stream_name":"stdout","time":16477.298634756,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16477.304214276,"data":"{'data_products': 5, 'policies': 0, 'execution_time': 0.17919588088989258, 'operations': 0, 'triples_before': 367, 'triples_after': 362}\n"}
+,{"stream_name":"stdout","time":16477.3042455,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16477.304250841,"data":"{'data_products': 3, 'policies': 0, 'execution_time': 0.0723581314086914, 'operations': 0, 'triples_before': 293, 'triples_after': 290}\n"}
+,{"stream_name":"stdout","time":16477.304255601,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16477.304282934,"data":"{'data_products': 1, 'policies': 0, 'execution_time': 0.03587532043457031, 'operations': 0, 'triples_before': 219, 'triples_after': 218}\n"}
+,{"stream_name":"stdout","time":16477.304288081,"data":"saved /kaggle/working/results/fig14c_part_2.csv\n"}
+,{"stream_name":"stdout","time":16502.336684158,"data":"{'data_products': 22, 'policies': 2, 'execution_time': 34.07220268249512, 'operations': 88, 'triples_before': 996, 'triples_after': 1810}\n"}
+,{"stream_name":"stdout","time":16502.338496098,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16502.539430835,"data":"{'data_products': 22, 'policies': 2, 'execution_time': 34.07220268249512, 'operations': 88, 'triples_before': 996, 'triples_after': 1810}\n"}
+,{"stream_name":"stdout","time":16502.539485737,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16515.331631134,"data":"{'data_products': 17, 'policies': 1, 'execution_time': 12.857044458389282, 'operations': 34, 'triples_before': 811, 'triples_after': 1117}\n"}
+,{"stream_name":"stdout","time":16515.3335265,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16515.543419671,"data":"{'data_products': 17, 'policies': 1, 'execution_time': 12.857044458389282, 'operations': 34, 'triples_before': 811, 'triples_after': 1117}\n"}
+,{"stream_name":"stdout","time":16515.543464988,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16525.972789885,"data":"{'data_products': 14, 'policies': 1, 'execution_time': 10.440741777420044, 'operations': 28, 'triples_before': 700, 'triples_after': 952}\n"}
+,{"stream_name":"stdout","time":16525.974662695,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16526.175861009,"data":"{'data_products': 14, 'policies': 1, 'execution_time': 10.440741777420044, 'operations': 28, 'triples_before': 700, 'triples_after': 952}\n"}
+,{"stream_name":"stdout","time":16526.175909351,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16535.832264087,"data":"{'data_products': 13, 'policies': 1, 'execution_time': 9.748385429382324, 'operations': 26, 'triples_before': 663, 'triples_after': 897}\n"}
+,{"stream_name":"stdout","time":16535.834068653,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.034971217,"data":"{'data_products': 13, 'policies': 1, 'execution_time': 9.748385429382324, 'operations': 26, 'triples_before': 663, 'triples_after': 897}\n"}
+,{"stream_name":"stdout","time":16536.035008644,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.168961309,"data":"{'data_products': 8, 'policies': 0, 'execution_time': 0.17806577682495117, 'operations': 0, 'triples_before': 478, 'triples_after': 470}\n"}
+,{"stream_name":"stdout","time":16536.170957566,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.364927242,"data":"{'data_products': 6, 'policies': 0, 'execution_time': 0.12513422966003418, 'operations': 0, 'triples_before': 404, 'triples_after': 398}\n"}
+,{"stream_name":"stdout","time":16536.366754633,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.371814561,"data":"{'data_products': 8, 'policies': 0, 'execution_time': 0.17806577682495117, 'operations': 0, 'triples_before': 478, 'triples_after': 470}\n"}
+,{"stream_name":"stdout","time":16536.371850863,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.371857926,"data":"{'data_products': 6, 'policies': 0, 'execution_time': 0.12513422966003418, 'operations': 0, 'triples_before': 404, 'triples_after': 398}\n"}
+,{"stream_name":"stdout","time":16536.371864468,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.505017089,"data":"{'data_products': 4, 'policies': 0, 'execution_time': 0.0820608139038086, 'operations': 0, 'triples_before': 330, 'triples_after': 326}\n"}
+,{"stream_name":"stdout","time":16536.507427726,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.602552692,"data":"{'data_products': 2, 'policies': 0, 'execution_time': 0.05144095420837402, 'operations': 0, 'triples_before': 256, 'triples_after': 254}\n"}
+,{"stream_name":"stdout","time":16536.604645143,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.708338205,"data":"{'data_products': 4, 'policies': 0, 'execution_time': 0.0820608139038086, 'operations': 0, 'triples_before': 330, 'triples_after': 326}\n"}
+,{"stream_name":"stdout","time":16536.70838007,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.708387636,"data":"{'data_products': 2, 'policies': 0, 'execution_time': 0.05144095420837402, 'operations': 0, 'triples_before': 256, 'triples_after': 254}\n"}
+,{"stream_name":"stdout","time":16536.708393368,"data":"saved /kaggle/working/results/fig14c_part_0.csv\n"}
+,{"stream_name":"stdout","time":16536.983957095,"data":"[0, 0, 0]\n"}
+,{"stream_name":"stdout","time":16537.052598673,"data":"Không có GPU hoặc cudf: bỏ qua mục này\n"}
+,{"stream_name":"stdout","time":16540.637336437,"data":"{\r\n"}
+,{"stream_name":"stdout","time":16540.637388006,"data":"  \"tp3_success\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637395161,"data":"    \"original|0002DCM|p1\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637420542,"data":"    \"original|UPENN-GBM_clinical_info_v21csv|p1\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637425416,"data":"    \"original|UPENN-GBM_clinical_info_v21csv|p1v2\": \"0/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637430141,"data":"    \"original|UPENN-GBM_clinical_info_v21csv|p2\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637434739,"data":"    \"original|UPENN-GBM_clinical_info_v21csv|p3\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637438908,"data":"    \"original|UPENN-GBM_clinical_info_v21csv|p5\": \"13/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637443122,"data":"    \"original|modelpkl|p4\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637447389,"data":"    \"patched|0002DCM|p1\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.63745224,"data":"    \"patched|UPENN-GBM_clinical_info_v21csv|p1\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637456639,"data":"    \"patched|UPENN-GBM_clinical_info_v21csv|p1v2\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637460898,"data":"    \"patched|UPENN-GBM_clinical_info_v21csv|p2\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637465322,"data":"    \"patched|UPENN-GBM_clinical_info_v21csv|p3\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637469726,"data":"    \"patched|UPENN-GBM_clinical_info_v21csv|p5\": \"20/20\",\r\n"}
+,{"stream_name":"stdout","time":16540.637473988,"data":"    \"patched|modelpkl|p4\": \"20/20\"\r\n"}
+,{"stream_name":"stdout","time":16540.637478177,"data":"  },\r\n"}
+,{"stream_name":"stdout","time":16540.637482383,"data":"  \"fig14a_original_median_ms\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637486716,"data":"    \"Privacy\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637491178,"data":"      \"planner_ms\": 641.7693,\r\n"}
+,{"stream_name":"stdout","time":16540.637495477,"data":"      \"translator_ms\": 0.0396\r\n"}
+,{"stream_name":"stdout","time":16540.637499556,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637503839,"data":"    \"Statistical Properties\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637508511,"data":"      \"planner_ms\": 548.3427,\r\n"}
+,{"stream_name":"stdout","time":16540.637513231,"data":"      \"translator_ms\": 0.0401\r\n"}
+,{"stream_name":"stdout","time":16540.637517435,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637521491,"data":"    \"Schema Validation\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637525659,"data":"      \"planner_ms\": 537.5527,\r\n"}
+,{"stream_name":"stdout","time":16540.637529918,"data":"      \"translator_ms\": 0.0395\r\n"}
+,{"stream_name":"stdout","time":16540.637533885,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637538176,"data":"    \"Fairness\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637542776,"data":"      \"planner_ms\": 556.532,\r\n"}
+,{"stream_name":"stdout","time":16540.637547038,"data":"      \"translator_ms\": 0.0393\r\n"}
+,{"stream_name":"stdout","time":16540.637551747,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637555817,"data":"    \"Data Consistency\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637560025,"data":"      \"planner_ms\": 581.9439,\r\n"}
+,{"stream_name":"stdout","time":16540.637564782,"data":"      \"translator_ms\": 0.0401\r\n"}
+,{"stream_name":"stdout","time":16540.637569142,"data":"    }\r\n"}
+,{"stream_name":"stdout","time":16540.637573132,"data":"  },\r\n"}
+,{"stream_name":"stdout","time":16540.63757719,"data":"  \"fig14a_corrected_median_ms\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637581442,"data":"    \"Privacy\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637585448,"data":"      \"planner_ms\": 508.52,\r\n"}
+,{"stream_name":"stdout","time":16540.637594388,"data":"      \"translator_ms\": 80.43,\r\n"}
+,{"stream_name":"stdout","time":16540.637598959,"data":"      \"udf_ms\": 98.98\r\n"}
+,{"stream_name":"stdout","time":16540.637603393,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637607923,"data":"    \"Statistical Properties\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637612063,"data":"      \"planner_ms\": 511.81,\r\n"}
+,{"stream_name":"stdout","time":16540.637616023,"data":"      \"translator_ms\": 61.68,\r\n"}
+,{"stream_name":"stdout","time":16540.637620536,"data":"      \"udf_ms\": 33.29\r\n"}
+,{"stream_name":"stdout","time":16540.637625276,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637629359,"data":"    \"Schema Validation\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637633371,"data":"      \"planner_ms\": 516.25,\r\n"}
+,{"stream_name":"stdout","time":16540.637637506,"data":"      \"translator_ms\": 40.19,\r\n"}
+,{"stream_name":"stdout","time":16540.63764165,"data":"      \"udf_ms\": 32.73\r\n"}
+,{"stream_name":"stdout","time":16540.637645782,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637649916,"data":"    \"Fairness\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637654678,"data":"      \"planner_ms\": 509.3,\r\n"}
+,{"stream_name":"stdout","time":16540.637659185,"data":"      \"translator_ms\": 84.61,\r\n"}
+,{"stream_name":"stdout","time":16540.637663499,"data":"      \"udf_ms\": 332.07\r\n"}
+,{"stream_name":"stdout","time":16540.63766782,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637672067,"data":"    \"Data Consistency\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637676606,"data":"      \"planner_ms\": 778.53,\r\n"}
+,{"stream_name":"stdout","time":16540.637680753,"data":"      \"translator_ms\": 74.49,\r\n"}
+,{"stream_name":"stdout","time":16540.637684753,"data":"      \"udf_ms\": 33.64\r\n"}
+,{"stream_name":"stdout","time":16540.637688992,"data":"    }\r\n"}
+,{"stream_name":"stdout","time":16540.637693312,"data":"  },\r\n"}
+,{"stream_name":"stdout","time":16540.637697655,"data":"  \"fig14b\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637701901,"data":"    \"rdfvalidator_rows\": 343552,\r\n"}
+,{"stream_name":"stdout","time":16540.637706023,"data":"    \"rdfvalidator_s\": 731.2928681373596,\r\n"}
+,{"stream_name":"stdout","time":16540.637710256,"data":"    \"shacl_share\": 0.6805714396595772,\r\n"}
+,{"stream_name":"stdout","time":16540.637716524,"data":"    \"framework_s_same_rows\": 0.6841487884521484,\r\n"}
+,{"stream_name":"stdout","time":16540.637720893,"data":"    \"framework_max_rows\": 21987328,\r\n"}
+,{"stream_name":"stdout","time":16540.637725235,"data":"    \"framework_max_s\": 44.265955686569214,\r\n"}
+,{"stream_name":"stdout","time":16540.637729573,"data":"    \"loglog_slope_rdfvalidator_ours\": 1.020070779513157,\r\n"}
+,{"stream_name":"stdout","time":16540.637733736,"data":"    \"loglog_slope_rdfvalidator_paper\": 1.0177126908036949,\r\n"}
+,{"stream_name":"stdout","time":16540.637737945,"data":"    \"focus_nodes_published_shape\": 0,\r\n"}
+,{"stream_name":"stdout","time":16540.637742285,"data":"    \"fixed_no_inference_s\": 250.5062758922577,\r\n"}
+,{"stream_name":"stdout","time":16540.637746852,"data":"    \"failures\": []\r\n"}
+,{"stream_name":"stdout","time":16540.637751148,"data":"  },\r\n"}
+,{"stream_name":"stdout","time":16540.637755396,"data":"  \"fig14c\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637759462,"data":"    \"points\": 100,\r\n"}
+,{"stream_name":"stdout","time":16540.637763793,"data":"    \"operations_all_match\": true,\r\n"}
+,{"stream_name":"stdout","time":16540.63776807,"data":"    \"median_time_ratio\": 3.4661943274905096,\r\n"}
+,{"stream_name":"stdout","time":16540.637776916,"data":"    \"30_products\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637781528,"data":"      \"operations\": 180,\r\n"}
+,{"stream_name":"stdout","time":16540.637785777,"data":"      \"ours_s\": 87.41438722610474,\r\n"}
+,{"stream_name":"stdout","time":16540.637790309,"data":"      \"paper_s\": 30.681531190872192\r\n"}
+,{"stream_name":"stdout","time":16540.637794952,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637799205,"data":"    \"90_products\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637803434,"data":"      \"operations\": 1620,\r\n"}
+,{"stream_name":"stdout","time":16540.637807949,"data":"      \"ours_s\": 1158.5237929821014,\r\n"}
+,{"stream_name":"stdout","time":16540.63781295,"data":"      \"paper_s\": 307.8103413581848\r\n"}
+,{"stream_name":"stdout","time":16540.637817028,"data":"    },\r\n"}
+,{"stream_name":"stdout","time":16540.637821244,"data":"    \"100_products\": {\r\n"}
+,{"stream_name":"stdout","time":16540.637825382,"data":"      \"operations\": 2000,\r\n"}
+,{"stream_name":"stdout","time":16540.637829516,"data":"      \"ours_s\": 1525.1225407123566,\r\n"}
+,{"stream_name":"stdout","time":16540.637833795,"data":"      \"paper_s\": 386.25659918785095\r\n"}
+,{"stream_name":"stdout","time":16540.63783837,"data":"    }\r\n"}
+,{"stream_name":"stdout","time":16540.637842405,"data":"  }\r\n"}
+,{"stream_name":"stdout","time":16540.63784654,"data":"}\r\n"}
+,{"stream_name":"stdout","time":16541.055285903,"data":"-rw-r--r-- 1 root root 576582 Dec 24 21:52 results.zip\r\n"}
+,{"stream_name":"stderr","time":16545.696902077,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16545.69696273,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16545.94715773,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16545.947225848,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16546.989705914,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":16547.145245252,"data":"[NbConvertApp] Writing 891148 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":16550.452204029,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16551.407847807,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":16551.407910582,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16551.408281487,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16551.408710915,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16551.409203251,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16551.409726836,"data":"[NbConvertApp] Writing 546454 bytes to __results__.html\n"}
+]

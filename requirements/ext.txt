@@ -1,0 +1,17 @@
+# Phần mở rộng, Python 3.11: mọi thực nghiệm trừ TN6 (cần thêm Jena, TopBraid, Deequ, xem extension/README.md mục 9) và TN9a (ext9.txt)
+rdflib==7.0.0
+owlrl==6.0.2
+pyshacl==0.25.0
+pyparsing==3.1.4
+pandas==2.2.2
+numpy==2.1.0
+scipy==1.14.1
+matplotlib==3.9.2
+Jinja2==3.1.4
+autopep8==2.3.1
+psutil==6.0.0
+pydicom==2.4.4
+duckdb==2.0.1
+pandera==0.37.1
+great_expectations==1.25.0
+cryptography

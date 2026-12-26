@@ -1,0 +1,8 @@
+code,run,dp,policy,ok,result,error
+original,4,0002DCM,p1,True,False,
+original,4,UPENN-GBM_clinical_info_v21csv,p1,True,False,
+original,4,UPENN-GBM_clinical_info_v21csv,p1v2,False,,NameError: name 'train_test_split' is not defined
+original,4,UPENN-GBM_clinical_info_v21csv,p2,True,True,
+original,4,UPENN-GBM_clinical_info_v21csv,p3,True,True,
+original,4,UPENN-GBM_clinical_info_v21csv,p5,False,,TypeError: '>=' not supported between instances of 'str' and 'float'
+original,4,modelpkl,p4,True,False,

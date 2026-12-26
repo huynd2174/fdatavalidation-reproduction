@@ -1,0 +1,5 @@
+finding,policy,other,detail
+thiếu đặc tả,p1v2,,không nói kẻ tấn công biết những cột nào
+ràng buộc thừa,p5,,Age_at_scan_years >= 10
+ngược chiều,p4,,DemographicParity càng thấp càng tốt nhưng chính sách đòi >= 0.1
+mâu thuẫn,p1,p3,ID phải rỗng hết

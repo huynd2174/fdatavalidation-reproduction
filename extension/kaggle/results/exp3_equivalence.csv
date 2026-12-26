@@ -1,0 +1,33 @@
+case,inplace,dispatch,prepared,memo,checkers,equal
+"SDM gốc: DP1, DP2, DP3",True,True,True,True,7,True
+"SDM gốc: DP1, DP2, DP3",True,True,True,False,7,True
+"SDM gốc: DP1, DP2, DP3",True,True,False,True,7,True
+"SDM gốc: DP1, DP2, DP3",True,True,False,False,7,True
+"SDM gốc: DP1, DP2, DP3",True,False,True,True,7,True
+"SDM gốc: DP1, DP2, DP3",True,False,True,False,7,True
+"SDM gốc: DP1, DP2, DP3",True,False,False,True,7,True
+"SDM gốc: DP1, DP2, DP3",True,False,False,False,7,True
+"SDM gốc: DP1, DP2, DP3",False,True,True,True,7,True
+"SDM gốc: DP1, DP2, DP3",False,True,True,False,7,True
+"SDM gốc: DP1, DP2, DP3",False,True,False,True,7,True
+"SDM gốc: DP1, DP2, DP3",False,True,False,False,7,True
+"SDM gốc: DP1, DP2, DP3",False,False,True,True,7,True
+"SDM gốc: DP1, DP2, DP3",False,False,True,False,7,True
+"SDM gốc: DP1, DP2, DP3",False,False,False,True,7,True
+"SDM gốc: DP1, DP2, DP3",False,False,False,False,7,True
+23 chính sách trên DP1 (một DCPolicy),True,True,True,True,23,True
+23 chính sách trên DP1 (một DCPolicy),True,True,True,False,23,True
+23 chính sách trên DP1 (một DCPolicy),True,True,False,True,23,True
+23 chính sách trên DP1 (một DCPolicy),True,True,False,False,23,True
+23 chính sách trên DP1 (một DCPolicy),True,False,True,True,23,True
+23 chính sách trên DP1 (một DCPolicy),True,False,True,False,23,True
+23 chính sách trên DP1 (một DCPolicy),True,False,False,True,23,True
+23 chính sách trên DP1 (một DCPolicy),True,False,False,False,23,True
+23 chính sách trên DP1 (một DCPolicy),False,True,True,True,23,True
+23 chính sách trên DP1 (một DCPolicy),False,True,True,False,23,True
+23 chính sách trên DP1 (một DCPolicy),False,True,False,True,23,True
+23 chính sách trên DP1 (một DCPolicy),False,True,False,False,23,True
+23 chính sách trên DP1 (một DCPolicy),False,False,True,True,23,True
+23 chính sách trên DP1 (một DCPolicy),False,False,True,False,23,True
+23 chính sách trên DP1 (một DCPolicy),False,False,False,True,23,True
+23 chính sách trên DP1 (một DCPolicy),False,False,False,False,23,True

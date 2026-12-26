@@ -1,0 +1,4 @@
+planner,data_products,policies,execution_time,operations,triples_before,triples_after
+head,80,8,749.4022302627563,1280,3142,15222
+head,70,7,489.5103180408478,980,2772,12012
+head,40,4,130.5361270904541,320,1662,4662

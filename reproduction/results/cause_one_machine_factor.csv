@@ -1,0 +1,13 @@
+condition,factor_from_fig14c,experiment,ours_s,scaled_s,paper_s,scaled_vs_paper
+"container, authors' Python build",1.48,"RDFValidator, 21,472 rows",28.462,42.13,46.273,0.91
+"container, authors' Python build",1.48,"RDFValidator, 85,888 rows",125.591,185.902,190.308,0.977
+"container, authors' Python build",1.48,"RDFValidator, 343,552 rows",534.392,791.016,793.926,0.996
+"container, authors' Python build",1.48,"framework UDF, 343,552 rows",0.372,0.551,0.445,1.236
+"container, authors' Python build",1.48,"framework UDF, 21,987,328 rows",23.492,34.773,27.578,1.261
+"container, authors' Python build",1.48,"Fig. 14a planner, one policy (paper: read off the chart)",0.285,0.422,0.6,0.704
+Kaggle A,0.849,"RDFValidator, 21,472 rows",44.223,37.528,46.273,0.811
+Kaggle A,0.849,"RDFValidator, 85,888 rows",182.34,154.735,190.308,0.813
+Kaggle A,0.849,"RDFValidator, 343,552 rows",731.293,620.578,793.926,0.782
+Kaggle A,0.849,"framework UDF, 343,552 rows",0.684,0.581,0.445,1.303
+Kaggle A,0.849,"framework UDF, 21,987,328 rows",44.266,37.564,27.578,1.362
+Kaggle A,0.849,"Fig. 14a planner, one policy (paper: read off the chart)",0.552,0.469,0.6,0.781

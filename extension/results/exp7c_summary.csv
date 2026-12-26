@@ -1,0 +1,5 @@
+tool,unsat,found,false_alarm,ba ràng buộc trở lên,cần biết miền 0 đến 100,một cặp ràng buộc mâu thuẫn,invalid,median_ms
+DSV+ lint,1565,1565,0,1/1,102/102,1462/1462,0,0.024852499905136938
+odrl-validator 0.1.0 (bản của bài),1565,192,0,0/1,0/102,192/1462,0,67.19259099999954
+odrl-validator 0.2.0,1565,192,0,0/1,0/102,192/1462,0,72.75554349999993
+odrl-validator GitHub 985389c,1565,1462,0,0/1,0/102,1462/1462,0,122.21687250000059

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Chạy thử nhanh từng phần (vài phút) để biết repo chạy được. Đây không phải phép đo: mọi kết quả ghi vào work/check, không đụng tới results/.
+# Dùng: ./check.sh (sau ./setup.sh).
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); export REPRO_BASE=${REPRO_BASE:-$ROOT/work}; B=$REPRO_BASE; C=$B/check
+rm -rf "$C"; mkdir -p "$C/log"; export MPLBACKEND=Agg REPRO_WORK=$B/w REPRO_OUT=$C/reproduction EXT_WORK=$B/ext EXT_OUT=$C/extension; rm -f "$C/fail"
+mkdir -p "$REPRO_OUT/runs" "$EXT_OUT/results/runs" "$EXT_WORK"; [ -e "$EXT_WORK/repo" ] || git clone -q "$B/repo" "$EXT_WORK/repo"
+run() { n=$1; shift; t=$SECONDS; if "$@" > "$C/log/$n.txt" 2>&1; then echo "đạt    $n ($((SECONDS - t)) s)"; else echo "HỎNG   $n, xem $C/log/$n.txt"; touch "$C/fail"; fi; }
+# hai nhóm chạy song song, mỗi nhóm tuần tự
+(
+cd "$ROOT/reproduction/scripts"
+run quy_trinh_5_policy     "$B/ml/bin/python" e1_workflow.py patched 0
+run hinh_13                "$B/main/bin/python" e1b_fig13_paper.py
+run hinh_13a_dieu_kien     "$B/main/bin/python" e14_fig13a_conditions.py
+run hinh_14a               env E2_REPS=1 "$B/ml/bin/python" e2_policy_times.py
+run hinh_14b_framework     "$B/main/bin/python" e3_framework_vs_rdf.py framework p2 3 1
+run hinh_14b_rdf           "$B/main/bin/python" e3_framework_vs_rdf.py shacl 0,1 all
+run hinh_14c               "$B/main/bin/python" e4_ecosystem.py 0 10 nov2024
+cp -r "$ROOT/reproduction" "$C/reproduction_copy"
+run bang_nguyen_nhan       "$B/main/bin/python" e13_cause_table.py "$C/reproduction_copy" "$B/repo"
+run mot_he_so_may          "$B/main/bin/python" e15_one_machine_factor.py "$C/reproduction_copy" "$B/repo"
+) &
+(
+cd "$ROOT/extension/src"; export PY=$B/ext/bin/python
+run mo_rong_toan_tu        "$PY" exp2_correctness.py a
+run mo_rong_planner        "$PY" exp3_planner.py own 3 head,nov2024,DSV+ 1 check.csv
+run mo_rong_quy_mo         "$PY" exp1_scale.py 1 check_tn1.csv original:0 dsv_pandas:0 dsv_duckdb:0 pandera:0 great_expectations:0 shacl_fair:0
+run mo_rong_nhieu_chinh_sach "$PY" exp4_fusion.py a 2 1
+run mo_rong_gop_an_toan    "$PY" exp11_secure.py
+run mo_rong_doi_chieu     "$B/ext9/bin/python" exp9_joint.py check
+) &
+wait; [ ! -e "$C/fail" ]

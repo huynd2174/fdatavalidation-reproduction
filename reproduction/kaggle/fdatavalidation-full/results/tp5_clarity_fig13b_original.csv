@@ -1,0 +1,5 @@
+dp,policy,op,code
+UPENN-GBM_clinical_info_v21csv,p2,2c52dd22-08d6-4a05-b3b5-b09bf17be4c6,pandas.read_csv(p)
+UPENN-GBM_clinical_info_v21csv,p2,a89e0be6-def2-472f-9775-4d40b6e75459,(data[attr].count()/len(data))*100
+UPENN-GBM_clinical_info_v21csv,p2,d114398f-b8ea-4f67-8397-9f4a5ae91751,data >= ro
+UPENN-GBM_clinical_info_v21csv,p2,d114398f-b8ea-4f67-8397-9f4a5ae91751,data if not (data[attr] >= ro).all() else (data[attr] >= ro).all()

@@ -1,0 +1,134 @@
+[{"stream_name":"stderr","time":9.166035873,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.166171241,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.166184973,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.166190056,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.972452371,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.972509658,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.972521463,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.972524737,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.455219918,"data":"4\r\n"}
+,{"stream_name":"stdout","time":11.455261314,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":11.455265559,"data":"Mem:              31           1          26           0           4          30\r\n"}
+,{"stream_name":"stdout","time":11.455268502,"data":"/bin/bash: line 1: nvidia-smi: command not found\r\n"}
+,{"stream_name":"stdout","time":11.576372378,"data":"Writing common.py\n"}
+,{"stream_name":"stdout","time":11.593932407,"data":"Writing e3_framework_vs_rdf.py\n"}
+,{"stream_name":"stdout","time":32.652868491,"data":"{'cpu': 'Intel(R) Xeon(R) CPU @ 2.20GHz', 'cores': 4, 'ram_gb': 31.3, 'python': '3.11.18', 'rdflib': '7.0.0', 'pandas': '2.2.2', 'numpy': '2.1.0', 'repo_commit': '9b88655'}\n"}
+,{"stream_name":"stdout","time":34.624037765,"data":"Connector\n"}
+,{"stream_name":"stdout","time":34.624092065,"data":"DataPlatformLayer\n"}
+,{"stream_name":"stdout","time":34.624098017,"data":"DataProductLayer\n"}
+,{"stream_name":"stdout","time":34.624104353999996,"data":"demo\n"}
+,{"stream_name":"stdout","time":34.624108323,"data":"FederatedComputationalGovernance\n"}
+,{"stream_name":"stdout","time":34.624114585,"data":"README.md\n"}
+,{"stream_name":"stdout","time":34.624118983,"data":"requirements.txt\n"}
+,{"stream_name":"stdout","time":35.722236677,"data":"--- original\n"}
+,{"stream_name":"stdout","time":35.722287413,"data":"Constraint is satisfied: True\n"}
+,{"stream_name":"stdout","time":306.814255062,"data":"=== seed 0\n"}
+,{"stream_name":"stdout","time":306.814304577,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814311681,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#MembershipInferenceAccuracy\n"}
+,{"stream_name":"stdout","time":306.814319052,"data":"AbstractOP http://www.w3.org/ns/odrl/2/Constraint\n"}
+,{"stream_name":"stdout","time":306.814324657,"data":"2026-12-24 17:35:47,363 - ERROR - Framework benchmark failed at size 671: name 'train_test_split' is not defined\n"}
+,{"stream_name":"stdout","time":306.814330697,"data":"=== seed 1\n"}
+,{"stream_name":"stdout","time":306.814336065,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814341894,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#MembershipInferenceAccuracy\n"}
+,{"stream_name":"stdout","time":306.814348341,"data":"AbstractOP http://www.w3.org/ns/odrl/2/Constraint\n"}
+,{"stream_name":"stdout","time":306.814367721,"data":"2026-12-24 17:35:53,322 - ERROR - Framework benchmark failed at size 671: name 'train_test_split' is not defined\n"}
+,{"stream_name":"stdout","time":306.814371874,"data":"=== seed 2\n"}
+,{"stream_name":"stdout","time":306.814375822,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814379997,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#MembershipInferenceAccuracy\n"}
+,{"stream_name":"stdout","time":306.814384233,"data":"AbstractOP http://www.w3.org/ns/odrl/2/Constraint\n"}
+,{"stream_name":"stdout","time":306.814388448,"data":"2026-12-24 17:35:59,401 - ERROR - Framework benchmark failed at size 671: name 'train_test_split' is not defined\n"}
+,{"stream_name":"stdout","time":306.814392399,"data":"=== seed 3\n"}
+,{"stream_name":"stdout","time":306.814396912,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814401078,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#qM\n"}
+,{"stream_name":"stdout","time":306.81440489,"data":"AbstractOP http://www.w3.org/ns/odrl/2/Constraint\n"}
+,{"stream_name":"stdout","time":306.814409147,"data":"Framework Iteration 11 - Size: 1374208, Time: 2.97s, Memory: 0.14MB\n"}
+,{"stream_name":"stdout","time":306.814413025,"data":"=== seed 4\n"}
+,{"stream_name":"stdout","time":306.814417346,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814421607,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#MembershipInferenceAccuracy\n"}
+,{"stream_name":"stdout","time":306.814425879,"data":"AbstractOP http://www.w3.org/ns/odrl/2/Constraint\n"}
+,{"stream_name":"stdout","time":306.814429843,"data":"2026-12-24 17:37:05,644 - ERROR - Framework benchmark failed at size 671: name 'train_test_split' is not defined\n"}
+,{"stream_name":"stdout","time":306.814434297,"data":"=== seed 5\n"}
+,{"stream_name":"stdout","time":306.814438037,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814442412,"data":"AbstractOP http://www.w3.org/ns/odrl/2/LConstraint\n"}
+,{"stream_name":"stdout","time":306.814446299,"data":"Framework Iteration 11 - Size: 1374208, Time: 2.98s, Memory: 0.12MB\n"}
+,{"stream_name":"stdout","time":306.814450606,"data":"=== seed 6\n"}
+,{"stream_name":"stdout","time":306.814456685,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814461019,"data":"AbstractOP http://www.w3.org/ns/odrl/2/Constraint\n"}
+,{"stream_name":"stdout","time":306.81446556,"data":"Framework Iteration 11 - Size: 1374208, Time: 2.86s, Memory: 0.12MB\n"}
+,{"stream_name":"stdout","time":306.814470817,"data":"=== seed 7\n"}
+,{"stream_name":"stdout","time":306.814474386,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData\n"}
+,{"stream_name":"stdout","time":306.814478268,"data":"AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#qM\n"}
+,{"stream_name":"stdout","time":306.81448238,"data":"AbstractOP http://www.w3.org/ns/odrl/2/Constraint\n"}
+,{"stream_name":"stdout","time":306.814486651,"data":"Framework Iteration 11 - Size: 1374208, Time: 3.05s, Memory: 0.12MB\n"}
+,{"stream_name":"stdout","time":1377.529371165,"data":"[NbConvertApp] Writing 175308 bytes to /kaggle/working/results/extra/fairness_1.ipynb\n"}
+,{"stream_name":"stdout","time":1377.529440739,"data":"DP modelpkl P p4 Report False\n"}
+,{"stream_name":"stdout","time":1377.529458903,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529463382,"data":"[NbConvertApp] Writing 174925 bytes to /kaggle/working/results/extra/fairness_2.ipynb\n"}
+,{"stream_name":"stdout","time":1377.529467642,"data":"DP modelpkl P p4 Report False\n"}
+,{"stream_name":"stdout","time":1377.529471512,"data":"\n"}
+,{"stream_name":"stdout","time":1377.52947525,"data":"[NbConvertApp] Writing 174706 bytes to /kaggle/working/results/extra/fairness_3.ipynb\n"}
+,{"stream_name":"stdout","time":1377.529479345,"data":"DP modelpkl P p4 Report False\n"}
+,{"stream_name":"stdout","time":1377.529483213,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529486869,"data":"[NbConvertApp] Writing 386635 bytes to /kaggle/working/results/extra/demo_1.ipynb\n"}
+,{"stream_name":"stdout","time":1377.529491068,"data":"cell 51 ERROR PapermillExecutionError 1     result = libops.scalar_compare(x.ravel(), y, op)\n"}
+,{"stream_name":"stdout","time":1377.5294952,"data":"    132 return result.reshape(x.shape)\n"}
+,{"stream_name":"stdout","time":1377.52949913,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529502822,"data":"File ops.pyx:107, in pandas._libs.ops.scalar_compare()\n"}
+,{"stream_name":"stdout","time":1377.529507106,"data":"--\u003e 107 'Could not get source, probably due dynamically evaluated source code.'\n"}
+,{"stream_name":"stdout","time":1377.529513773,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529517382,"data":"TypeError: '\u003e=' not supported between instances of 'str' and 'float'\n"}
+,{"stream_name":"stdout","time":1377.529521626,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529527347,"data":"DP UPENN-GBM_clinical_info_v21csv P p2 Report True\n"}
+,{"stream_name":"stdout","time":1377.529531978,"data":"DP UPENN-GBM_clinical_info_v21csv P p1v2 Report true\n"}
+,{"stream_name":"stdout","time":1377.529536468,"data":"DP 0002DCM P p1 Report false\n"}
+,{"stream_name":"stdout","time":1377.529540785,"data":"\n"}
+,{"stream_name":"stdout","time":1377.52954491,"data":"[NbConvertApp] Writing 424414 bytes to /kaggle/working/results/extra/demo_2.ipynb\n"}
+,{"stream_name":"stdout","time":1377.529549978,"data":"cell 51 ERROR PapermillExecutionError 1     result = libops.scalar_compare(x.ravel(), y, op)\n"}
+,{"stream_name":"stdout","time":1377.529554979,"data":"    132 return result.reshape(x.shape)\n"}
+,{"stream_name":"stdout","time":1377.52955947,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529563087,"data":"File ops.pyx:107, in pandas._libs.ops.scalar_compare()\n"}
+,{"stream_name":"stdout","time":1377.529567019,"data":"--\u003e 107 'Could not get source, probably due dynamically evaluated source code.'\n"}
+,{"stream_name":"stdout","time":1377.529571159,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529574933,"data":"TypeError: '\u003e=' not supported between instances of 'str' and 'float'\n"}
+,{"stream_name":"stdout","time":1377.529579069,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529582962,"data":"DP UPENN-GBM_clinical_info_v21csv P p1v2 Report true\n"}
+,{"stream_name":"stdout","time":1377.529586937,"data":"DP UPENN-GBM_clinical_info_v21csv P p3 Report true\n"}
+,{"stream_name":"stdout","time":1377.529590908,"data":"DP UPENN-GBM_clinical_info_v21csv P p1 Report False\n"}
+,{"stream_name":"stdout","time":1377.529594906,"data":"DP modelpkl P p4 Report False\n"}
+,{"stream_name":"stdout","time":1377.52959874,"data":"DP UPENN-GBM_clinical_info_v21csv P p2 Report True\n"}
+,{"stream_name":"stdout","time":1377.529602639,"data":"DP 0002DCM P p1 Report false\n"}
+,{"stream_name":"stdout","time":1377.529606605,"data":"\n"}
+,{"stream_name":"stdout","time":1377.529610271,"data":"[NbConvertApp] Writing 410923 bytes to /kaggle/working/results/extra/demo_3.ipynb\n"}
+,{"stream_name":"stdout","time":1377.529627327,"data":"DP UPENN-GBM_clinical_info_v21csv P p1v2 Report true\n"}
+,{"stream_name":"stdout","time":1377.529647358,"data":"DP UPENN-GBM_clinical_info_v21csv P p3 Report true\n"}
+,{"stream_name":"stdout","time":1377.529652145,"data":"DP modelpkl P p4 Report False\n"}
+,{"stream_name":"stdout","time":1377.529656489,"data":"DP UPENN-GBM_clinical_info_v21csv P p1 Report False\n"}
+,{"stream_name":"stdout","time":1377.529661168,"data":"DP UPENN-GBM_clinical_info_v21csv P p5 Report True\n"}
+,{"stream_name":"stdout","time":1377.529665855,"data":"DP UPENN-GBM_clinical_info_v21csv P p2 Report True\n"}
+,{"stream_name":"stdout","time":1377.52966989,"data":"DP 0002DCM P p1 Report false\n"}
+,{"stream_name":"stdout","time":1377.529673748,"data":"\n"}
+,{"stream_name":"stdout","time":4468.151486941,"data":"                       ^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":4468.151925711,"data":"  File \"/kaggle/tmp/work/main/lib/python3.11/site-packages/pandas/core/internals/managers.py\", line 2301, in _merge_blocks\n"}
+,{"stream_name":"stdout","time":4468.151936667,"data":"    new_values = new_values[argsort]\n"}
+,{"stream_name":"stdout","time":4468.151942019,"data":"                 ~~~~~~~~~~^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":4468.15194714,"data":"numpy._core._exceptions._ArrayMemoryError: Unable to allocate 3.28 GiB for an array with shape (10, 43974656) and data type object\n"}
+,{"stream_name":"stdout","time":4468.151954069,"data":"{'n': 9, 'size': 343552, 'success': True, 'error': '', 'execution_time': 814.3917376995087, 'rdf_conversion_time': 264.79271173477173, 'shacl_validation_time': 549.5990259647369, 'memory_used': 7111.69140625, 'triples': 3809829, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 343552, 'fixed_shape_no_inference_time': 17.155643224716187, 'fixed_shape_conforms': True}\n"}
+,{"stream_name":"stdout","time":4468.151963037,"data":"saved /kaggle/working/results/runs/fig14b_shacl_cap15.csv\n"}
+,{"stream_name":"stdout","time":4468.151968429,"data":"{'n': 10, 'size': 687104, 'success': True, 'error': '', 'execution_time': 1757.6095192432404, 'rdf_conversion_time': 592.7116589546204, 'shacl_validation_time': 1164.89786028862, 'memory_used': 12827.47265625, 'triples': 7619621, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 687104}\n"}
+,{"stream_name":"stdout","time":4468.151976344,"data":"{'n': 10, 'size': 687104, 'success': True, 'error': '', 'execution_time': 1757.6095192432404, 'rdf_conversion_time': 592.7116589546204, 'shacl_validation_time': 1164.89786028862, 'memory_used': 12827.47265625, 'triples': 7619621, 'conforms': True, 'focus_nodes_published_shape': 0, 'focus_nodes_fixed_shape': 687104, 'fixed_shape_no_inference_time': 37.147613286972046, 'fixed_shape_conforms': True}\n"}
+,{"stream_name":"stdout","time":4468.151983215,"data":"saved /kaggle/working/results/runs/fig14b_shacl_cap15.csv\n"}
+,{"stream_name":"stdout","time":4468.151989089,"data":"saved /kaggle/working/results/machine_e3_shacl.json\n"}
+,{"stream_name":"stdout","time":4470.558821449,"data":"    file = open(filename, \"rb\")\n"}
+,{"stream_name":"stdout","time":4470.558869784,"data":"           ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":4470.558884989,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/home/acraf/psr/Fdatavalidation/Connector/ValidationFramework/experiments/Ecosystem/ecosystem_policies.ttl'\n"}
+,{"stream_name":"stdout","time":4470.558890202,"data":"0 /kaggle/working/results/extra/ecosystem_original.txt\n"}
+,{"stream_name":"stdout","time":4470.658719478,"data":"-rw-r--r-- 1 root root 148004 Dec 24 18:49 results_extra.zip\r\n"}
+,{"stream_name":"stderr","time":4475.488912902,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4475.48896395,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4475.716497554,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4475.716531469,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4476.888218077,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4476.9947317,"data":"[NbConvertApp] Writing 37184 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4480.494220024,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4481.3373289,"data":"[NbConvertApp] Writing 365759 bytes to __results__.html\n"}
+]

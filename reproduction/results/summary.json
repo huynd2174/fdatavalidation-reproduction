@@ -1,0 +1,182 @@
+{
+  "tp3_success": {
+    "original|0002DCM|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p1v2": "0/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "original|UPENN-GBM_clinical_info_v21csv|p5": "10/20",
+    "original|modelpkl|p4": "20/20",
+    "patched|0002DCM|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p1v2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p2": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p3": "20/20",
+    "patched|UPENN-GBM_clinical_info_v21csv|p5": "20/20",
+    "patched|modelpkl|p4": "20/20"
+  },
+  "fig14a_original_median_ms": {
+    "Privacy": {
+      "planner_ms": 337.4915,
+      "translator_ms": 0.0273
+    },
+    "Statistical Properties": {
+      "planner_ms": 323.6748,
+      "translator_ms": 0.0271
+    },
+    "Schema Validation": {
+      "planner_ms": 405.3458,
+      "translator_ms": 0.0263
+    },
+    "Fairness": {
+      "planner_ms": 328.2737,
+      "translator_ms": 0.0272
+    },
+    "Data Consistency": {
+      "planner_ms": 297.7581,
+      "translator_ms": 0.03
+    }
+  },
+  "fig14a_corrected_median_ms": {
+    "Privacy": {
+      "planner_ms": 273.73,
+      "translator_ms": 46.72,
+      "udf_ms": 62.78
+    },
+    "Statistical Properties": {
+      "planner_ms": 278.13,
+      "translator_ms": 32.42,
+      "udf_ms": 18.12
+    },
+    "Schema Validation": {
+      "planner_ms": 265.3,
+      "translator_ms": 22.3,
+      "udf_ms": 18.16
+    },
+    "Fairness": {
+      "planner_ms": 291.94,
+      "translator_ms": 48.72,
+      "udf_ms": 284.97
+    },
+    "Data Consistency": {
+      "planner_ms": 528.69,
+      "translator_ms": 43.83,
+      "udf_ms": 19.14
+    }
+  },
+  "fig14b_authors_scripts": {
+    "rdfvalidator_343552_s": [
+      483.015,
+      501.177,
+      516.549
+    ],
+    "framework_343552_s": [
+      0.409,
+      0.417,
+      0.43
+    ],
+    "framework_21987328_s": [
+      25.134,
+      25.981,
+      27.289
+    ]
+  },
+  "fig14b": {
+    "rdfvalidator_rows": 343552,
+    "rdfvalidator_s": 593.9433438777924,
+    "shacl_share": 0.684069350493061,
+    "framework_total_s_same_rows": 0.8373615357822928,
+    "framework_udf_s_same_rows": 0.4174902439117431,
+    "framework_total_s_671": 0.5134776355648683,
+    "framework_udf_s_671": 0.0220751762390136,
+    "framework_max_total_s": 27.081440385388987,
+    "framework_max_rows": 21987328,
+    "framework_max_udf_s": 25.98071813583374,
+    "loglog_slope_rdfvalidator_ours": 0.9933815722399297,
+    "loglog_slope_rdfvalidator_paper": 1.0177126908036949,
+    "focus_nodes_published_shape": 0,
+    "fixed_no_inference_s": 200.4823225736618,
+    "failures": [
+      {
+        "size": 687104,
+        "error": "MemoryError"
+      }
+    ]
+  },
+  "fig14c_mapping_effect_s": {
+    "30": {
+      "head": 23.9,
+      "nov2024": 21.9
+    },
+    "60": {
+      "head": 97.8,
+      "nov2024": 99.5
+    },
+    "90": {
+      "head": 259.7,
+      "nov2024": 224.2
+    }
+  },
+  "fig14c": {
+    "planner_nov2024": {
+      "points": 10,
+      "operations_all_match": true,
+      "time_ratio_median": 0.7294461701304895,
+      "time_ratio_min": 0.6282329125243954,
+      "time_ratio_max": 0.7818541674556909,
+      "table_in_fig14c": [
+        {
+          "data_products": 30,
+          "policies": 3,
+          "operations": 180,
+          "ours_s": 21.9,
+          "paper_s": 30.7
+        },
+        {
+          "data_products": 60,
+          "policies": 6,
+          "operations": 720,
+          "ours_s": 99.5,
+          "paper_s": 129.5
+        },
+        {
+          "data_products": 90,
+          "policies": 9,
+          "operations": 1620,
+          "ours_s": 224.2,
+          "paper_s": 307.8
+        }
+      ]
+    },
+    "planner_head": {
+      "points": 3,
+      "operations_all_match": true,
+      "time_ratio_median": 1.4476152873304176,
+      "time_ratio_min": 1.330265901389511,
+      "time_ratio_max": 1.7196547708689853,
+      "table_in_fig14c": [
+        {
+          "data_products": 30,
+          "policies": 3,
+          "operations": 180,
+          "ours_s": 40.8,
+          "paper_s": 30.7
+        },
+        {
+          "data_products": 60,
+          "policies": 6,
+          "operations": 720,
+          "ours_s": 187.5,
+          "paper_s": 129.5
+        },
+        {
+          "data_products": 90,
+          "policies": 9,
+          "operations": 1620,
+          "ours_s": 529.3,
+          "paper_s": 307.8
+        }
+      ]
+    }
+  }
+}

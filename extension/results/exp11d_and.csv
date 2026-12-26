@@ -1,0 +1,6 @@
+policy,trials,sites_fail_union_pass,sites_pass_union_fail
+tỉ lệ đầy đủ >= 85%,1500,520,0
+không dung thứ,1500,0,0
+k-ẩn danh >= 5,1500,1038,0
+"chênh lệch nhân khẩu <= 0,1",1500,503,56
+lợi thế suy luận <= 10,1500,624,60

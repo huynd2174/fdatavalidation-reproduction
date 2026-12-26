@@ -1,0 +1,4 @@
+planner,dp1,mappings,data_products,policies,execution_time,operations,triples_before,triples_after
+nov2024,head,3,30,3,23.929173469543457,180,1292,2972
+nov2024,head,3,60,6,97.76389002799988,720,2402,9182
+nov2024,head,3,90,9,259.7423765659332,1620,3512,18812

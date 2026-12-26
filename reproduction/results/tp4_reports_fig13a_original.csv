@@ -1,0 +1,6 @@
+dp,policy,report,authors_demo_output,match
+0002DCM,p1,false,false,True
+UPENN-GBM_clinical_info_v21csv,p1,False,false,True
+UPENN-GBM_clinical_info_v21csv,p2,True,true,True
+UPENN-GBM_clinical_info_v21csv,p3,true,true,True
+modelpkl,p4,False,false,True

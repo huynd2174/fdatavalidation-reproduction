@@ -1,0 +1,49 @@
+encoding,pattern,operator,threshold,truth,original,original_grade,dsv,dsv_grade
+chuỗi 'odrl:x',chất lượng,gteq,95.0,True,True,đúng,True,đúng
+chuỗi 'odrl:x',chất lượng,gteq,96.0,False,False,đúng,False,đúng
+chuỗi 'odrl:x',chất lượng,gt,94.0,True,none,không kết luận,True,đúng
+chuỗi 'odrl:x',chất lượng,gt,95.0,False,none,không kết luận,False,đúng
+chuỗi 'odrl:x',chất lượng,lteq,95.0,True,none,không kết luận,True,đúng
+chuỗi 'odrl:x',chất lượng,lteq,94.0,False,none,không kết luận,False,đúng
+chuỗi 'odrl:x',chất lượng,lt,96.0,True,none,không kết luận,True,đúng
+chuỗi 'odrl:x',chất lượng,lt,95.0,False,none,không kết luận,False,đúng
+chuỗi 'odrl:x',chất lượng,eq,95.0,True,none,không kết luận,True,đúng
+chuỗi 'odrl:x',chất lượng,eq,94.0,False,none,không kết luận,False,đúng
+chuỗi 'odrl:x',chất lượng,neq,94.0,True,none,không kết luận,True,đúng
+chuỗi 'odrl:x',chất lượng,neq,95.0,False,none,không kết luận,False,đúng
+chuỗi 'odrl:x',cấm (denial),gteq,70.0,True,True,đúng,True,đúng
+chuỗi 'odrl:x',cấm (denial),gteq,69.5,False,True,sai,False,đúng
+chuỗi 'odrl:x',cấm (denial),gt,69.5,True,True,đúng,True,đúng
+chuỗi 'odrl:x',cấm (denial),gt,69.0,False,True,sai,False,đúng
+chuỗi 'odrl:x',cấm (denial),lteq,19.0,True,error:IndexError,lỗi,True,đúng
+chuỗi 'odrl:x',cấm (denial),lteq,20.0,False,error:IndexError,lỗi,False,đúng
+chuỗi 'odrl:x',cấm (denial),lt,20.0,True,error:IndexError,lỗi,True,đúng
+chuỗi 'odrl:x',cấm (denial),lt,20.5,False,True,sai,False,đúng
+chuỗi 'odrl:x',cấm (denial),eq,19.0,True,error:IndexError,lỗi,True,đúng
+chuỗi 'odrl:x',cấm (denial),eq,20.0,False,error:IndexError,lỗi,False,đúng
+chuỗi 'odrl:x',cấm (denial),neq,20.0,True,error:IndexError,lỗi,True,đúng
+chuỗi 'odrl:x',cấm (denial),neq,20.0,False,error:IndexError,lỗi,False,đúng
+IRI chuẩn,chất lượng,gteq,95.0,True,none,không kết luận,True,đúng
+IRI chuẩn,chất lượng,gteq,96.0,False,none,không kết luận,False,đúng
+IRI chuẩn,chất lượng,gt,94.0,True,none,không kết luận,True,đúng
+IRI chuẩn,chất lượng,gt,95.0,False,none,không kết luận,False,đúng
+IRI chuẩn,chất lượng,lteq,95.0,True,none,không kết luận,True,đúng
+IRI chuẩn,chất lượng,lteq,94.0,False,none,không kết luận,False,đúng
+IRI chuẩn,chất lượng,lt,96.0,True,True,đúng,True,đúng
+IRI chuẩn,chất lượng,lt,95.0,False,False,đúng,False,đúng
+IRI chuẩn,chất lượng,eq,95.0,True,none,không kết luận,True,đúng
+IRI chuẩn,chất lượng,eq,94.0,False,none,không kết luận,False,đúng
+IRI chuẩn,chất lượng,neq,94.0,True,none,không kết luận,True,đúng
+IRI chuẩn,chất lượng,neq,95.0,False,none,không kết luận,False,đúng
+IRI chuẩn,cấm (denial),gteq,70.0,True,True,đúng,True,đúng
+IRI chuẩn,cấm (denial),gteq,69.5,False,True,sai,False,đúng
+IRI chuẩn,cấm (denial),gt,69.5,True,True,đúng,True,đúng
+IRI chuẩn,cấm (denial),gt,69.0,False,True,sai,False,đúng
+IRI chuẩn,cấm (denial),lteq,19.0,True,error:IndexError,lỗi,True,đúng
+IRI chuẩn,cấm (denial),lteq,20.0,False,error:IndexError,lỗi,False,đúng
+IRI chuẩn,cấm (denial),lt,20.0,True,error:IndexError,lỗi,True,đúng
+IRI chuẩn,cấm (denial),lt,20.5,False,True,sai,False,đúng
+IRI chuẩn,cấm (denial),eq,19.0,True,error:IndexError,lỗi,True,đúng
+IRI chuẩn,cấm (denial),eq,20.0,False,error:IndexError,lỗi,False,đúng
+IRI chuẩn,cấm (denial),neq,20.0,True,error:IndexError,lỗi,True,đúng
+IRI chuẩn,cấm (denial),neq,20.0,False,error:IndexError,lỗi,False,đúng
