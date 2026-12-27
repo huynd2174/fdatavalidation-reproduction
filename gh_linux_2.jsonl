@@ -1,0 +1,91 @@
+{"part": "machine", "cpu": "AMD EPYC 9V74 80-Core Processor", "cores": 4, "ram_gb": 15.6, "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "python": "3.11.9 (main, Dec 27 2026, 02:34:52) [GCC 13.3.0]", "compiler": "GCC 13.3.0"}
+{"session": 1, "part": "planner", "size": 0, "s": 0.39565462600000956}
+{"session": 1, "part": "planner", "size": 0, "s": 0.390447096999992}
+{"session": 1, "part": "planner", "size": 0, "s": 0.4049639420000233}
+{"session": 1, "part": "planner", "size": 0, "s": 0.39858963800000424}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3980047729999967}
+{"session": 1, "part": "planner", "size": 0, "s": 0.40388481499999784}
+{"session": 1, "part": "planner", "size": 0, "s": 0.40291703200000484}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3948394869999845}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3949780720000149}
+{"session": 1, "part": "planner", "size": 0, "s": 0.4075445009999896}
+{"session": 1, "part": "udf", "size": 671, "s": 0.022510636000021123, "result": "True"}
+{"session": 1, "part": "udf", "size": 671, "s": 0.017231142000014188, "result": "True"}
+{"session": 1, "part": "udf", "size": 671, "s": 0.016999007999999094, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 671, "s": 0.8980507339999804, "rdf_s": 0.18535146799999325, "shacl_s": 0.7126992659999871}
+{"session": 1, "part": "udf", "size": 671, "s": 0.02012796700000763, "result": "True"}
+{"session": 1, "part": "udf", "size": 671, "s": 0.017548881000010397, "result": "True"}
+{"session": 1, "part": "udf", "size": 671, "s": 0.01799742500000434, "result": "True"}
+{"session": 1, "part": "udf", "size": 1342, "s": 0.021714134999996304, "result": "True"}
+{"session": 1, "part": "udf", "size": 1342, "s": 0.01835946099998864, "result": "True"}
+{"session": 1, "part": "udf", "size": 1342, "s": 0.018634386999991648, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 1342, "s": 1.69204346799998, "rdf_s": 0.4072381149999842, "shacl_s": 1.2848053529999959}
+{"session": 1, "part": "udf", "size": 1342, "s": 0.021114506999992955, "result": "True"}
+{"session": 1, "part": "udf", "size": 1342, "s": 0.018172714000002088, "result": "True"}
+{"session": 1, "part": "udf", "size": 1342, "s": 0.018443133999994643, "result": "True"}
+{"session": 1, "part": "udf", "size": 2684, "s": 0.022351357999980337, "result": "True"}
+{"session": 1, "part": "udf", "size": 2684, "s": 0.02025786999996626, "result": "True"}
+{"session": 1, "part": "udf", "size": 2684, "s": 0.019954120000022613, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 2684, "s": 3.4432876740000324, "rdf_s": 0.848885431000042, "shacl_s": 2.5944022429999904}
+{"session": 1, "part": "udf", "size": 2684, "s": 0.026411680000023807, "result": "True"}
+{"session": 1, "part": "udf", "size": 2684, "s": 0.02559170600000016, "result": "True"}
+{"session": 1, "part": "udf", "size": 2684, "s": 0.024487671999963823, "result": "True"}
+{"session": 1, "part": "udf", "size": 5368, "s": 0.02590527000000975, "result": "True"}
+{"session": 1, "part": "udf", "size": 5368, "s": 0.02300229299999046, "result": "True"}
+{"session": 1, "part": "udf", "size": 5368, "s": 0.023139095999965775, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 5368, "s": 6.983839092999972, "rdf_s": 1.797485365, "shacl_s": 5.186353727999972}
+{"session": 1, "part": "udf", "size": 5368, "s": 0.026074458000039158, "result": "True"}
+{"session": 1, "part": "udf", "size": 5368, "s": 0.02333084899998994, "result": "True"}
+{"session": 1, "part": "udf", "size": 5368, "s": 0.023766162000015356, "result": "True"}
+{"session": 1, "part": "udf", "size": 10736, "s": 0.030145650999997997, "result": "True"}
+{"session": 1, "part": "udf", "size": 10736, "s": 0.027502501000014945, "result": "True"}
+{"session": 1, "part": "udf", "size": 10736, "s": 0.027243256999952337, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 10736, "s": 14.271886752, "rdf_s": 3.945891156000016, "shacl_s": 10.325995595999984}
+{"session": 1, "part": "udf", "size": 10736, "s": 0.030255275000001802, "result": "True"}
+{"session": 1, "part": "udf", "size": 10736, "s": 0.027384305999987646, "result": "True"}
+{"session": 1, "part": "udf", "size": 10736, "s": 0.027339680000011413, "result": "True"}
+{"session": 1, "part": "udf", "size": 21472, "s": 0.042550070000004325, "result": "True"}
+{"session": 1, "part": "udf", "size": 21472, "s": 0.040918636000014885, "result": "True"}
+{"session": 1, "part": "udf", "size": 21472, "s": 0.04077571400000579, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 21472, "s": 29.17184473200001, "rdf_s": 8.096685164999997, "shacl_s": 21.075159567000014}
+{"session": 1, "part": "udf", "size": 21472, "s": 0.04146722299998373, "result": "True"}
+{"session": 1, "part": "udf", "size": 21472, "s": 0.03961923899998965, "result": "True"}
+{"session": 1, "part": "udf", "size": 21472, "s": 0.03979751299999634, "result": "True"}
+{"session": 1, "part": "udf", "size": 42944, "s": 0.061282239999968624, "result": "True"}
+{"session": 1, "part": "udf", "size": 42944, "s": 0.059148083000025053, "result": "True"}
+{"session": 1, "part": "udf", "size": 42944, "s": 0.05835511899999801, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 42944, "s": 58.99990107599996, "rdf_s": 16.538551041999995, "shacl_s": 42.46135003399996}
+{"session": 1, "part": "udf", "size": 42944, "s": 0.06194296899997198, "result": "True"}
+{"session": 1, "part": "udf", "size": 42944, "s": 0.059463773000004494, "result": "True"}
+{"session": 1, "part": "udf", "size": 42944, "s": 0.0584826329999828, "result": "True"}
+{"session": 1, "part": "udf", "size": 85888, "s": 0.10072896099995887, "result": "True"}
+{"session": 1, "part": "udf", "size": 85888, "s": 0.10410877099997151, "result": "True"}
+{"session": 1, "part": "udf", "size": 85888, "s": 0.10498160100001996, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 85888, "s": 119.78317155499997, "rdf_s": 33.712243306999994, "shacl_s": 86.07092824799997}
+{"session": 1, "part": "udf", "size": 85888, "s": 0.10066066000001683, "result": "True"}
+{"session": 1, "part": "udf", "size": 85888, "s": 0.10500167300006069, "result": "True"}
+{"session": 1, "part": "udf", "size": 85888, "s": 0.1061942620000309, "result": "True"}
+{"session": 1, "part": "udf", "size": 171776, "s": 0.17091735300004984, "result": "True"}
+{"session": 1, "part": "udf", "size": 171776, "s": 0.16316244600000118, "result": "True"}
+{"session": 1, "part": "udf", "size": 171776, "s": 0.16291908699997748, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 171776, "s": 243.79310791600005, "rdf_s": 68.45263085600004, "shacl_s": 175.34047706}
+{"session": 1, "part": "udf", "size": 171776, "s": 0.1706928410000046, "result": "True"}
+{"session": 1, "part": "udf", "size": 171776, "s": 0.1627975469999683, "result": "True"}
+{"session": 1, "part": "udf", "size": 171776, "s": 0.16194197100003294, "result": "True"}
+{"session": 1, "part": "udf", "size": 343552, "s": 0.31086448099995323, "result": "True"}
+{"session": 1, "part": "udf", "size": 343552, "s": 0.31098035299999083, "result": "True"}
+{"session": 1, "part": "udf", "size": 343552, "s": 0.3073205420000704, "result": "True"}
+{"session": 1, "part": "rdfvalidator", "size": 343552, "s": 498.4935100879999, "rdf_s": 140.01938951499994, "shacl_s": 358.47412057299994}
+{"session": 1, "part": "udf", "size": 343552, "s": 0.31230703899996115, "result": "True"}
+{"session": 1, "part": "udf", "size": 343552, "s": 0.3126810010001009, "result": "True"}
+{"session": 1, "part": "udf", "size": 343552, "s": 0.31564763999995193, "result": "True"}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3888191570001709}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3907734879999225}
+{"session": 1, "part": "planner", "size": 0, "s": 0.395707997000045}
+{"session": 1, "part": "planner", "size": 0, "s": 0.40245918400000846}
+{"session": 1, "part": "planner", "size": 0, "s": 0.38559285500014084}
+{"session": 1, "part": "planner", "size": 0, "s": 0.39229347700006656}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3839230940000107}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3964727380000568}
+{"session": 1, "part": "planner", "size": 0, "s": 0.418216503000167}
+{"session": 1, "part": "planner", "size": 0, "s": 0.3931213110001863}
