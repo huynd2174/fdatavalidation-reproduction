@@ -17,7 +17,7 @@ Mọi số là số đo thật, không chỉnh cho khớp. Cột "container" là
 | Hình 14a, planner mỗi policy | 526 đến 616 ms | 271 đến 316 ms | 537 đến 642 ms |
 | **Hình 13a, P2 trên DP1** | **false** | **true (không khớp)** | **true (không khớp)** |
 
-Kết luận và xu hướng khớp với bài báo, trừ Hình 13a. Số giây khác nhau, và chỉ giải thích được một phần: một phần do bản Python (đã kiểm chứng), phần còn lại hợp với việc khác máy nhưng không thử trực tiếp được. Khi đo xen kẽ mọi phần trong cùng một buổi, sáu tỉ lệ giữa các phần bằng 0,84 đến 1,17 lần bài báo; riêng tỉ lệ 1.782 lần thì vẫn chỉ đạt khoảng 1.400. Bảng đầy đủ các chỗ lệch, nguyên nhân và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
+Kết luận và xu hướng khớp với bài báo, trừ Hình 13a. Số giây khác nhau, và chỉ giải thích được một phần: một phần do bản Python (đã kiểm chứng), phần còn lại hợp với việc khác máy nhưng không thử trực tiếp được. Khi đo xen kẽ mọi phần trong cùng một buổi, sáu tỉ lệ giữa các phần bằng 0,84 đến 1,17 lần bài báo; riêng tỉ lệ 1.782 lần thì đổi theo máy: từ 1.004 đến 1.688 lần. Giá trị false ở Hình 13a sinh ra được từ một bản mã cũ của tác giả (21/11/2024) có hàm đếm sai, khi dữ liệu bị nhân bản tới 10.736 dòng. Bảng đầy đủ các chỗ lệch, nguyên nhân và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
 
 Phần mở rộng và các giới hạn của nó nằm trong [extension/README.md](extension/README.md).
 
@@ -41,6 +41,9 @@ Chạy đầy đủ dễ nhất là trên Kaggle: mở [reproduction_kaggle.ipyn
 | Tìm nguyên nhân lệch số giây | `e10_cause_probe.py`, `e11_build_python.sh`, `e13_cause_table.py`, `e15_one_machine_factor.py` |
 | Số chính xác của Hình 14a, và các phiên bản mã | `e16_digitize_fig14a.py`, `e17_policy_times_versions.py` |
 | Đo xen kẽ trong cùng một buổi | `e18_interleaved.sh`, `e19_ratios_between_workloads.py`, `e20_headline_interleaved.sh` |
+| Đo trên máy GitHub và laptop, so từng cỡ với bài báo | `e21_other_machine.py`, `e26_compare_machines.py`, `.github/workflows/other-machines.yml` |
+| P5 và P3 trả lời được gì | `e22_p5_semantics.py`, `e23_p3_types.py` |
+| Nguồn của giá trị false ở Hình 13a | `e24_old_framework_version.py`, `e25_fig13a_false.sh` |
 | Bổ sung, không có trong bài báo: GPU | `e5_gpu.py` |
 
 Các script `.sh` dùng thư mục `work/`, đổi được bằng biến `REPRO_BASE`. `e8`, `e12` và `e17` cần chạy `e7_prepare_history.sh` trước. `e12`, `e18` và `e20` còn cần bản Python dựng bằng `e11_build_python.sh`, với mã nguồn CPython 3.11.9 giải nén sẵn vào `work/fpy/cpython-3.11.9`, và hai môi trường `flatpak`, `flatpakml` tạo từ bản Python đó. `setup.sh` không tự làm bước này.

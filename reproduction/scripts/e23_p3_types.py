@@ -12,8 +12,7 @@ SDM = os.path.join(ROOT, "FederatedComputationalGovernance/SemanticDataModel/sdm
 text = open(SDM).read()
 def run(df, typ):
     sdm = Graph().parse(data=text, format="turtle")
-    dc = next(s for s in sdm.subjects() if str(s).endswith("healthmesh/abox#p3") or str(s).endswith("/ab:p3")) if False else None
-    from rdflib import Literal, Namespace, URIRef
+    from rdflib import Literal, Namespace
     odrl = Namespace("http://www.w3.org/ns/odrl/2/")
     for s, p, o in list(sdm.triples((None, odrl.rightOperand, None))):
         if str(o) == "xsd:string": sdm.set((s, p, Literal(typ)))

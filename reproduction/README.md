@@ -6,9 +6,9 @@ Mã của tác giả: github.com/HealthMesh/Fdatavalidation, commit `9b88655`. �
 Mở `reproduction_kaggle.ipynb` trên Kaggle, bật Internet, chọn GPU T4 x2, rồi **Save & Run All**. Kết quả ở `/kaggle/working/results` và `results.zip`. Các script nằm trong `scripts/`, notebook tự chứa đủ.
 
 ## Kết quả đã tương đương bài báo chưa?
-- **Tương đương về kết luận và xu hướng, trừ Hình 13a.** Framework nhanh hơn RDFValidator khoảng 1.000 đến 1.440 lần (bài báo 1.782 lần); hai bên dừng ở đúng các cỡ dữ liệu như tác giả; số phép toán ở Hình 14c khớp 100/100 điểm; tỉ lệ thời gian SHACL là 68% đến 70% (CSV của tác giả: 69,7%) khi dùng Python như tác giả.
+- **Tương đương về kết luận và xu hướng, trừ Hình 13a.** Framework nhanh hơn RDFValidator khoảng 1.000 đến 1.690 lần tuỳ máy (bài báo 1.782 lần; gần nhất là 1.688 lần, trên một máy GitHub); hai bên dừng ở đúng các cỡ dữ liệu như tác giả; số phép toán ở Hình 14c khớp 100/100 điểm; tỉ lệ thời gian SHACL là 68% đến 70% (CSV của tác giả: 69,7%) khi dùng Python như tác giả.
 - **Số giây tuyệt đối khác, và khác theo máy.** Với framework, planner và Hình 14c, số của bài báo nằm trong khoảng giữa máy nhanh nhất và máy chậm nhất của chúng tôi. RDFValidator của bài báo (793,9 s) cao hơn các số trong bảng, nhưng cùng mã đó mất 814,4 s ở một phiên Kaggle khác và 1.011,0 s trên container ngày 26/12.
-- **Khi đo mọi phần xen kẽ trong cùng một buổi (26/12), sáu tỉ lệ giữa các phần bằng 0,84 đến 1,17 lần bài báo.** Riêng tỉ lệ chính ở 343.552 dòng vẫn thấp hơn: khoảng 1.400 lần, bài báo 1.782 lần.
+- **Khi đo mọi phần xen kẽ trong cùng một buổi (26/12), sáu tỉ lệ giữa các phần bằng 0,84 đến 1,17 lần bài báo.** Riêng tỉ lệ chính ở 343.552 dòng vẫn thấp hơn: khoảng 1.400 lần, bài báo 1.782 lần. Trên ba máy GitHub dùng CPU AMD EPYC 9V74 (27/12), tỉ lệ này là 1.600, 1.611 và 1.688 lần.
 - **Không khớp về kết luận:** chỉ Hình 13a.
 
 ## Bảng các chỗ lệch
@@ -16,15 +16,15 @@ Mở `reproduction_kaggle.ipynb` trên Kaggle, bật Internet, chọn GPU T4 x2,
 
 | Chỗ lệch | Lệch bao nhiêu | Nguyên nhân | Loại | Bằng chứng | Mức chắc chắn |
 |---|---|---|---|---|---|
-| Hình 14b, thời gian RDFValidator | 0,63 đến 1,27 lần bài báo | Tác giả dùng một bản Python chạy chậm hơn, và máy của họ khác máy của chúng tôi. | cách cài đặt và phần cứng | Bản Python dựng lại làm RDFValidator chậm thêm khoảng 22% ở 85.888 dòng, trung vị 5 lần đo xen kẽ. Cùng các hàm gốc, đổi máy hoặc buổi đo thì ra từ 483 đến 1.011 s | Bản Python chậm hơn: đã kiểm chứng. Tác giả dùng nó khi đo, và phần lệch còn lại do máy: suy luận |
-| Hình 14b, thời gian framework | 0,75 đến 1,6 lần ở cỡ lớn | Máy khác nhau. | phần cứng | Đổi bản Python hay thư viện không làm thay đổi thời gian ở cỡ lớn (lệch dưới 4%). Bài báo (27,6 s) nằm giữa container (23,5 s) và Kaggle (34,1 và 44,3 s) | Không do phần mềm: đã kiểm chứng. Do máy: suy luận |
-| Hình 14b, framework nhanh hơn bao nhiêu lần | 1.004 đến 1.436 lần, bài báo 1.782 lần | Đây là thương của hai số ở trên, và mỗi máy làm hai phần nhanh chậm khác nhau. | cách cài đặt và phần cứng | Riêng các lần đo của chúng tôi đã chênh nhau 1,4 lần. Đo lại trong một buổi ở đủ cỡ (UDF trước và sau RDFValidator): 1.404 lần | Tỉ số đổi theo máy: đã kiểm chứng. Giá trị 1.782: suy luận |
+| Hình 14b, thời gian RDFValidator | 0,45 đến 1,27 lần bài báo | Tác giả dùng một bản Python chạy chậm hơn, và máy của họ khác máy của chúng tôi. | cách cài đặt và phần cứng | Bản Python dựng lại làm RDFValidator chậm thêm khoảng 22% ở 85.888 dòng, trung vị 5 lần đo xen kẽ. Cùng các hàm gốc, đổi máy hoặc buổi đo thì ra từ 358 đến 1.011 s | Bản Python chậm hơn: đã kiểm chứng. Tác giả dùng nó khi đo, và phần lệch còn lại do máy: suy luận |
+| Hình 14b, thời gian framework | 0,56 đến 1,6 lần ở cỡ lớn | Máy khác nhau. | phần cứng | Đổi bản Python hay thư viện không làm thay đổi thời gian ở cỡ lớn (lệch dưới 4%). Bài báo (27,6 s) nằm giữa container (23,5 s) và Kaggle (34,1 và 44,3 s) | Không do phần mềm: đã kiểm chứng. Do máy: suy luận |
+| Hình 14b, framework nhanh hơn bao nhiêu lần | 1.004 đến 1.688 lần, bài báo 1.782 lần | Đây là thương của hai số ở trên, và mỗi máy làm hai phần nhanh chậm khác nhau. | cách cài đặt và phần cứng | Riêng các lần đo của chúng tôi đã chênh nhau 1,7 lần. Cùng bản Python, cùng mã: máy Intel cho 1.412 lần, ba máy AMD cho 1.600 đến 1.688 lần. Đo lại trong một buổi ở đủ cỡ (UDF trước và sau RDFValidator): 1.404 lần | Tỉ số đổi theo máy: đã kiểm chứng. Giá trị 1.782: suy luận |
 | Hình 14a, thời gian planner | 271 đến khoảng 825 ms, bài báo 526 đến 616 ms | Máy khác nhau; máy của tác giả có thể còn đang bận. | phần cứng | Kaggle A cho 537 đến 642 ms với cùng mã, container ngày 26/12 cho 761 đến 825 ms. Tỉ lệ giữa planner và Hình 14c, đo cùng buổi, bằng 0,98 đến 1,09 lần bài báo. Log của tác giả ngày 9 và 13/12/2024 ghi RAM đã dùng 84% và 92%; hình được thêm ngày 23/12 | Mã giống hệt: đã kiểm chứng. Do máy: suy luận |
 | Hình 14c, planner tháng 11/2024 | 0,61 đến 1,20 lần; 1,3 đến 1,6 lần ở 10 và 20 DP ngày 26/12 | Máy khác nhau. | phần cứng | Số phép toán khớp 100/100, và tỉ lệ gần như không đổi theo cỡ trên Kaggle. Bài báo nằm giữa container và Kaggle | Khối lượng việc giống nhau: đã kiểm chứng. Do máy: suy luận |
 | Hình 14c, planner hiện tại | 1,33 đến 2,6 lần | Tác giả sửa planner sau khi đo: thêm luật và sao chép đồ thị cho mỗi policy. | phiên bản mã | Trên cùng máy, planner hiện tại chậm hơn planner cũ 1,7 đến 2,2 lần | Đã kiểm chứng |
-| Hình 13a, P2 trên DP1 | true, bài báo false | Hình không khớp với dữ liệu và mã đã công bố: cột Age không thiếu giá trị nào, nên đạt ngưỡng 99%. | bài báo và mã công bố không khớp | 280 lần chạy trên 8 phiên bản mã, không lần nào false. Đổi sang cột thật sự thiếu dữ liệu thì mã và truy vấn của Hình 13a trả false như phải có (mục 3 bên dưới). Một đồ thị cũ của tác giả có P2 mang cả "true" lẫn "false" do trùng mã định danh với policy khác | Không tái hiện được: đã kiểm chứng. Hình lấy từ đồ thị cũ đó: suy luận |
+| Hình 13a, P2 trên DP1 | true, bài báo false | Hình không khớp với dữ liệu và mã đã công bố: cột Age không thiếu giá trị nào, nên đạt ngưỡng 99%. | bài báo và mã công bố không khớp | 280 lần chạy trên 8 phiên bản mã, không lần nào false. Đổi sang cột thật sự thiếu dữ liệu thì mã và truy vấn của Hình 13a trả false như phải có (mục 3 bên dưới). Mã cũ ngày 21/11/2024 có hàm đếm sai, nên trả false khi dữ liệu bị nhân bản tới 10.736 dòng, và ghi false vào đồ thị (mục 3) | Trên dữ liệu gốc không ra false, và cơ chế sinh false ở mã cũ: đã kiểm chứng. Hình lấy từ đồ thị cũ đó: suy luận |
 | Hình 13b, truy vấn in trong bài | 0 dòng | Truy vấn in trong bài khác truy vấn trong mã. | lỗi in của bài báo | Truy vấn trong `demo.ipynb` trả về đúng hàm như hình | Đã kiểm chứng |
-| Tỉ lệ thời gian SHACL "khoảng 75%" | 62% đến 70% | Câu chữ trong bài cao hơn số liệu của chính tác giả. | bài báo | CSV của tác giả cho 69,7% ở cỡ cuối | Đã kiểm chứng |
+| Tỉ lệ thời gian SHACL "khoảng 75%" | 62% đến 73% | Câu chữ trong bài cao hơn số liệu của chính tác giả. | bài báo | CSV của tác giả cho 69,7% ở cỡ cuối | Đã kiểm chứng |
 | Cỡ dữ liệu ban đầu | 671, bài báo ghi 672 | CSV có 671 dòng dữ liệu và 1 dòng tiêu đề; có lẽ bài đếm cả dòng tiêu đề. | bài báo | CSV kết quả của tác giả cũng bắt đầu từ 671 | 671 là đúng: đã kiểm chứng. Do dòng tiêu đề: suy luận |
 | RDFValidator qua được 687.104 dòng trong một lần chạy Kaggle | bài báo hỏng ở cỡ này | Script của chúng tôi giải phóng đồ thị cũ, và máy đó nhiều RAM hơn. | cách đo | Script gốc trên máy 15,7 GB RAM hỏng đúng ở 687.104 dòng | Script gốc hỏng đúng cỡ: đã kiểm chứng. Lý do lần kia qua được: suy luận |
 | Bảng 2, p1v2 và p5 với mã gốc | p1v2 hỏng mọi lần, p5 hỏng khoảng một nửa | Mã công bố có lỗi: thiếu lệnh import và trùng mã định danh. | lỗi mã công bố | Sửa ba lỗi trong mã thì 5/5 mẫu policy chạy được | Đã kiểm chứng |
@@ -69,6 +69,43 @@ Giả thuyết ban đầu là "CPU khác nhau", tức mọi phần chậm đi c�
 - **Giới hạn.** Log trên ghi ngày 9 và 13/12/2024, còn Hình 14b và 14c được đo trong tháng 11/2024. Notebook tháng 10/2024 của tác giả cũng ghi Python 3.11.9, nên nhiều khả năng họ dùng cùng một bản, nhưng log của chính các lần đo không ghi bản Python. Cùng một container cũng dao động tới khoảng 20% giữa các buổi đo, nên mức chậm do Python chỉ được tính từ các lần đo xen kẽ trong cùng buổi.
 
 Tính lại: `scripts/e13_cause_table.py`; số liệu: `cause_ratios_to_paper.csv`, `cause_python_builds*`, `runs_authors_python/`. Dựng bản Python: `scripts/e11_build_python.sh`.
+
+## Đo trên loại máy khác (27/12/2026)
+Các lần đo trước đều chạy trên máy đám mây dùng CPU Xeon đời cũ. Để biết phần lệch có phải do máy không, chúng tôi chạy cùng một script (`scripts/e21_other_machine.py`) trên 5 máy của GitHub Actions và một laptop. Mỗi máy đo tất cả các phần trong một buổi, mỗi lúc một tiến trình: planner 10 lần, rồi ở mỗi cỡ UDF 3 lần, RDFValidator 1 lần, UDF 3 lần, cuối cùng planner 10 lần. Bốn máy Linux dùng bản Python dựng lại như tác giả; máy Windows và laptop dùng bản Python 3.11.9 cho Windows. Mọi lần đo đều được giữ, không lần nào hỏng.
+
+Framework nhanh hơn RDFValidator bao nhiêu lần (thời gian RDFValidator chia cho trung vị 6 lần UDF):
+
+| Số dòng | Bài báo | GitHub 1 (Intel) | GitHub 2 (AMD) | GitHub 3 (AMD) | GitHub 4 (AMD) | GitHub Windows | Laptop, phiên 1 | Laptop, phiên 2 |
+|---|---|---|---|---|---|---|---|---|
+| 671 | 49 | 51 | 51 | 52 | 52 | 42 | 44 | 51 |
+| 1.342 | 93 | 91 | 91 | 95 | 89 | 75 | 76 | 95 |
+| 2.684 | 173 | 166 | 147 | 170 | 173 | 140 | 138 | 157 |
+| 5.368 | 363 | 297 | 297 | 285 | 294 | 252 | 291 | 262 |
+| 10.736 | 671 | 490 | 520 | 510 | 500 | 427 | 477 | 458 |
+| 21.472 | 934 | 688 | 714 | 738 | 734 | 651 | 625 | 600 |
+| 42.944 | 1.259 | 940 | 995 | 1.026 | 1.019 | 872 | 794 | 799 |
+| 85.888 | 1.152 | 1.065 | 1.146 | 1.174 | 1.164 | 1.121 | không đo | không đo |
+| 171.776 | 1.702 | 1.286 | 1.495 | 1.480 | 1.533 | 1.280 | không đo | không đo |
+| 343.552 | 1.782 | 1.412 | 1.600 | 1.688 | 1.611 | 1.425 | không đo | không đo |
+
+Ở cỡ lớn nhất mà mỗi máy đo (trong ngoặc: so với bài báo):
+
+| Máy | Số dòng | RDFValidator | UDF, trung vị | Tỉ lệ SHACL | Planner mỗi policy |
+|---|---|---|---|---|---|
+| GitHub 1, Intel Xeon 8573C | 343.552 | 573,2 s (0,72 lần) | 0,406 s (0,91 lần) | 72,3% | 473 ms |
+| GitHub 2, AMD EPYC 9V74 | 343.552 | 498,5 s (0,63 lần) | 0,312 s (0,70 lần) | 71,9% | 396 ms |
+| GitHub 3, AMD EPYC 9V74 | 343.552 | 538,8 s (0,68 lần) | 0,319 s (0,72 lần) | 73,0% | 431 ms |
+| GitHub 4, AMD EPYC 9V74 | 343.552 | 494,2 s (0,62 lần) | 0,307 s (0,69 lần) | 71,8% | 384 ms |
+| GitHub, Windows, AMD EPYC 9V45 | 343.552 | 357,9 s (0,45 lần) | 0,251 s (0,56 lần) | 69,0% | 280 ms |
+| Laptop i3-1115G4, phiên 1 | 42.944 | 68,7 s (0,74 lần) | 0,087 s (1,17 lần) | 70,0% | 353 ms |
+| Laptop i3-1115G4, phiên 2 | 42.944 | 57,6 s (0,62 lần) | 0,072 s (0,97 lần) | 71,6% | 331 ms |
+
+- **Phần cứng làm đổi tỉ số này:** với cùng mã và cùng cách dựng Python, máy Intel cho 1.412 lần còn ba máy AMD cho 1.600 đến 1.688 lần. Số gần bài báo nhất là 1.688 lần, thấp hơn 5%. Đây là một trong nhiều lần đo, không phải kết quả đại diện.
+- **Vẫn chưa khớp hẳn:** ở 343.552 dòng, chưa máy nào vượt 1.782 lần. Từ 5.368 dòng trở lên, trung vị của tỉ số trên các máy bằng 0,66 đến 0,82 lần bài báo. Số của bài báo là từ một lần chạy.
+- **Số giây:** cả 5 máy GitHub đều nhanh hơn máy của tác giả ở RDFValidator và planner; UDF nhanh hơn hoặc ngang (cao nhất 1,01 lần).
+- **Giới hạn của laptop:** máy có 3,7 GB RAM, lúc đo chỉ trống 0,3 đến 1,2 GB và vẫn mở chương trình khác, nên chỉ đo tới 42.944 dòng. Số của laptop chỉ để tham khảo.
+
+Số liệu thô: `gh_linux_*.jsonl`, `gh_windows_1.jsonl`, `other_machine_pc.csv`; bảng tính: `other_machines.csv` (`scripts/e26_compare_machines.py`).
 
 ## Kết quả so với bài báo
 Bài báo dùng i5-8350U, 16 GB RAM. Ba máy chạy lại, đều 4 lõi:
@@ -132,14 +169,15 @@ Cả ba dùng Python 3.11, rdflib 7.0.0, pyshacl 0.25.0, pandas 2.2.2, numpy 2.1
    - **Planner hiện tại trên Kaggle** mất 66,1 / 293,5 / 775,1 s ở 30 / 60 / 90 DP, chậm hơn planner cũ 1,72 lần ở 10 DP và tăng dần đến 2,19 lần ở 100 DP. Container cho cùng xu hướng: 1,66 / 1,88 / 2,00 lần ở 30 / 60 / 90 DP.
    - **Số chính xác của tác giả cho Hình 14a** (`scripts/e16_digitize_fig14a.py`, `e17_policy_times_versions.py`, `fig14a_digitized.csv`, `fig14a_versions_*.csv`). Bản hình ở commit `9918558` (16/12/2024) in sẵn số: 2.796,65 ms cho mọi policy của DP1 cộng lại (559 ms mỗi policy), và 604,91 ms cho P4. Chạy đúng script của commit đó trên container ngày 26/12 cho 4.164 ms và 790 ms (trung vị 10 lần, mỗi lần một tiến trình mới), tức chậm hơn 1,49 và 1,31 lần. Chuyển từ mã tháng 12/2024 sang mã hiện tại không làm thay đổi rõ rệt (713 đến 771 ms so với 761 đến 825 ms), nên phiên bản mã không phải nguyên nhân.
 2. **Hình 14a, cột Executor.** `policy_times.py` truyền cả URI thay vì mã của policy checker, nên `translate()` không tìm thấy gì và trả về `None`. Số 0,03 ms là thời gian của lệnh rỗng. Sửa lại: dịch mất 22 đến 49 ms, chạy UDF 18 đến 285 ms (Kaggle A: 40 đến 85 ms và 33 đến 332 ms; Kaggle B: 32 đến 65 ms và 26 đến 257 ms). Planner vẫn chậm nhất, nhưng chênh lệch không phải 4 bậc độ lớn; với p4, chạy UDF (285 ms) gần bằng planner (292 ms).
-3. **Hình 13a (P2 trên DP1: bài báo false, chạy lại true).** Đã dò toàn bộ lịch sử repo, 5 nhánh từ xa. Không bản mã, dữ liệu hay policy nào chạy ra false:
+3. **Hình 13a (P2 trên DP1: bài báo false, chạy lại true).** Đã dò toàn bộ lịch sử repo, 5 nhánh từ xa. Trên dữ liệu gốc, không bản mã, dữ liệu hay policy nào chạy ra false:
    - **Dữ liệu:** chỉ có 2 phiên bản CSV và 1 tệp Excel. Cột Age đủ 100% ở cả ba, nên 100 ≥ 99, 100 ≥ 99,9 và 100 > 99 đều là true.
    - **Policy:** mọi phiên bản của P2 đều dùng `gteq 99`. Bài báo in khác: `gt 99.0` (Hình 5d) và `gte 99.9` (Hình 13).
    - **Mã:** chạy P2 với 8 phiên bản mã chạy được (từ 10/2024 đến nay), 20 hash seed mỗi bản: 160/160 lần true. Đổi ngưỡng thành `gteq 99.9`: 40/40 true. Đổi thành `gt 99.0` hoặc `gte 99.9` như bài báo in: bản 10/2024 trả true, 7 bản sau trả `None` vì chưa cài hai toán tử này. Không lần nào false (`fig13a_history_all_versions.csv`, 280 lần). Năm bản mã khác không chạy được P2 từ trạng thái đã commit.
    - **Hàm đo:** mọi đoạn mã từng gắn với P2 trong 6 phiên bản `code_metadata.json` đều cho true hoặc báo lỗi trên cột Age.
    - **Output của tác giả:** mọi notebook `demo.ipynb` có in kết quả P2 đều in true.
    - **False của DP1 thuộc về P1:** chúng tôi đọc mọi đồ thị `.ttl` và notebook trong toàn bộ lịch sử repo rồi lần từ báo cáo ngược về policy. Trong các đồ thị có P2, P2 luôn là true (hoặc 100.0 ở các bản đầu), còn false trên DP1 là của P1 và P1v2 (quyền riêng tư), trừ đồ thị nêu ở ý sau. Hình 13a có thể đã ghép nhầm kết quả của policy riêng tư với P2, nhưng đây chỉ là giả thuyết. Không đọc được 5 tệp (4 tệp đăng ký dữ liệu và 1 bản `sdm.ttl`) vì tệp đã commit còn dấu xung đột git.
-   - **Dấu vết false duy nhất của P2:** đồ thị `sdm.ttl` ở commit `fe91780` (21/11/2024) có 4 báo cáo của P2 chứa cả "true" lẫn "false". Khi đó P2 và policy công bằng P5 dùng chung mã định danh `odrl:c1`, nên P2 bị gắn thêm phép đo `FairnessDegree`. Chạy lại mã của commit này vẫn ra true, nên giá trị false đến từ một trạng thái không được commit. Nó có thể là nguồn của Hình 13a, nhưng không chứng minh được.
+   - **Nguồn của giá trị false (tìm ra ngày 27/12/2026):** đồ thị `sdm.ttl` ở commit `fe91780` (21/11/2024) có 4 báo cáo của P2 chứa cả "true" lẫn "false". Ở commit đó, hàm đếm giá trị có mặt là `sum(sum(1 for _ in data[data[attr] == val]) for val in data[attr].unique()) / len(data) * 100`. Duyệt một bảng pandas cho ra tên cột, nên hàm tính số tuổi khác nhau x số cột / số dòng, tức 626 x 12 / 671 = 1.119,5% ở dữ liệu gốc. Script đo Hình 14b nhân bản dữ liệu, nên từ 10.736 dòng giá trị còn 70% và P2 thành false dù cột Age không thiếu gì. UDF ghi mỗi kết quả vào cùng một báo cáo trong đồ thị. Chạy lại script gốc của commit này, từ đồ thị đã xoá các policy checker cũ, cho báo cáo "true" + "false" như đồ thị đã lưu: 11/20 và 15/20 lần trong hai đợt; các lần còn lại không có báo cáo nào được ghi, vì mã định danh ngẫu nhiên làm đổi thứ tự (`scripts/e24_old_framework_version.py`, `e25_fig13a_false.sh`, `old_framework_version.jsonl`, `fig13a_false_by_seed.csv`). Commit `4819bfd` (24/11/2024) đã sửa hàm thành `(data[attr].count()/len(data))*100`, đúng như Hình 13b in. Vậy cơ chế sinh ra false: **đã kiểm chứng**. Hình 13a lấy từ đồ thị cũ đó: **suy luận**. Bản README trước giải thích giá trị false bằng việc P2 và P5 dùng chung mã `odrl:c1`; lời giải thích đó sai.
+   - **Bộ số cũ của Hình 14b cũng do hàm này:** CSV của commit `fe91780` ghi framework mất 1,041 s ở 343.552 dòng, còn CSV của bài báo ghi 0,446 s, tức 2,34 lần. Trên cùng container, mã cũ mất 1,22 s và mã mới 0,56 s, tức 2,17 lần (trung vị 3).
    - **Khi nào thì ra false** (`scripts/e14_fig13a_conditions.py`, `fig13a_conditions.csv`, 78 tổ hợp cột, toán tử, ngưỡng và phiên bản CSV; mã giữ nguyên, chỉ đổi policy và dữ liệu). Truy vấn in ở Hình 13a luôn trả đúng giá trị mà UDF tính ra. Có 7 tổ hợp cho false: cột `ID` với ngưỡng 99,9 trên CSV được commit đầu tiên (đủ 99,85%, với ngưỡng 99 thì true), và cột `PsP_TP_score` (đủ 8,94%). Cột Age, tức cột mà hình vẽ, không cho false ở tổ hợp nào. Vậy khung phát hiện được dữ liệu thiếu; chỗ sai nằm ở tổ hợp in trên hình. Hình có thể được chụp khi ID còn thiếu một giá trị, nhưng không commit nào có P2 đặt trên ID, nên đây chỉ là giả thuyết. Kết quả so với bài báo vẫn ghi là **không khớp**.
 4. **Hình 13b.** Truy vấn in trong bài (`?imp tb:forOP ?op`) trả về 0 dòng trên đồ thị của repo; bản trong `demo.ipynb` (`?op tb:hasTranslation ?imp`) trả về đúng hàm `(data[attr].count()/len(data))*100`.
 

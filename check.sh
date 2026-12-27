@@ -20,6 +20,9 @@ run bang_nguyen_nhan       "$B/main/bin/python" e13_cause_table.py "$C/reproduct
 run mot_he_so_may          "$B/main/bin/python" e15_one_machine_factor.py "$C/reproduction_copy" "$B/repo"
 run doc_so_hinh_14a        "$B/main/bin/python" e16_digitize_fig14a.py "$B/repo/Connector/ValidationFramework/experiments/policy_times/policy_times.png" "$C/fig14a.csv"
 run ti_le_cung_buoi        "$B/main/bin/python" e19_ratios_between_workloads.py "$C/reproduction_copy" "$B/repo"
+run p5_tra_loi             "$B/main/bin/python" e22_p5_semantics.py
+run p3_kieu_du_lieu        "$B/main/bin/python" e23_p3_types.py
+run so_cac_may             "$B/main/bin/python" e26_compare_machines.py "$B/repo/Connector/ValidationFramework/experiments/framework_comparision" "$C/reproduction_copy/results"
 ) &
 (
 cd "$ROOT/extension/src"; export PY=$B/ext/bin/python
