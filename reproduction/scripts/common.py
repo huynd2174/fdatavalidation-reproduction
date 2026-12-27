@@ -26,7 +26,7 @@ def private_copy(name):
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(base_repo(), dst, ignore=shutil.ignore_patterns(".git"))
     sdm = os.path.join(dst, "FederatedComputationalGovernance/SemanticDataModel/sdm.ttl")
-    text = open(sdm, encoding="utf-8").read().replace(AUTHOR_ROOT, dst)
+    text = open(sdm, encoding="utf-8").read().replace(AUTHOR_ROOT, dst.replace(os.sep, "/"))
     open(sdm, "w", encoding="utf-8").write(text)
     sys.path.insert(0, dst)
     return dst

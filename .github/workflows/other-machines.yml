@@ -1,0 +1,42 @@
+# Measure the timed parts of Figs. 14a and 14b on GitHub-hosted machines (whatever CPU each job lands on). Every job's raw output is kept, whatever it shows.
+name: other machines
+on:
+  push:
+    branches: [do-may-khac]
+    paths: [".github/workflows/other-machines.yml"]
+permissions: {contents: write}
+jobs:
+  linux:
+    strategy: {fail-fast: false, matrix: {job: [1, 2, 3, 4]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    env: {REPRO_WORK: "${{ github.workspace }}/work/w", REPRO_OUT: "${{ github.workspace }}/work/out"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python 3.11.9 with the authors' build options
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q build-essential libexpat1-dev libffi-dev libsqlite3-dev libgdbm-dev libssl-dev zlib1g-dev libbz2-dev liblzma-dev libreadline-dev uuid-dev
+          mkdir -p work/fpy && curl -sSL https://www.python.org/ftp/python/3.11.9/Python-3.11.9.tgz | tar xz -C work/fpy && mv work/fpy/Python-3.11.9 work/fpy/cpython-3.11.9
+          bash reproduction/scripts/e11_build_python.sh "$PWD/work/fpy" flatpak
+          pipx install uv; export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib
+          uv venv -q --python work/fpy/flatpak/bin/python3.11 work/env && uv pip install -q --python work/env/bin/python -r requirements/main.txt
+      - name: Measure
+        run: |
+          export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib
+          cd reproduction/scripts && ../../work/env/bin/python e21_other_machine.py ../../work/gh_linux_${{ matrix.job }}.jsonl 9
+      - name: Keep the raw output
+        if: always()
+        run: bash .github/keep.sh work/gh_linux_${{ matrix.job }}.jsonl
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 170
+    defaults: {run: {shell: bash}}
+    env: {REPRO_WORK: "D:/w", REPRO_OUT: "D:/out"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11.9"}
+      - run: pip install -q -r requirements/main.txt
+      - run: mkdir -p work && cd reproduction/scripts && python e21_other_machine.py ../../work/gh_windows_1.jsonl 9
+      - if: always()
+        run: bash .github/keep.sh work/gh_windows_1.jsonl
