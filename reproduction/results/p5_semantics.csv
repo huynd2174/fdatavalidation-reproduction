@@ -1,0 +1,8 @@
+ages,rows_with_both,rows,udf,should_be_as_prohibition,should_be_if_every_row_must_satisfy_both
+DP1 as published (671 rows),664,671,True,False,False
+"30, 40",2,2,IndexError: invalid index to scalar variable.,False,True
+"30, 12",1,2,True,False,False
+"12, 15",0,2,True,True,False
+"5, 8",0,2,a DataFrame,True,False
+"30, 5",1,2,a DataFrame,False,False
+"30, 12, 5",1,3,a DataFrame,False,False

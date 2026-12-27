@@ -1,0 +1,10 @@
+column,mandated,udf
+text,xsd:string,True
+text,xsd:integer,None
+text,xsd:date,None
+integers,xsd:string,False
+integers,xsd:integer,None
+integers,xsd:date,None
+"text, a number and a gap",xsd:string,False
+"text, a number and a gap",xsd:integer,None
+"text, a number and a gap",xsd:date,None
