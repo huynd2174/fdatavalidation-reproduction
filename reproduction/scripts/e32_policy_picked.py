@@ -16,5 +16,6 @@ for r in range(rounds + 1):
             with contextlib.redirect_stdout(io.StringIO()): udf[p](f)
         except Exception as e: err = type(e).__name__
         if r: rows.append(dict(policy=p, rows=size, round=r, seconds=time.time() - t, error=err))     # round 0 warms up the file cache and is not kept
-os.remove(f); w = csv.DictWriter(open(out, "w", newline=""), rows[0]); w.writeheader(); w.writerows(rows)
+os.remove(f)
+with open(out, "w", newline="") as h: w = csv.DictWriter(h, rows[0]); w.writeheader(); w.writerows(rows)
 for p in P: v = [r["seconds"] for r in rows if r["policy"] == p]; print(p, f"median {st.median(v):.3f} s, {min(v):.3f} to {max(v):.3f}, {len(v)} runs", {r["error"] for r in rows if r["policy"] == p} - {""} or "")

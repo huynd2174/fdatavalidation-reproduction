@@ -22,7 +22,7 @@ Bản này kiểm lại các kết luận mạnh nhất của bản trước, th
 |---|---|
 | Planner có nhanh hơn được không? | 1.620 toán tử, mỗi lúc một tiến trình: 512 s (repo hiện nay), 270 s (bản tháng 11/2024), **2,6 s** (DSV+). Không so số giây này với bài báo (xem TN3). Kế hoạch sinh ra giống hệt, trừ một lỗi luật được sửa (TN2D). |
 | Vì sao planner gốc chậm? | 60% đến 90% thời gian là phân tích cú pháp SPARQL lặp lại, không phải khớp mẫu đồ thị như bài báo giải thích. |
-| So với công cụ khác, cùng 4 luật, 21.987.328 dòng | Mã gốc 129,8 s; Pandera 94,6 s; Great Expectations 37,8 s; pandas viết tay 29,2 s; **DSV+ pandas 15,8 s; DSV+ DuckDB 3,1 s** (4 luồng) hoặc 9,8 s (1 luồng). Nhanh hơn mã gốc 41,8 lần khi chỉ tính đọc và kiểm tra, 29,9 lần khi tính cả khởi động và lập kế hoạch. |
+| So với công cụ khác, cùng 4 luật, 21.987.328 dòng | Mã gốc 129,7 s; Pandera 94,6 s; Great Expectations 37,8 s; pandas viết tay 29,2 s; **DSV+ pandas 15,8 s; DSV+ DuckDB 3,1 s** (4 luồng) hoặc 9,8 s (1 luồng). Nhanh hơn mã gốc 41,8 lần khi chỉ tính đọc và kiểm tra, 29,9 lần khi tính cả khởi động và lập kế hoạch. |
 | Dùng GPU thì sao? (máy K, một GPU T4, 21.987.328 dòng) | **DSV+ cuDF 0,85 s**, so với DSV+ DuckDB 6,72 s, DSV+ pandas 21,37 s, mã gốc 152,87 s trên cùng máy. Tính cả khởi động thì 3,4 s, và GPU chỉ có lợi từ khoảng 5,5 triệu dòng. |
 | Kết quả có lặp lại trên máy khác không? | Có. Trên Kaggle, thứ tự các công cụ giữ nguyên và mọi kết quả về độ đúng trùng khớp (TN5). |
 | Bộ nhớ đỉnh ở cỡ đó | Bốn công cụ đọc cả bảng: 7,8 đến 10,1 GiB. DSV+: 0,2 đến 0,5 GiB. |
