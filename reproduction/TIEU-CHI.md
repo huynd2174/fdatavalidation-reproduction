@@ -35,3 +35,6 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 5. Hình 14a: planner mỗi policy (526 đến 616 ms, đọc từ hình; xét trung vị các policy với trung vị của bài báo).
 6. Hình 12: false. Hình 13a: false. Hình 13b: hàm `(data[attr].count()/len(data))*100`. Bảng 2: 5 mẫu policy chạy được.
 7. Cỡ dữ liệu bị hỏng: RDFValidator ở 687.104 dòng, framework ở 43.974.656 dòng (log của tác giả).
+
+## Ghi thêm sau khi bắt đầu đo
+- 15h50 ngày 29/12/2026: job máy ảo Linux trên máy Intel (lần chạy 52480351688) hỏng vì hạ tầng: Homebrew cài máy ảo quá 25 phút, chưa đo được điểm nào. Chạy lại với bản dựng sẵn của Lima, tham số đo giữ nguyên.

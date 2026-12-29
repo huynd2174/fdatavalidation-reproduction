@@ -13,14 +13,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Máy ảo Linux trên máy Intel thế hệ 8
-        timeout-minutes: 25
+        timeout-minutes: 15
         run: |
-          export HOMEBREW_NO_AUTO_UPDATE=1; date; brew install -q colima docker qemu lima-additional-guestagents 2>&1 | tail -3; date
-          t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
-          t 400 colima start --cpu 4 --memory 12 --disk 60 --vm-type qemu || { tail -40 ~/.colima/_lima/colima/*.log ~/.colima/_lima/colima/ha.stderr.log; colima delete -f; t 400 colima start --cpu 4 --memory 12 --disk 60 --vm-type vz || { tail -40 ~/.colima/_lima/colima/*.log; exit 1; }; }
-          docker run --rm ubuntu:24.04 sh -c 'uname -a; grep -m1 "model name" /proc/cpuinfo; free -g'
+          sysctl kern.hv_support machdep.cpu.brand_string; sw_vers -productVersion; mkdir -p "$HOME/lima"
+          V=$(curl -sIL -o /dev/null -w '%{url_effective}' https://github.com/lima-vm/lima/releases/latest | sed 's/.*v//'); echo "lima $V"
+          for v in "$V" 1.2.1; do curl -fsSL "https://github.com/lima-vm/lima/releases/download/v$v/lima-$v-Darwin-x86_64.tar.gz" | tar xz -C "$HOME/lima" && break; done
+          export PATH="$HOME/lima/bin:$PATH"; echo "$HOME/lima/bin" >> "$GITHUB_PATH"; limactl --version
+          limactl start --tty=false --name u --vm-type vz --cpus 4 --memory 12 --disk 40 --mount-none --containerd none --timeout 10m "$(find "$HOME/lima/share/lima" -name ubuntu-24.04.yaml | head -1)" || { limactl list; tail -n 60 ~/.lima/u/*.log; exit 1; }
+          limactl shell --workdir / u sh -c 'uname -a; grep -m1 "model name" /proc/cpuinfo; free -g'
       - name: Dựng Python như của tác giả, rồi chạy hai script gốc
         run: |
-          . .github/chay.env; docker run --rm -v "$PWD":/src:ro -v "$PWD/work":/ra ubuntu:24.04 bash -c "cp -r /src /b && cd /b && rm -rf work && bash .github/dung-python.sh && export LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w PYTHONUNBUFFERED=1 && cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py /b/work/14b-intel8-linux $REPS $NF $NS; cp -r /b/work/14b-intel8-linux /ra/"
+          . .github/chay.env; tar czf - --exclude work --exclude .git . | limactl shell --workdir / u sh -c 'mkdir -p ~/b && tar xz -C ~/b'
+          limactl shell --workdir / u bash -lc "cd ~/b && bash .github/dung-python.sh && export LD_LIBRARY_PATH=\$HOME/b/work/fpy/flatpak/lib REPRO_WORK=\$HOME/b/work/w PYTHONUNBUFFERED=1 && cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py \$HOME/b/work/14b-intel8-linux $REPS $NF $NS"
+      - if: always()
+        run: mkdir -p work; limactl shell --workdir / u sh -c 'tar cz -C ~/b/work 14b-intel8-linux' | tar xz -C work
       - if: always()
         run: bash .github/giu-lai.sh work/14b-intel8-linux
