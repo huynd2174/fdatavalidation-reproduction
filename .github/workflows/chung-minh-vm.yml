@@ -7,7 +7,19 @@ on:
 permissions: {contents: write}
 defaults: {run: {shell: bash}}
 jobs:
+  dung-python:      # dựng trên máy Linux thường rồi chép sang máy ảo, cùng đường dẫn /b, để hai bên dùng đúng một bản Python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo mkdir /b; sudo chown "$USER" /b; cp -r . /b/; cd /b; bash .github/dung-python.sh
+          cd reproduction/scripts; LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w ../../work/main/bin/python -c "import common; common.base_repo()"
+          rm -rf /b/work/fpy/cpython-3.11.9 /b/.git/config; tar czf "$GITHUB_WORKSPACE/b.tgz" -C / b; ls -lh "$GITHUB_WORKSPACE/b.tgz"
+      - uses: actions/upload-artifact@v4
+        with: {name: b, path: b.tgz, retention-days: 3, compression-level: 0}
   hinh-14b-intel-the-he-8-linux:
+    needs: dung-python
     runs-on: macos-15-intel
     timeout-minutes: 260
     steps:
@@ -21,11 +33,15 @@ jobs:
           export PATH="$HOME/lima/bin:$PATH"; echo "$HOME/lima/bin" >> "$GITHUB_PATH"; limactl --version
           limactl start --tty=false --name u --vm-type vz --cpus 4 --memory 12 --disk 40 --mount-none --containerd none --timeout 10m "$(find "$HOME/lima/share/lima" -name ubuntu-24.04.yaml | head -1)" || { limactl list; tail -n 60 ~/.lima/u/*.log; exit 1; }
           limactl shell --workdir / u sh -c 'uname -a; grep -m1 "model name" /proc/cpuinfo; free -g'
-      - name: Dựng Python như của tác giả, rồi chạy hai script gốc
+      - uses: actions/download-artifact@v4
+        with: {name: b}
+      - name: Chép bản Python của tác giả vào máy ảo, rồi chạy hai script gốc
         run: |
-          . .github/chay.env; tar czf - --exclude work --exclude .git . | limactl shell --workdir / u sh -c 'mkdir -p ~/b && tar xz -C ~/b'
-          limactl shell --workdir / u bash -lc "cd ~/b && bash .github/dung-python.sh && export LD_LIBRARY_PATH=\$HOME/b/work/fpy/flatpak/lib REPRO_WORK=\$HOME/b/work/w PYTHONUNBUFFERED=1 && cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py \$HOME/b/work/14b-intel8-linux $REPS $NF $NS"
+          . .github/chay.env; limactl shell --workdir / u sh -c 'sudo tar xz -C / && sudo chown -R "$(id -u)" /b' < b.tgz; rm b.tgz
+          E='export LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w PYTHONUNBUFFERED=1; cd /b/reproduction/scripts'
+          limactl shell --workdir / u bash -c "$E; ldd ../../work/fpy/flatpak/lib/python3.11/lib-dynload/*.so | grep 'not found' | sort | uniq -c; ../../work/main/bin/python -VV; ../../work/main/bin/python e27_original_scripts.py /b/work/thu 1 2 1" || { limactl shell --workdir / u sh -c 'tail -n 30 /b/work/thu/*'; exit 1; }
+          limactl shell --workdir / u bash -c "$E; ../../work/main/bin/python e27_original_scripts.py /b/work/14b-intel8-linux $REPS $NF $NS"
       - if: always()
-        run: mkdir -p work; limactl shell --workdir / u sh -c 'tar cz -C ~/b/work 14b-intel8-linux' | tar xz -C work
+        run: mkdir -p work; limactl shell --workdir / u sh -c 'tar cz -C /b/work 14b-intel8-linux' | tar xz -C work
       - if: always()
         run: bash .github/giu-lai.sh work/14b-intel8-linux
