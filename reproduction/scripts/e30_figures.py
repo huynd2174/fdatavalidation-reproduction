@@ -47,7 +47,7 @@ if g:
         if pts: band(a, pts, c)
     p = {int(r["data_products"]): float(r["execution_time"]) for r in rd(f"{D}/Ecosystem/results.csv")}; x = [i for i in sorted(p) if i % 10 == 0 and i <= max(int(r["data_products"]) for r in g)]; a.plot(x, [p[i] for i in x], color=INK, lw=1.6, ls="--", marker="D", ms=4.5, label="Bài báo (CSV của tác giả)", zorder=5)
     a.set(xlabel="Số data product (số policy = số data product / 10)", ylabel="Thời gian lập kế hoạch (giây)", ylim=(0, None)); fig.legend(loc="outside lower center", ncols=2, labelcolor=INK); save(fig, "so_sanh_14c")
-fa = sorted(glob.glob(f"{R}/*/fig14a_original.csv"))
+fa = sorted(f for f in glob.glob(f"{R}/*/fig14a_original.csv") if os.path.basename(os.path.dirname(f)).startswith(("ket-luan-", "14b-intel8-")))
 if fa:
     p = {r["policy"]: float(r["ms"]) for r in rd(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../results/fig14a_digitized.csv")) if r["part"] == "planner"}; pol = list(p); fig, a = plt.subplots(figsize=(9, 5), layout="constrained")
     for k, c in enumerate(COL):

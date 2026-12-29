@@ -1,0 +1,32 @@
+2026-12-29 09:00:54,839 - INFO - 
+Starting Framework benchmark iteration 1, size: 671
+2026-12-29 09:00:55,204 - INFO - 
+Starting Framework benchmark iteration 2, size: 1342
+2026-12-29 09:00:55,539 - INFO - 
+Starting Framework benchmark iteration 3, size: 2684
+2026-12-29 09:00:55,858 - INFO - 
+Starting Framework benchmark iteration 4, size: 5368
+2026-12-29 09:00:56,205 - INFO - 
+Starting Framework benchmark iteration 5, size: 10736
+2026-12-29 09:00:56,583 - INFO - 
+Starting Framework benchmark iteration 6, size: 21472
+2026-12-29 09:00:56,989 - INFO - 
+Starting Framework benchmark iteration 7, size: 42944
+2026-12-29 09:00:57,489 - INFO - 
+Starting Framework benchmark iteration 8, size: 85888
+2026-12-29 09:00:58,192 - INFO - 
+Starting Framework benchmark iteration 9, size: 171776
+2026-12-29 09:00:59,241 - INFO - 
+Starting Framework benchmark iteration 10, size: 343552
+2026-12-29 09:01:00,983 - INFO - 
+Starting Framework benchmark iteration 11, size: 687104
+2026-12-29 09:01:04,093 - INFO - 
+Starting Framework benchmark iteration 12, size: 1374208
+2026-12-29 09:01:09,989 - INFO - 
+Starting Framework benchmark iteration 13, size: 2748416
+2026-12-29 09:01:21,419 - INFO - 
+Starting Framework benchmark iteration 14, size: 5496832
+2026-12-29 09:01:43,844 - INFO - 
+Starting Framework benchmark iteration 15, size: 10993664
+2026-12-29 09:02:28,139 - INFO - 
+Starting Framework benchmark iteration 16, size: 21987328

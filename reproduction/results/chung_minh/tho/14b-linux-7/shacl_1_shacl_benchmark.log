@@ -1,0 +1,20 @@
+2026-12-29 08:27:26,231 - INFO - 
+Starting SHACL benchmark iteration 1, size: 671
+2026-12-29 08:27:28,093 - INFO - 
+Starting SHACL benchmark iteration 2, size: 1342
+2026-12-29 08:27:31,084 - INFO - 
+Starting SHACL benchmark iteration 3, size: 2684
+2026-12-29 08:27:36,615 - INFO - 
+Starting SHACL benchmark iteration 4, size: 5368
+2026-12-29 08:27:47,253 - INFO - 
+Starting SHACL benchmark iteration 5, size: 10736
+2026-12-29 08:28:07,951 - INFO - 
+Starting SHACL benchmark iteration 6, size: 21472
+2026-12-29 08:28:49,261 - INFO - 
+Starting SHACL benchmark iteration 7, size: 42944
+2026-12-29 08:30:11,591 - INFO - 
+Starting SHACL benchmark iteration 8, size: 85888
+2026-12-29 08:32:57,472 - INFO - 
+Starting SHACL benchmark iteration 9, size: 171776
+2026-12-29 08:38:35,055 - INFO - 
+Starting SHACL benchmark iteration 10, size: 343552

@@ -1,0 +1,35 @@
+2026-12-29 08:22:12,405 - INFO - 
+Starting Framework benchmark iteration 1, size: 671
+2026-12-29 08:22:12,723 - INFO - 
+Starting Framework benchmark iteration 2, size: 1342
+2026-12-29 08:22:12,980 - INFO - 
+Starting Framework benchmark iteration 3, size: 2684
+2026-12-29 08:22:13,238 - INFO - 
+Starting Framework benchmark iteration 4, size: 5368
+2026-12-29 08:22:13,533 - INFO - 
+Starting Framework benchmark iteration 5, size: 10736
+2026-12-29 08:22:13,838 - INFO - 
+Starting Framework benchmark iteration 6, size: 21472
+2026-12-29 08:22:14,190 - INFO - 
+Starting Framework benchmark iteration 7, size: 42944
+2026-12-29 08:22:14,577 - INFO - 
+Starting Framework benchmark iteration 8, size: 85888
+2026-12-29 08:22:15,201 - INFO - 
+Starting Framework benchmark iteration 9, size: 171776
+2026-12-29 08:22:16,050 - INFO - 
+Starting Framework benchmark iteration 10, size: 343552
+2026-12-29 08:22:17,442 - INFO - 
+Starting Framework benchmark iteration 11, size: 687104
+2026-12-29 08:22:19,875 - INFO - 
+Starting Framework benchmark iteration 12, size: 1374208
+2026-12-29 08:22:24,502 - INFO - 
+Starting Framework benchmark iteration 13, size: 2748416
+2026-12-29 08:22:34,081 - INFO - 
+Starting Framework benchmark iteration 14, size: 5496832
+2026-12-29 08:22:52,416 - INFO - 
+Starting Framework benchmark iteration 15, size: 10993664
+2026-12-29 08:23:28,797 - INFO - 
+Starting Framework benchmark iteration 16, size: 21987328
+2026-12-29 08:24:40,505 - INFO - 
+Starting Framework benchmark iteration 17, size: 43974656
+2026-12-29 08:26:48,711 - ERROR - Framework benchmark failed at size 43974656: Unable to allocate 3.28 GiB for an array with shape (10, 43974656) and data type object

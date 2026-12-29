@@ -13,7 +13,7 @@ for n, p in P["shacl"].items():
 for n, p in P["framework"].items(): add("14b framework (s)", n, p, lambda c: [float(r["framework_s"]) for r in b if r["machine_class"] == c and r["size"] == n])
 g = rd(f"{O}/fig14c_all_runs.csv")
 for n in dict.fromkeys((r["data_products"], r["policies"], r["paper_time"]) for r in g): add("14c (s)", f"{n[0]} DP, {n[1]} policy", float(n[2]), lambda c: [float(r["execution_time"]) for r in g if r["machine_class"] == c and r["data_products"] == n[0]])
-a = [(("Intel thế hệ 8" if "intel8" in f else "GitHub Linux"), r["policy"], float(r["planner_ms"])) for f in glob.glob(f"{R}/*/fig14a_original.csv") for r in rd(f)]
+a = [(("Intel thế hệ 8" if "intel8" in f else "GitHub Linux"), r["policy"], float(r["planner_ms"])) for f in glob.glob(f"{R}/*/fig14a_original.csv") if os.path.basename(os.path.dirname(f)).startswith(("ket-luan-", "14b-intel8-")) for r in rd(f)]
 for r in rd(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../results/fig14a_digitized.csv")):
     if r["part"] == "planner": add("14a planner (ms)", r["policy"], float(r["ms"]), lambda c: [m for k, q, m in a if k == c and q == r["policy"]])
 w = csv.DictWriter(open(f"{O}/every_point.csv", "w", newline=""), pts[0]); w.writeheader(); w.writerows(pts)
