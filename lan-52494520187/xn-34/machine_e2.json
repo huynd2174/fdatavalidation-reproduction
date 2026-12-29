@@ -1,0 +1,10 @@
+{
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cores": 4,
+  "ram_gb": 15.6,
+  "python": "3.11.9",
+  "rdflib": "7.0.0",
+  "pandas": "2.1.4",
+  "numpy": "1.26.4",
+  "repo_commit": "9b88655"
+}
