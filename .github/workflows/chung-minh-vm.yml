@@ -1,0 +1,26 @@
+# Hình 14b trên máy Intel thế hệ 8, trong máy ảo Linux với bản Python dựng như của tác giả. Tách riêng vì máy ảo lồng nhau dễ hỏng.
+name: chung minh, may ao linux
+on:
+  push:
+    branches: [chung-minh]
+    paths: [".github/workflows/chung-minh-vm.yml"]
+permissions: {contents: write}
+defaults: {run: {shell: bash}}
+jobs:
+  hinh-14b-intel-the-he-8-linux:
+    runs-on: macos-15-intel
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@v4
+      - name: Máy ảo Linux trên máy Intel thế hệ 8
+        timeout-minutes: 25
+        run: |
+          export HOMEBREW_NO_AUTO_UPDATE=1; date; brew install -q colima docker qemu lima-additional-guestagents 2>&1 | tail -3; date
+          t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          t 400 colima start --cpu 4 --memory 12 --disk 60 --vm-type qemu || { tail -40 ~/.colima/_lima/colima/*.log ~/.colima/_lima/colima/ha.stderr.log; colima delete -f; t 400 colima start --cpu 4 --memory 12 --disk 60 --vm-type vz || { tail -40 ~/.colima/_lima/colima/*.log; exit 1; }; }
+          docker run --rm ubuntu:24.04 sh -c 'uname -a; grep -m1 "model name" /proc/cpuinfo; free -g'
+      - name: Dựng Python như của tác giả, rồi chạy hai script gốc
+        run: |
+          . .github/chay.env; docker run --rm -v "$PWD":/src:ro -v "$PWD/work":/ra ubuntu:24.04 bash -c "cp -r /src /b && cd /b && rm -rf work && bash .github/dung-python.sh && export LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w PYTHONUNBUFFERED=1 && cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py /b/work/14b-intel8-linux $REPS $NF $NS; cp -r /b/work/14b-intel8-linux /ra/"
+      - if: always()
+        run: bash .github/giu-lai.sh work/14b-intel8-linux

@@ -41,19 +41,6 @@ jobs:
           export REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/14b-intel8-${{ matrix.may }}; cd reproduction/scripts && E2_REPS=10 python e2_policy_times.py || true
       - if: always()
         run: bash .github/giu-lai.sh work/14b-intel8-${{ matrix.may }}
-  hinh-14b-intel-the-he-8-linux:
-    runs-on: macos-15-intel
-    timeout-minutes: 260
-    steps:
-      - uses: actions/checkout@v4
-      - name: Máy ảo Linux trên máy Intel thế hệ 8
-        run: |
-          brew install -q colima docker >/dev/null 2>&1; colima start --cpu 4 --memory 12 --disk 60 --vm-type vz || colima start --cpu 4 --memory 12 --disk 60 --vm-type qemu; docker run --rm ubuntu:24.04 sh -c 'uname -a; grep -m1 "model name" /proc/cpuinfo; free -g'
-      - name: Dựng Python như của tác giả, rồi chạy hai script gốc
-        run: |
-          . .github/chay.env; docker run --rm -v "$PWD":/src:ro -v "$PWD/work":/ra ubuntu:24.04 bash -c "cp -r /src /b && cd /b && rm -rf work && bash .github/dung-python.sh && export LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w PYTHONUNBUFFERED=1 && cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py /b/work/14b-intel8-linux $REPS $NF $NS; cp -r /b/work/14b-intel8-linux /ra/"
-      - if: always()
-        run: bash .github/giu-lai.sh work/14b-intel8-linux
   hinh-14c-linux:
     strategy: {fail-fast: false, matrix: {may: [1, 2, 3]}}
     runs-on: ubuntu-24.04
@@ -97,3 +84,15 @@ jobs:
           export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/ket-luan-${{ matrix.may }}; cd reproduction/scripts; E2_REPS=10 ../../work/ml/bin/python e2_policy_times.py
       - if: always()
         run: bash .github/giu-lai.sh work/ket-luan-${{ matrix.may }}
+  co-du-lieu-bi-hong:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/dung-python.sh
+      - name: Hai script gốc chạy tới khi tự hỏng, giới hạn 14 GB
+        run: |
+          . .github/chay.env; export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w; O=$PWD/work/gioi-han; ulimit -d $((14*1024*1024))
+          cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py $O 1 $LIMIT_NF $LIMIT_NS; tail -n 3 $O/*.log
+      - if: always()
+        run: bash .github/giu-lai.sh work/gioi-han

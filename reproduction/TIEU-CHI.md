@@ -1,0 +1,37 @@
+# Tiêu chí "tái hiện được", viết trước khi đo
+
+Viết ngày 29/12/2026, trước khi các lần đo chính thức bắt đầu; thời điểm commit của tệp này là bằng chứng. Tiêu chí không được sửa sau khi có kết quả. Nếu phải sửa vì lỗi, phần sửa được ghi thêm ở cuối.
+
+## Cách đo
+- **Mã:** hai script của Hình 14b là nguyên bản của tác giả (`framework_benchmark.py` ở commit `4819bfd`, `shacl_benchmark.py` ở commit `9b88655`). Hình 14c dùng planner và khối lệnh bấm giờ của tác giả ở commit `c5f519e`. Bảng 2 và Hình 12 dùng mã công bố sau khi sửa ba lỗi (`PATCHES` trong `common.py`). Hình 13a dùng commit `fe91780`.
+- **Máy và số lần chạy, chốt trước:**
+
+| Thực nghiệm | Máy Linux của GitHub, Python dựng như của tác giả | Máy Intel thế hệ 8 (Core i7-8700B, cùng thế hệ với i5-8350U), macOS | Cùng loại máy Intel, máy ảo Linux, Python như của tác giả |
+|---|---|---|---|
+| Hình 14b | 9 máy x 3 lần | 3 máy x 3 lần | 1 máy x 3 lần |
+| Hình 14c | 3 máy, đủ 100 điểm | 1 máy x 2 lần, ở 10, 20, ... 100 data product | không đo |
+| Hình 14a | 3 máy x 10 lần | 3 máy x 10 lần | không đo |
+| Cỡ dữ liệu bị hỏng ở Hình 14b | 1 máy x 1 lần, giới hạn 14 GB cho tiến trình | không đo | không đo |
+| Bảng 2, Hình 12, Hình 13 | 3 máy; Hình 13a mỗi điều kiện 10 lần mỗi máy | không đo | không đo |
+
+- Bài báo đo mỗi điểm một lần. Vì vậy ở Hình 14b, mỗi lần chạy của chúng tôi cho một tỉ số, tính đúng như bài báo: một lần RDFValidator chia cho một lần framework.
+- Mọi lần chạy đều được báo cáo, kể cả lần hỏng. Job hỏng vì hạ tầng được chạy lại và ghi rõ.
+
+## Xếp mức cho từng con số
+| Mức | Điều kiện |
+|---|---|
+| **Trùng** | Giá trị rời rạc (kết luận true/false, số phép toán, cỡ dữ liệu bị hỏng) giống hệt bài báo |
+| **Tương đương** | Giá trị của bài báo nằm giữa lần chạy thấp nhất và cao nhất của chúng tôi trên ít nhất một loại máy (nêu rõ loại nào) |
+| **Gần** | Không đạt mức trên, nhưng trung vị lệch không quá 25% trên ít nhất một loại máy |
+| **Chưa khớp** | Còn lại |
+
+Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệu lệch không quá 0,05 so với hệ số góc tính từ CSV của tác giả thì xếp **tương đương**.
+
+## Các con số được xét
+1. Hình 14b ở 343.552 dòng: thời gian RDFValidator (793,93 s), thời gian framework (0,4455 s), mức nhanh hơn (1.782 lần), tỉ lệ thời gian SHACL (69,7%).
+2. Hình 14b ở 21.987.328 dòng: thời gian framework (27,58 s).
+3. Hình 14b: hệ số góc của hai đường.
+4. Hình 14c ở 30, 60 và 90 data product: 30,7 / 129,5 / 307,8 s; số phép toán ở mọi điểm.
+5. Hình 14a: planner mỗi policy (526 đến 616 ms, đọc từ hình; xét trung vị các policy với trung vị của bài báo).
+6. Hình 12: false. Hình 13a: false. Hình 13b: hàm `(data[attr].count()/len(data))*100`. Bảng 2: 5 mẫu policy chạy được.
+7. Cỡ dữ liệu bị hỏng: RDFValidator ở 687.104 dòng, framework ở 43.974.656 dòng (log của tác giả).
