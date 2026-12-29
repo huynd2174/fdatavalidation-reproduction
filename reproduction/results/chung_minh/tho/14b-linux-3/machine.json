@@ -1,0 +1,12 @@
+{
+ "cpu": "Intel(R) Xeon(R) 6975P-C",
+ "cores": 4,
+ "ram_gb": 15.3,
+ "python": "3.11.9",
+ "rdflib": "7.0.0",
+ "pandas": "2.2.2",
+ "numpy": "2.1.0",
+ "repo_commit": "9b88655",
+ "system": "Linux 7.0.0-1018-aws x86_64",
+ "python_build": "3.11.9 (main, Dec 29 2026, 08:20:17) [GCC 13.3.0]"
+}

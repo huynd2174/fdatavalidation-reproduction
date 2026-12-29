@@ -1,0 +1,8 @@
+muc,bai_bao,"GitHub Linux, THP như Debian","Intel thế hệ 8, Linux, THP như Debian","Intel thế hệ 8, Linux",muc_khop,loai_may,trung_vi_lech
+"Hình 14b, RDFValidator, 343.552 dòng","793,9 s","477,6 s (387,7 s đến 684,3 s, 27 lần)",không đo,không đo,Chưa khớp,"GitHub Linux, THP như Debian",−40%
+"Hình 14b, framework, 343.552 dòng","0,445 s","0,301 s (0,179 s đến 0,372 s, 27 lần)",không đo,không đo,Chưa khớp,"GitHub Linux, THP như Debian",−33%
+"Hình 14b, nhanh hơn bao nhiêu lần, 343.552 dòng",1.782 lần,"1.736 lần (1.556 lần đến 2.269 lần, 27 lần)",không đo,không đo,Tương đương,"GitHub Linux, THP như Debian",−3%
+"Hình 14b, tỉ lệ thời gian SHACL, 343.552 dòng","69,7%","69,5% (67,3% đến 71,2%, 27 lần)",không đo,không đo,Tương đương,"GitHub Linux, THP như Debian",−0%
+"Hình 14b, framework, 21.987.328 dòng","27,6 s","19,0 s (11,3 s đến 22,1 s, 27 lần)",không đo,không đo,Chưa khớp,"GitHub Linux, THP như Debian",−31%
+"Hình 14b, hệ số góc của RDFValidator, mọi cỡ","0,993","1,014 (0,999 đến 1,028, 27 lần)",không đo,không đo,Tương đương,"GitHub Linux, THP như Debian",+2%
+"Hình 14b, hệ số góc của framework, mọi cỡ","0,699","0,712 (0,679 đến 0,739, 27 lần)",không đo,không đo,Tương đương,"GitHub Linux, THP như Debian",+2%

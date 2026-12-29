@@ -32,7 +32,7 @@ specs = [S("đủ chol >= 90%", "nonnull_pct", attr="chol", cons=[("gteq", 90)])
          S("chênh tỉ lệ bệnh theo giới <= 0,1", "hist", metric="DemographicParity", x=["sex"], y="disease", cons=[("lteq", 0.1)]),
          S("lợi thế đoán bệnh từ cp <= 10 điểm", "hist", metric="AttributeInferenceAdvantage", x=["cp"], y="disease", cons=[("lteq", 10)])]
 plan = x.JointPlan(specs, bins={"age": 10}); con = duckdb.connect()
-dom = {"age": [f"{i}.0" for i in range(2, 9)], "sex": ["Male", "Female"], "cp": sorted(h.cp.unique()), "disease": ["0", "1"]}
+dom = {"age": [f"{i}.0" for i in range(2, 9)], "sex": ["Male", "Female"], "cp": ["asymptomatic", "atypical angina", "non-anginal", "typical angina"], "disease": ["0", "1"]}
 def state(df): con.register("t", df); return plan.run("t", con)
 st = {k: state(v) for k, v in sites.items()}; union = state(pd.concat(sites.values())); true = plan.verdicts(union); keys = x.public_keys(plan, dom)
 

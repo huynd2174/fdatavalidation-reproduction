@@ -41,7 +41,7 @@ UC = [S("đủ chol >= 90%", "nonnull_pct", attr="chol", cons=[("gteq", 90)]), S
       S("cấm chol <= 0", "rows", cons=[("chol", "lteq", 0.0)]), S("cấm trestbps <= 0", "rows", cons=[("trestbps", "lteq", 0.0)]), S("cấm age < 18", "rows", cons=[("age", "lt", 18.0)]),
       HIST("k-ẩn danh (tuổi, giới) >= 5", "KAnonymity", ["age", "sex"], None, "gteq", 5), HIST("k-ẩn danh (tuổi, giới, cp) >= 5", "KAnonymity", ["age", "sex", "cp"], None, "gteq", 5),
       HIST("chênh tỉ lệ bệnh theo giới <= 0,1", "DemographicParity", ["sex"], "disease", "lteq", 0.1), HIST("lợi thế đoán bệnh từ cp <= 10 điểm", "AttributeInferenceAdvantage", ["cp"], "disease", "lteq", 10)]
-DOM_UC = {"age": [f"{i}.0" for i in range(2, 9)], "sex": ["Male", "Female"], "cp": sorted(h.cp.unique()), "disease": ["0", "1"]}
+DOM_UC = {"age": [f"{i}.0" for i in range(2, 9)], "sex": ["Male", "Female"], "cp": ["asymptomatic", "atypical angina", "non-anginal", "typical angina"], "disease": ["0", "1"]}
 
 
 class Net:
@@ -121,7 +121,7 @@ if "e" in (sys.argv[2] if len(sys.argv) > 2 else "abcdef"):
     for P in (4, 32):
         for e in (.05, .16, .5, 1, 2):
             v = np.zeros(P); v[0] = 1; l = rng.laplace(0, 1 / e, (R, P)); g = rng.geometric(1 - np.exp(-e), R) - rng.geometric(1 - np.exp(-e), R); cl = np.maximum(v + l, 0).sum(1)
-            o.append(dict(parties=P, eps_cell=e, clipped_mean=cl.mean(), clipped_theory=1 + P / (2 * e), hidden_clipped=100 * (np.rint(cl) >= 5).mean(), hidden_unclipped=100 * (np.rint(1 + l.sum(1)) >= 5).mean(), hidden_dsv=100 * (1 + g >= 5).mean()))
+            o.append(dict(parties=P, eps_cell=e, clipped_mean=cl.mean(), clipped_theory=1 + (P - 1 + np.exp(-e)) / (2 * e), hidden_clipped=100 * (np.rint(cl) >= 5).mean(), hidden_unclipped=100 * (np.rint(1 + l.sum(1)) >= 5).mean(), hidden_dsv=100 * (1 + g >= 5).mean()))
     e = pd.DataFrame(o); e.to_csv(RES / "exp12e_clip.csv", index=False); print(e.round(2).to_string())
 if "f" in (sys.argv[2] if len(sys.argv) > 2 else "abcdef"):
     o = []

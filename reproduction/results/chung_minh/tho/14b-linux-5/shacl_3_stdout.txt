@@ -1,0 +1,10 @@
+Iteration 0 - Size: 671, Time: 0.85s, Memory: 24.98MB
+Iteration 1 - Size: 1342, Time: 1.66s, Memory: 18.89MB
+Iteration 2 - Size: 2684, Time: 3.28s, Memory: 37.94MB
+Iteration 3 - Size: 5368, Time: 6.82s, Memory: 66.69MB
+Iteration 4 - Size: 10736, Time: 13.42s, Memory: 169.46MB
+Iteration 5 - Size: 21472, Time: 27.60s, Memory: 310.01MB
+Iteration 6 - Size: 42944, Time: 54.65s, Memory: 630.10MB
+Iteration 7 - Size: 85888, Time: 114.80s, Memory: 1186.45MB
+Iteration 8 - Size: 171776, Time: 231.93s, Memory: 2936.88MB
+Iteration 9 - Size: 343552, Time: 485.82s, Memory: 5849.48MB

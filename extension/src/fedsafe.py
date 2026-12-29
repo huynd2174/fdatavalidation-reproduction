@@ -135,14 +135,19 @@ def bounds(plan, st, m, cells=None):
     return out
 
 
+def whole(op, x, lo, hi):
+    """Ràng buộc 'giá trị op x' đúng trên cả đoạn [lo, hi] (True), sai trên cả đoạn (False), hay chưa rõ (None). Riêng 'khác' phải xét cả bên trong đoạn."""
+    if op in ("eq", "neq"): same = False if x < lo or x > hi else True if lo == hi else None; return same if op == "eq" or same is None else not same
+    a, b = CMP[op](lo, x), CMP[op](hi, x); return a if a == b else None
+
+
 def decide(plan, st, m, cells=None):
     """True / False chỉ khi đúng với MỌI dữ liệu có thể có ở bên vắng; None là chưa đủ căn cứ."""
     r = {}
     for s in plan.specs + plan.hs:
         lo, hi = bounds(plan, st, m, cells)[s["id"]]
         if s["kind"] == "rows": r[s["id"]] = False if lo > 0 else True if hi == 0 else None; continue
-        ok = [all(CMP[o](v, x) for o, x in s["cons"]) for v in (lo, hi)]      # ràng buộc >=, <=, >, < : tập đạt là một khoảng nên hai đầu cùng đạt thì cả khoảng đạt
-        r[s["id"]] = True if all(ok) else False if any(all(not CMP[o](v, x) for v in (lo, hi)) for o, x in s["cons"] if o in ("gteq", "gt", "lteq", "lt")) else None
+        t = [whole(o, x, lo, hi) for o, x in s["cons"]]; r[s["id"]] = False if False in t else None if None in t else True
     return r
 
 

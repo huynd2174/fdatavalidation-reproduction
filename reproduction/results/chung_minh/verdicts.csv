@@ -1,0 +1,20 @@
+muc,bai_bao,GitHub Linux,Intel thế hệ 8,"Intel thế hệ 8, Linux",muc_khop,loai_may,trung_vi_lech
+"Hình 14b, RDFValidator, 343.552 dòng","793,9 s","534,0 s (425,1 s đến 723,6 s, 27 lần)","1.347,5 s (992,9 s đến 2.028,4 s, 9 lần)",không đo,Chưa khớp,GitHub Linux,−33%
+"Hình 14b, framework, 343.552 dòng","0,445 s","0,375 s (0,250 s đến 0,396 s, 27 lần)","1,030 s (0,704 s đến 2,645 s, 9 lần)",không đo,Gần,GitHub Linux,−16%
+"Hình 14b, nhanh hơn bao nhiêu lần, 343.552 dòng",1.782 lần,"1.694 lần (1.350 lần đến 1.878 lần, 27 lần)","1.248 lần (558 lần đến 2.882 lần, 9 lần)",không đo,Tương đương,GitHub Linux,−5%
+"Hình 14b, tỉ lệ thời gian SHACL, 343.552 dòng","69,7%","69,8% (67,1% đến 70,9%, 27 lần)","67,5% (57,6% đến 72,1%, 9 lần)",không đo,Tương đương,GitHub Linux,+0%
+"Hình 14b, framework, 21.987.328 dòng","27,6 s","24,7 s (17,2 s đến 26,0 s, 27 lần)","112,8 s (65,7 s đến 213,6 s, 9 lần)",không đo,Gần,GitHub Linux,−10%
+"Hình 14b, hệ số góc của RDFValidator, mọi cỡ","0,993","1,014 (1,001 đến 1,032, 27 lần)","1,012 (0,954 đến 1,040, 9 lần)",không đo,Tương đương,Intel thế hệ 8,+2%
+"Hình 14b, hệ số góc của framework, mọi cỡ","0,699","0,742 (0,714 đến 0,762, 27 lần)","0,762 (0,746 đến 0,826, 9 lần)",không đo,Tương đương,GitHub Linux,+6%
+"Hình 14c, 30 data product, 3 policy","30,7 s","21,6 s (17,6 s đến 26,6 s, 3 lần)","52,4 s (37,1 s đến 67,8 s, 2 lần)",không đo,Chưa khớp,GitHub Linux,−30%
+"Hình 14c, 60 data product, 6 policy","129,5 s","89,3 s (73,9 s đến 107,2 s, 3 lần)","201,4 s (154,6 s đến 248,3 s, 2 lần)",không đo,Chưa khớp,GitHub Linux,−31%
+"Hình 14c, 90 data product, 9 policy","307,8 s","225,7 s (179,7 s đến 247,5 s, 3 lần)","458,1 s (454,5 s đến 461,6 s, 2 lần)",không đo,Chưa khớp,GitHub Linux,−27%
+"Hình 14a, planner mỗi policy (trung vị)",597 ms,"435 ms (253 ms đến 437 ms, 3 lần)","989 ms (821 ms đến 1.102 ms, 3 lần)",không đo,Chưa khớp,GitHub Linux,−27%
+"Bảng 2, số mẫu policy chạy được (mã đã sửa ba lỗi)",5,5: 3 lần,không đo,không đo,Trùng,GitHub Linux,3/3 lần giống
+"Hình 12, DP2 với P1",false,false: 3 lần,không đo,không đo,Trùng,GitHub Linux,3/3 lần giống
+"Hình 13a, DP1 với P2: mã 21/11/2024, dữ liệu gốc",false,true: 19 lần; không ghi báo cáo: 11 lần,không đo,không đo,Chưa khớp,GitHub Linux,0/30 lần giống
+"Hình 13a, DP1 với P2: mã 21/11/2024, dữ liệu nhân bản 16 lần",false,không ghi báo cáo: 12 lần; false: 18 lần,không đo,không đo,Trùng một phần,GitHub Linux,18/30 lần giống
+"Hình 13a, DP1 với P2: mã 24/11/2024, dữ liệu nhân bản 16 lần",false,true: 30 lần,không đo,không đo,Chưa khớp,GitHub Linux,0/30 lần giống
+"Hình 13b, hàm in trên hình",count()/len()*100,có trong kết quả: 3 lần,không đo,không đo,Trùng,GitHub Linux,3/3 lần giống
+"Cỡ bị hỏng, RDFValidator (dòng)",687.104,687.104: 1 lần,không đo,không đo,Trùng,GitHub Linux,1/1 lần giống
+"Cỡ bị hỏng, framework (dòng)",43.974.656,43.974.656: 1 lần,không đo,không đo,Trùng,GitHub Linux,1/1 lần giống

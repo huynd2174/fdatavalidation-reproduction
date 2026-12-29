@@ -23,9 +23,15 @@ run ti_le_cung_buoi        "$B/main/bin/python" e19_ratios_between_workloads.py 
 run p5_tra_loi             "$B/main/bin/python" e22_p5_semantics.py
 run p3_kieu_du_lieu        "$B/main/bin/python" e23_p3_types.py
 run so_cac_may             "$B/main/bin/python" e26_compare_machines.py "$B/repo/Connector/ValidationFramework/experiments/framework_comparision" "$C/reproduction_copy/results"
+K="$C/reproduction_copy/results/chung_minh/tho"; mkdir -p "$C/chung_minh"
+run cham_lan_do_chinh_thuc "$B/main/bin/python" e29_verdicts.py "$K" "$B/repo" "$C/chung_minh"
+run cham_lan_do_them       "$B/main/bin/python" e29_verdicts.py "$K" "$B/repo" "$C/chung_minh" added
+run so_tung_diem           "$B/main/bin/python" e31_every_point.py "$K" "$B/repo" "$C/chung_minh"
+run xac_nhan_epyc_7763     "$B/main/bin/python" e33_added_runs.py "$K" "$K" "$B/repo" "$C/chung_minh" "$C/chung_minh"
 ) &
 (
 cd "$ROOT/extension/src"; export PY=$B/ext/bin/python
+run mo_rong_kiem_thu         "$PY" test_ext.py
 run mo_rong_toan_tu        "$PY" exp2_correctness.py a
 run mo_rong_planner        "$PY" exp3_planner.py own 3 head,nov2024,DSV+ 1 check.csv
 run mo_rong_quy_mo         "$PY" exp1_scale.py 1 check_tn1.csv original:0 dsv_pandas:0 dsv_duckdb:0 pandera:0 great_expectations:0 shacl_fair:0

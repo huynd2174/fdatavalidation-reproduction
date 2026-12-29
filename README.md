@@ -3,21 +3,22 @@
 Repo này chạy lại toàn bộ thực nghiệm của bài báo Hmimou et al., [*Operationalizing and Automating Data Validation in Data Spaces*](https://link.springer.com/article/10.1007/s41019-025-00317-7) (Data Science and Engineering, 2025), rồi đo một phần mở rộng tên là DSV+. Đây là bài làm độc lập, không phải repo của tác giả. Mã của tác giả nằm ở [HealthMesh/Fdatavalidation](https://github.com/HealthMesh/Fdatavalidation).
 
 ## Kết quả tái hiện
-Mọi số là số đo thật, không chỉnh cho khớp. Cột "container" là trung vị 3 lần chạy với bản Python dựng lại giống của tác giả.
+Mọi số là số đo thật, không chỉnh cho khớp; mọi lần chạy đều được báo cáo. Tiêu chí được [viết trước khi đo](reproduction/TIEU-CHI.md), và nhật ký chạy là công khai: [lần đo chính thức](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52480351606), xác nhận trên EPYC 7763 ([1](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52494213733), [2](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52494520187)), [bộ nhớ như Debian 12](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52496319722).
 
-| Phép đo | Bài báo | Container | Kaggle |
+| Phép đo | Bài báo | Xác nhận: 3 máy AMD EPYC 7763 | Lần đo chính thức: máy Linux nhiều loại CPU |
 |---|---|---|---|
-| Hình 14b, RDFValidator, 343.552 dòng | 793,9 s | 534,4 s | 731,3 s |
-| Hình 14b, framework (UDF), 343.552 dòng | 0,446 s | 0,372 s | 0,684 s |
-| Hình 14b, framework (UDF), 21.987.328 dòng | 27,58 s | 23,5 s | 44,3 s |
-| Hình 14c, 30 / 60 / 90 data product | 30,7 / 129,5 / 307,8 s | 20,9 / 94,6 / 203,4 s | 36,4 / 155,2 / 361,1 s |
-| Hình 14c, số phép toán khớp | | | 100/100 điểm |
-| Cỡ dữ liệu mà RDFValidator và framework hỏng | 687.104 và 43.974.656 dòng | trùng | |
-| Framework nhanh hơn RDFValidator, 343.552 dòng | 1.782 lần | 1.436 lần | 1.069 lần |
-| Hình 14a, planner mỗi policy | 526 đến 616 ms | 271 đến 316 ms | 537 đến 642 ms |
-| **Hình 13a, P2 trên DP1** | **false** | **true (không khớp)** | **true (không khớp)** |
+| Hình 14c, 30 / 60 / 90 data product | 30,7 / 129,5 / 307,8 s | **30,2 / 125,0 / 295,0 s** | 21,6 / 89,3 / 225,7 s (3 máy) |
+| Hình 14c, số phép toán | `results.csv` | khớp 30/30 | khớp 300/300 |
+| Hình 14b, framework nhanh hơn RDFValidator, 343.552 dòng | 1.782 lần | **1.746 lần** (1.604 đến 1.812) | 1.694 lần (1.350 đến 1.878; 9 máy, 27 lần) |
+| Hình 14b, RDFValidator, 343.552 dòng | 793,9 s | 668,2 s | 534,0 s |
+| Hình 14b, framework, 343.552 / 21.987.328 dòng | 0,445 / 27,6 s | 0,382 / 25,3 s | 0,375 / 24,7 s |
+| Hình 14b, tỉ lệ thời gian SHACL | 69,7% | | 69,8% |
+| Cỡ dữ liệu làm hỏng RDFValidator và framework | 687.104 và 43.974.656 dòng | | trùng cả hai |
+| Hình 14a, planner mỗi policy | 526 đến 616 ms | 437 đến 507 ms (chưa khớp) | trung vị 253 đến 437 ms (chưa khớp) |
+| Hình 12; Hình 13b; Bảng 2 (mã đã sửa ba lỗi) | false; hàm `count()/len()`; 5 mẫu policy | | trùng |
+| **Hình 13a, P2 trên DP1** | **false** | | false chỉ khi chạy mã ngày 21/11/2024 trên dữ liệu nhân bản 16 lần (18/30 lần); dữ liệu gốc: không lần nào |
 
-Kết luận và xu hướng khớp với bài báo, trừ Hình 13a. Số giây khác nhau, và chỉ giải thích được một phần: một phần do bản Python (đã kiểm chứng), phần còn lại hợp với việc khác máy nhưng không thử trực tiếp được. Khi đo xen kẽ mọi phần trong cùng một buổi, sáu tỉ lệ giữa các phần bằng 0,84 đến 1,17 lần bài báo; riêng tỉ lệ 1.782 lần thì đổi theo máy: từ 1.004 đến 1.688 lần. Giá trị false ở Hình 13a sinh ra được từ một bản mã cũ của tác giả (21/11/2024) có hàm đếm sai, khi dữ liệu bị nhân bản tới 10.736 dòng. Bảng đầy đủ các chỗ lệch, nguyên nhân và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
+Số giây và tỉ số đổi theo loại CPU, theo bản Python, và theo cấu hình trang nhớ lớn của hệ điều hành. Khi đặt trang nhớ lớn như mặc định của Debian 12 (hệ điều hành trong log của tác giả), 9 máy cho 1.736 lần (1.556 đến 2.269), và EPYC 7763 cho 2.138 lần, cao hơn bài báo. Vì vậy các số trên cho thấy cùng mã cho ra con số tương đương, không cho thấy điều kiện đo giống hệt của tác giả. Các lần đo trước trên container, Kaggle và laptop, bảng các chỗ lệch và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
 
 Phần mở rộng và các giới hạn của nó nằm trong [extension/README.md](extension/README.md).
 
@@ -42,6 +43,8 @@ Chạy đầy đủ dễ nhất là trên Kaggle: mở [reproduction_kaggle.ipyn
 | Số chính xác của Hình 14a, và các phiên bản mã | `e16_digitize_fig14a.py`, `e17_policy_times_versions.py` |
 | Đo xen kẽ trong cùng một buổi | `e18_interleaved.sh`, `e19_ratios_between_workloads.py`, `e20_headline_interleaved.sh` |
 | Đo trên máy GitHub và laptop, so từng cỡ với bài báo | `e21_other_machine.py`, `e26_compare_machines.py`, `.github/workflows/other-machines.yml` |
+| Lần đo công khai 29/12/2026: chạy nguyên script gốc, chấm, so từng điểm, vẽ hình | `e27_original_scripts.py`, `e28_fig13a_as_printed.py`, `e29_verdicts.py`, `e30_figures.py`, `e31_every_point.py`, `e33_added_runs.py`, `.github/workflows/` |
+| Script gốc chọn policy nào để đo | `e32_policy_picked.py` |
 | P5 và P3 trả lời được gì | `e22_p5_semantics.py`, `e23_p3_types.py` |
 | Nguồn của giá trị false ở Hình 13a | `e24_old_framework_version.py`, `e25_fig13a_false.sh` |
 | Bổ sung, không có trong bài báo: GPU | `e5_gpu.py` |

@@ -5,7 +5,74 @@ Mã của tác giả: github.com/HealthMesh/Fdatavalidation, commit `9b88655`. �
 ## Cách chạy
 Mở `reproduction_kaggle.ipynb` trên Kaggle, bật Internet, chọn GPU T4 x2, rồi **Save & Run All**. Kết quả ở `/kaggle/working/results` và `results.zip`. Các script nằm trong `scripts/`, notebook tự chứa đủ.
 
-## Kết quả đã tương đương bài báo chưa?
+## Lần đo công khai ngày 29/12/2026 (đọc phần này trước)
+Mọi lần chạy dưới đây chạy trên máy của GitHub, nhật ký ai cũng xem được. Tiêu chí, số máy và số lần chạy được viết và commit trước khi đo: [TIEU-CHI.md](TIEU-CHI.md). Các hướng đã thử, kể cả hướng không có tác dụng: [NHAT-KY-HUONG-THU.md](NHAT-KY-HUONG-THU.md). Tệp thô: `results/chung_minh/tho/`.
+
+**Kết quả gần bài báo nhất: ba máy AMD EPYC 7763 của phép thử xác nhận**
+
+| Con số | Bài báo | Ba máy EPYC 7763 mới, trung vị (thấp nhất đến cao nhất) | Lệch |
+|---|---|---|---|
+| Hình 14c, 30 data product | 30,7 s | 30,2 s (28,7 đến 33,5) | −2% |
+| Hình 14c, 60 data product | 129,5 s | 125,0 s (120,3 đến 126,1) | −3% |
+| Hình 14c, 90 data product | 307,8 s | 295,0 s (290,8 đến 310,3) | −4% |
+| Hình 14b, nhanh hơn bao nhiêu lần, 343.552 dòng | 1.782 lần | 1.746 lần (1.604 đến 1.812, 9 lần chạy) | −2% |
+| Hình 14b, RDFValidator, 343.552 dòng | 793,9 s | 668,2 s (659,8 đến 690,0) | −16% |
+| Hình 14b, framework, 343.552 dòng | 0,445 s | 0,382 s (0,376 đến 0,415) | −14% |
+| Hình 14b, framework, 21.987.328 dòng | 27,6 s | 25,3 s (24,9 đến 25,7) | −8% |
+| Hình 14a, planner mỗi policy | 526 đến 616 ms | 437 đến 507 ms (trung vị từng máy, từng policy) | khoảng −20% |
+
+![Hình 14c](results/chung_minh/hinh/so_sanh_14c_epyc7763.png)
+
+**Vì sao chọn loại CPU này, và giới hạn của việc chọn.** Trong lần đo chính thức, 4 trên 9 máy có CPU EPYC 7763 và cho trung vị 1.794 lần; các CPU khác cho thấp hơn. Vì nhận ra điều đó sau khi xem số, chúng tôi viết giả thuyết (trung vị trên máy mới lệch không quá 5%) rồi mới xin máy mới. GitHub cấp 32 máy, 3 máy đúng loại, và giả thuyết đạt. Các loại CPU khác vẫn được nêu ở dưới. EPYC 7763 không phải CPU của tác giả, nên kết quả này cho thấy cùng mã cho ra cùng con số trên một loại máy, không cho thấy máy của chúng tôi giống máy của họ.
+
+![Hình 14b, ba đợt đo](results/chung_minh/hinh/so_sanh_14b_ba_dot.png)
+
+| Hình 14b, 343.552 dòng | Máy / lần chạy | Nhanh hơn bao nhiêu lần, trung vị (thấp nhất đến cao nhất) |
+|---|---|---|
+| Bài báo | 1 / 1 | 1.782 |
+| Lần đo chính thức, mọi máy Linux | 9 / 27 | **1.694 (1.350 đến 1.878)** |
+| trong đó: EPYC 7763 | 4 / 12 | 1.794 (1.739 đến 1.878) |
+| EPYC 9V45 | 1 / 3 | 1.694 (1.602 đến 1.752) |
+| Xeon 6975P-C | 3 / 9 | 1.492 (1.442 đến 1.538) |
+| Xeon 6973P-C | 1 / 3 | 1.395 (1.350 đến 1.406) |
+| Xác nhận, EPYC 7763 mới | 3 / 9 | 1.746 (1.604 đến 1.812) |
+| Đo thêm, trang nhớ lớn (THP) đặt như Debian 12 | 9 / 27 | 1.736 (1.556 đến 2.269) |
+| trong đó: EPYC 7763 | 2 / 6 | 2.138 (1.825 đến 2.266) |
+
+**Một yếu tố của môi trường đã được kiểm chứng: trang nhớ lớn.** Log của tác giả ghi nhân `6.1.0-26-amd64` của Debian 12. Gói nhân đó đặt THP là `always`, còn Ubuntu của GitHub đặt `madvise`. Đo xen kẽ 4 vòng trên hai máy: bật `always` thì framework nhanh hơn 15% (Xeon 8573C) và 19% (EPYC 7763) ở 343.552 dòng, còn RDFValidator đổi dưới 1,5% ở 85.888 dòng. Vì vậy tỉ số phụ thuộc cả cấu hình hệ điều hành. Nếu tác giả giữ mặc định của Debian thì EPYC 7763 cho tỉ số cao hơn của họ, còn các máy Xeon cho gần hơn. Máy của họ thật sự đặt thế nào thì không kiểm tra được.
+
+**Lần đo chính thức, chấm theo tiêu chí viết trước.** "Tương đương" nghĩa là giá trị của bài báo nằm giữa lần chạy thấp nhất và cao nhất trên ít nhất một loại máy; mỗi dòng có thể đạt trên một loại máy khác nhau. Khoảng càng rộng thì mức này càng dễ đạt, nên cần đọc cùng trung vị.
+
+| Con số | Bài báo | GitHub Linux | Intel thế hệ 8 | Intel thế hệ 8, Linux | Mức | Loại máy khớp nhất, trung vị lệch |
+|---|---|---|---|---|---|---|
+| Hình 14b, RDFValidator, 343.552 dòng | 793,9 s | 534,0 s (425,1 s đến 723,6 s, 27 lần) | 1.347,5 s (992,9 s đến 2.028,4 s, 9 lần) | không đo | **Chưa khớp** | GitHub Linux, −33% |
+| Hình 14b, framework, 343.552 dòng | 0,445 s | 0,375 s (0,250 s đến 0,396 s, 27 lần) | 1,030 s (0,704 s đến 2,645 s, 9 lần) | không đo | **Gần** | GitHub Linux, −16% |
+| Hình 14b, nhanh hơn bao nhiêu lần, 343.552 dòng | 1.782 lần | 1.694 lần (1.350 lần đến 1.878 lần, 27 lần) | 1.248 lần (558 lần đến 2.882 lần, 9 lần) | không đo | **Tương đương** | GitHub Linux, −5% |
+| Hình 14b, tỉ lệ thời gian SHACL, 343.552 dòng | 69,7% | 69,8% (67,1% đến 70,9%, 27 lần) | 67,5% (57,6% đến 72,1%, 9 lần) | không đo | **Tương đương** | GitHub Linux, +0% |
+| Hình 14b, framework, 21.987.328 dòng | 27,6 s | 24,7 s (17,2 s đến 26,0 s, 27 lần) | 112,8 s (65,7 s đến 213,6 s, 9 lần) | không đo | **Gần** | GitHub Linux, −10% |
+| Hình 14b, hệ số góc của RDFValidator, mọi cỡ | 0,993 | 1,014 (1,001 đến 1,032, 27 lần) | 1,012 (0,954 đến 1,040, 9 lần) | không đo | **Tương đương** | Intel thế hệ 8, +2% |
+| Hình 14b, hệ số góc của framework, mọi cỡ | 0,699 | 0,742 (0,714 đến 0,762, 27 lần) | 0,762 (0,746 đến 0,826, 9 lần) | không đo | **Tương đương** | GitHub Linux, +6% |
+| Hình 14c, 30 data product, 3 policy | 30,7 s | 21,6 s (17,6 s đến 26,6 s, 3 lần) | 52,4 s (37,1 s đến 67,8 s, 2 lần) | không đo | **Chưa khớp** | GitHub Linux, −30% |
+| Hình 14c, 60 data product, 6 policy | 129,5 s | 89,3 s (73,9 s đến 107,2 s, 3 lần) | 201,4 s (154,6 s đến 248,3 s, 2 lần) | không đo | **Chưa khớp** | GitHub Linux, −31% |
+| Hình 14c, 90 data product, 9 policy | 307,8 s | 225,7 s (179,7 s đến 247,5 s, 3 lần) | 458,1 s (454,5 s đến 461,6 s, 2 lần) | không đo | **Chưa khớp** | GitHub Linux, −27% |
+| Hình 14a, planner mỗi policy (trung vị) | 597 ms | 435 ms (253 ms đến 437 ms, 3 lần) | 989 ms (821 ms đến 1.102 ms, 3 lần) | không đo | **Chưa khớp** | GitHub Linux, −27% |
+| Bảng 2, số mẫu policy chạy được (mã đã sửa ba lỗi) | 5 | 5: 3 lần | không đo | không đo | **Trùng** | GitHub Linux, 3/3 lần giống |
+| Hình 12, DP2 với P1 | false | false: 3 lần | không đo | không đo | **Trùng** | GitHub Linux, 3/3 lần giống |
+| Hình 13a, DP1 với P2: mã 21/11/2024, dữ liệu gốc | false | true: 19 lần; không ghi báo cáo: 11 lần | không đo | không đo | **Chưa khớp** | GitHub Linux, 0/30 lần giống |
+| Hình 13a, DP1 với P2: mã 21/11/2024, dữ liệu nhân bản 16 lần | false | không ghi báo cáo: 12 lần; false: 18 lần | không đo | không đo | **Trùng một phần** | GitHub Linux, 18/30 lần giống |
+| Hình 13a, DP1 với P2: mã 24/11/2024, dữ liệu nhân bản 16 lần | false | true: 30 lần | không đo | không đo | **Chưa khớp** | GitHub Linux, 0/30 lần giống |
+| Hình 13b, hàm in trên hình | count()/len()*100 | có trong kết quả: 3 lần | không đo | không đo | **Trùng** | GitHub Linux, 3/3 lần giống |
+| Cỡ bị hỏng, RDFValidator (dòng) | 687.104 | 687.104: 1 lần | không đo | không đo | **Trùng** | GitHub Linux, 1/1 lần giống |
+| Cỡ bị hỏng, framework (dòng) | 43.974.656 | 43.974.656: 1 lần | không đo | không đo | **Trùng** | GitHub Linux, 1/1 lần giống |
+
+- **Máy Intel thế hệ 8 (macOS):** cùng thế hệ CPU với laptop của tác giả nhưng dao động rất mạnh (tỉ số từ 558 đến 2.882 lần trong 9 lần chạy), nên chúng tôi không dùng nó làm bằng chứng. Chậm hơn bài báo khoảng 1,7 lần ở RDFValidator và 1,5 lần ở Hình 14c.
+- **Chưa có kết quả:** máy ảo Linux trên máy Intel đó. Hai lần đầu hỏng ở bước cài đặt, các lần sau chưa xong lúc chốt số (20h15 ngày 29/12/2026).
+- **Hình 14a** chưa khớp ở mọi loại máy: máy Linux nhanh hơn bài báo khoảng 20% đến 58%, máy macOS chậm hơn khoảng 1,7 lần.
+- **Hình 13a:** false chỉ xuất hiện khi chạy mã ngày 21/11/2024 trên dữ liệu nhân bản 16 lần (18/30 lần; 12 lần còn lại không ghi báo cáo). Trên dữ liệu gốc không lần nào false.
+
+Tính lại: `scripts/e29_verdicts.py`, `e31_every_point.py`, `e33_added_runs.py`, `e30_figures.py`.
+
+## Các lần đo trước 29/12: kết quả đã tương đương bài báo chưa?
 - **Tương đương về kết luận và xu hướng, trừ Hình 13a.** Framework nhanh hơn RDFValidator khoảng 1.000 đến 1.690 lần tuỳ máy (bài báo 1.782 lần; gần nhất là 1.688 lần, trên một máy GitHub); hai bên dừng ở đúng các cỡ dữ liệu như tác giả; số phép toán ở Hình 14c khớp 100/100 điểm; tỉ lệ thời gian SHACL là 68% đến 73% khi dùng Python như tác giả (container 68,4% đến 69,6%, bốn máy GitHub 71,8% đến 73,0%; CSV của tác giả: 69,7%).
 - **Số giây tuyệt đối khác, và khác theo máy.** Với framework, planner và Hình 14c, số của bài báo nằm trong khoảng giữa máy nhanh nhất và máy chậm nhất của chúng tôi. RDFValidator của bài báo (793,9 s) cao hơn các số trong bảng, nhưng cùng mã đó mất 814,4 s ở một phiên Kaggle khác và 1.011,0 s trên container ngày 26/12.
 - **Khi đo mọi phần xen kẽ trong cùng một buổi (26/12), sáu tỉ lệ giữa các phần bằng 0,84 đến 1,17 lần bài báo.** Riêng tỉ lệ chính ở 343.552 dòng vẫn thấp hơn: khoảng 1.400 lần, bài báo 1.782 lần. Trên ba máy GitHub dùng CPU AMD EPYC 9V74 (27/12), tỉ lệ này là 1.600, 1.611 và 1.688 lần.
@@ -16,11 +83,11 @@ Mở `reproduction_kaggle.ipynb` trên Kaggle, bật Internet, chọn GPU T4 x2,
 
 | Chỗ lệch | Lệch bao nhiêu | Nguyên nhân | Loại | Bằng chứng | Mức chắc chắn |
 |---|---|---|---|---|---|
-| Hình 14b, thời gian RDFValidator | 0,45 đến 1,27 lần bài báo | Tác giả dùng một bản Python chạy chậm hơn, và máy của họ khác máy của chúng tôi. | cách cài đặt và phần cứng | Bản Python dựng lại làm RDFValidator chậm thêm khoảng 22% ở 85.888 dòng, trung vị 5 lần đo xen kẽ. Cùng các hàm gốc, đổi máy hoặc buổi đo thì ra từ 358 đến 1.011 s | Bản Python chậm hơn: đã kiểm chứng. Tác giả dùng nó khi đo, và phần lệch còn lại do máy: suy luận |
+| Hình 14b, thời gian RDFValidator | 0,45 đến 1,27 lần bài báo (0,84 lần trên EPYC 7763) | Tác giả dùng một bản Python chạy chậm hơn, và máy của họ khác máy của chúng tôi. | cách cài đặt và phần cứng | Bản Python dựng lại làm RDFValidator chậm thêm khoảng 22% ở 85.888 dòng, trung vị 5 lần đo xen kẽ. Cùng các hàm gốc, đổi máy hoặc buổi đo thì ra từ 358 đến 1.011 s | Bản Python chậm hơn: đã kiểm chứng. Tác giả dùng nó khi đo, và phần lệch còn lại do máy: suy luận |
 | Hình 14b, thời gian framework | 0,56 đến 1,6 lần ở cỡ lớn | Máy khác nhau. | phần cứng | Đổi bản Python hay thư viện không làm thay đổi thời gian ở cỡ lớn (lệch dưới 4%). Bài báo (27,6 s) nằm giữa container (23,5 s) và Kaggle (34,1 và 44,3 s) | Không do phần mềm: đã kiểm chứng. Do máy: suy luận |
-| Hình 14b, framework nhanh hơn bao nhiêu lần | 1.004 đến 1.688 lần, bài báo 1.782 lần | Đây là thương của hai số ở trên, và mỗi máy làm hai phần nhanh chậm khác nhau. | cách cài đặt và phần cứng | Riêng các lần đo của chúng tôi đã chênh nhau 1,7 lần. Cùng bản Python, cùng mã: bốn máy Linux của GitHub cho từ 1.412 đến 1.688 lần. Đo lại trong một buổi ở đủ cỡ (UDF trước và sau RDFValidator): 1.404 lần | Tỉ số đổi theo máy: đã kiểm chứng. Giá trị 1.782: suy luận |
+| Hình 14b, framework nhanh hơn bao nhiêu lần | Các máy Linux trước 29/12: 1.004 đến 1.688 lần. Lần đo chính thức: trung vị 1.694 (1.350 đến 1.878). Bài báo 1.782 | Mỗi loại CPU làm hai phần nhanh chậm khác nhau, và trang nhớ lớn làm riêng framework nhanh hơn 15% đến 19%. | cách cài đặt và phần cứng | Riêng các lần đo của chúng tôi đã chênh nhau 1,7 lần. Cùng bản Python, cùng mã: bốn máy Linux của GitHub cho từ 1.412 đến 1.688 lần. Đo lại trong một buổi ở đủ cỡ (UDF trước và sau RDFValidator): 1.404 lần | Tỉ số đổi theo máy và theo cấu hình bộ nhớ: đã kiểm chứng. EPYC 7763 cho lại con số của bài báo, xác nhận trên 3 máy mới. Cấu hình thật của máy tác giả: không biết |
 | Hình 14a, thời gian planner | 271 đến khoảng 825 ms, bài báo 526 đến 616 ms | Máy khác nhau; máy của tác giả có thể còn đang bận. | phần cứng | Kaggle A cho 538 đến 642 ms với cùng mã, container ngày 26/12 cho 761 đến 825 ms. Tỉ lệ giữa planner và Hình 14c, đo cùng buổi, bằng 0,98 đến 1,09 lần bài báo. Log của tác giả ngày 9 và 13/12/2024 ghi RAM đã dùng 84% và 92%; hình được thêm ngày 23/12 | Mã giống hệt: đã kiểm chứng. Do máy: suy luận |
-| Hình 14c, planner tháng 11/2024 | 0,61 đến 1,20 lần ở các mốc 10, 20, ... 100 DP (1,09 đến 1,31 lần trên cả 91 điểm có policy của Kaggle); 1,3 đến 1,6 lần ở 10 và 20 DP ngày 26/12 | Máy khác nhau. | phần cứng | Số phép toán khớp 100/100, và tỉ lệ gần như không đổi theo cỡ trên Kaggle. Bài báo nằm giữa container và Kaggle | Khối lượng việc giống nhau: đã kiểm chứng. Do máy: suy luận |
+| Hình 14c, planner tháng 11/2024 | 0,96 đến 0,98 lần ở 30, 60, 90 DP trên EPYC 7763; các máy khác 0,61 đến 1,20 lần ở các mốc 10, 20, ... 100 DP (1,09 đến 1,31 lần trên cả 91 điểm có policy của Kaggle); 1,3 đến 1,6 lần ở 10 và 20 DP ngày 26/12 | Máy khác nhau. | phần cứng | Số phép toán khớp 100/100, và tỉ lệ gần như không đổi theo cỡ trên Kaggle. Bài báo nằm giữa container và Kaggle | Khối lượng việc giống nhau: đã kiểm chứng. Do máy: suy luận |
 | Hình 14c, planner hiện tại | 1,33 đến 2,6 lần | Tác giả sửa planner sau khi đo: thêm luật và sao chép đồ thị cho mỗi policy. | phiên bản mã | Trên cùng máy, planner hiện tại chậm hơn planner cũ 1,7 đến 2,2 lần | Đã kiểm chứng |
 | Hình 13a, P2 trên DP1 | true, bài báo false | Hình không khớp với dữ liệu và mã đã công bố: cột Age không thiếu giá trị nào, nên đạt ngưỡng 99%. | bài báo và mã công bố không khớp | 280 lần chạy trên 8 phiên bản mã, không lần nào false. Đổi sang cột thật sự thiếu dữ liệu thì mã và truy vấn của Hình 13a trả false như phải có (mục 3 bên dưới). Mã cũ ngày 21/11/2024 có hàm đếm sai, nên trả false khi dữ liệu bị nhân bản tới 10.736 dòng, và ghi false vào đồ thị (mục 3) | Trên dữ liệu gốc không ra false, và cơ chế sinh false ở mã cũ: đã kiểm chứng. Hình lấy từ đồ thị cũ đó: suy luận |
 | Hình 13b, truy vấn in trong bài | 0 dòng | Truy vấn in trong bài khác truy vấn trong mã. | lỗi in của bài báo | Truy vấn trong `demo.ipynb` trả về đúng hàm như hình | Đã kiểm chứng |

@@ -1,0 +1,58 @@
+CODE METADAT PATH, /Users/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/Connector/ValidationFramework/translator/code_metadata.json
+input /Users/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/DataProductLayer/DataProduct/Data/Explotation/UPENN-GBM_clinical_info_v2.1.csv type <class 'rdflib.term.Literal'>
+AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData
+kwargs {'attr': '/Users/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/DataProductLayer/DataProduct/Data/Explotation/UPENN-GBM_clinical_info_v2.1.csv'}
+Translation http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Imp1
+
+def Imp1(p, *args, **kwargs):
+
+    import pandas
+
+    data = pandas.read_csv(p)
+
+    return data
+
+input http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#data type <class 'rdflib.term.URIRef'>
+input http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Age_at_scan_years type <class 'rdflib.term.URIRef'>
+AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#qM
+kwargs {'attr': 'Age_at_scan_years'}
+Translation http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Imp10
+
+def Imp10(data, attr, *args, **kwargs):
+
+    import pandas
+
+    data = (data[attr].count()/len(data))*100
+
+    return data
+
+input odrl:gteq type <class 'rdflib.term.Literal'>
+input 99.0 type <class 'rdflib.term.Literal'>
+input http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#data type <class 'rdflib.term.URIRef'>
+AbstractOP http://www.w3.org/ns/odrl/2/Constraint
+kwargs {'op': rdflib.term.Literal('odrl:gteq'), 'ro': 99.0}
+Translation http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Imp4
+
+def Imp4(data, ro, lo, *args, **kwargs):
+
+    import pandas
+
+    data = data >= ro
+
+    return data
+
+Framework Iteration 0 - Size: 671, Time: 0.10s, Memory: 0.51MB
+Framework Iteration 1 - Size: 1342, Time: 0.05s, Memory: 2.06MB
+Framework Iteration 2 - Size: 2684, Time: 0.06s, Memory: 2.35MB
+Framework Iteration 3 - Size: 5368, Time: 0.05s, Memory: -9.17MB
+Framework Iteration 4 - Size: 10736, Time: 0.07s, Memory: -7.52MB
+Framework Iteration 5 - Size: 21472, Time: 0.13s, Memory: -4.66MB
+Framework Iteration 6 - Size: 42944, Time: 0.66s, Memory: 1.04MB
+Framework Iteration 7 - Size: 85888, Time: 0.33s, Memory: 4.34MB
+Framework Iteration 8 - Size: 171776, Time: 0.97s, Memory: 14.70MB
+Framework Iteration 9 - Size: 343552, Time: 2.02s, Memory: 37.79MB
+Framework Iteration 10 - Size: 687104, Time: 3.79s, Memory: 84.82MB
+Framework Iteration 11 - Size: 1374208, Time: 4.98s, Memory: 167.52MB
+Framework Iteration 12 - Size: 2748416, Time: 11.06s, Memory: 160.66MB
+Framework Iteration 13 - Size: 5496832, Time: 12.20s, Memory: 507.98MB
+Framework Iteration 14 - Size: 10993664, Time: 24.36s, Memory: 987.15MB

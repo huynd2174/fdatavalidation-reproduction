@@ -83,7 +83,7 @@ class JointPlan(FusedPlan):
         for cs in self.conj: e["all|" + json.dumps(cs)] = "count(*) FILTER (%s)" % " AND ".join(p[c] for c in cs)
         dims = sorted({c for k in self.keys for c in k[0] + ((k[1],) if k[1] else ())}); g = {c: f"g{i}" for i, c in enumerate(dims)}
         disc = [(f"floor({num(c)}/{self.bins[c]})::VARCHAR" if c in self.bins else q(c)) + f" AS {g[c]}" for c in dims]
-        sets = ["(" + ", ".join(g[c] for c in k[0] + ((k[1],) if k[1] else ())) + ")" for k in self.keys] + ["()"]
+        sets = ["(" + ", ".join(sorted({g[c] for c in k[0] + ((k[1],) if k[1] else ())})) + ")" for k in self.keys]; sets = list(dict.fromkeys(sets)) + ["()"]      # A -> B và B -> A dùng chung một tập nhóm
         gid = f"grouping_id({', '.join(g.values())})" if dims else "0"
         return e, dims, (f"SELECT {gid} AS gid, {', '.join(list(g.values()) + list(e.values()))} FROM (SELECT *{''.join(', ' + x for x in disc)} FROM {src})"
                          + (f" GROUP BY GROUPING SETS ({', '.join(sets)})" if dims else ""))
@@ -95,15 +95,17 @@ class JointPlan(FusedPlan):
         """src: biểu thức bảng của DuckDB (read_csv, read_parquet, tên DataFrame đã đăng ký). Trả về trạng thái (Counter)."""
         import duckdb
         con = con or duckdb.connect(config={"threads": threads} if threads else {})
-        e, dims, q = self.sql(src); st, m = Counter(), len(dims)
-        full = {}
+        e, dims, q = self.sql(src); st, total, m = Counter(), Counter(), len(dims)
+        full = defaultdict(list)                          # một tập cột có thể phục vụ nhiều chính sách (A -> B, B -> A, k-ẩn danh trên A, B)
         for k in self.keys:                               # mã grouping_id: bit 1 ở cột không thuộc tập nhóm
-            cs = k[0] + ((k[1],) if k[1] else ()); full[sum(1 << (m - 1 - i) for i, c in enumerate(dims) if c not in cs)] = k
+            cs = k[0] + ((k[1],) if k[1] else ()); full[sum(1 << (m - 1 - i) for i, c in enumerate(dims) if c not in cs)].append(k)
         for row in con.execute(q).fetchall():
             gid, gv, ev = row[0], row[1:1 + m], row[1 + m:]
             if gid == (1 << m) - 1 and (m or not self.keys): st.update(dict(zip(e, ev))); continue
-            k = full[gid]; v = dict(zip(dims, gv))
-            st["h|" + json.dumps([k, [v[c] for c in k[0]], v[k[1]] if k[1] else None], ensure_ascii=False)] = ev[0]
+            v = dict(zip(dims, gv))
+            for k in full[gid]: st["h|" + json.dumps([k, [v[c] for c in k[0]], v[k[1]] if k[1] else None], ensure_ascii=False)] = ev[0]; total[k] += ev[0]
+        bad = [k for k in self.keys if total[k] != st["n"]]
+        if bad: raise RuntimeError(f"biểu đồ không đếm đủ {st['n']} dòng: {bad}")      # không để biểu đồ thiếu trôi qua thành chỉ số 0
         return st
 
     def values(self, st):

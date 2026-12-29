@@ -10,12 +10,19 @@ Bản này kiểm lại các kết luận mạnh nhất của bản trước, th
 3. *Bảo đảm riêng tư của bản trước chỉ đúng khi mọi bên có mặt và không ai thông đồng.* Thiếu 1 trong 4 bệnh viện thì ε = 0,2 thật ra là 0,395. Đã sửa (mệnh đề M4, TN11).
 4. *Hai chính sách viết ngược: đứng vững*, và có thêm bằng chứng từ lịch sử mã của tác giả (TN7b).
 
+**Đã sửa sau vòng soát độc lập (29/12/2026):**
+1. *Lỗi mã:* hai chính sách nhiều cột trên cùng một tập cột (A → B cùng với B → A, hoặc k-ẩn danh trên A, B cùng với A → B) đè lên nhau, và chính sách bị đè có thể đạt sai. Đã sửa, và mã nay báo lỗi nếu một biểu đồ không đếm đủ số dòng. Không thí nghiệm nào ở đây dùng bộ chính sách trùng tập cột; chạy lại TN8, TN9a, TN9c, TN9d, TN10, TN11 và TN12 cho đúng các tỉ lệ và kết luận cũ (12f chạy với hạt giống khác, vẫn 0 kết luận sai). TN9b chỉ đo tốc độ nên không chạy lại.
+2. *Lỗi mã:* khi thiếu bên, luật dùng toán tử "khác" (`neq`) có thể bị kết luận đạt quá sớm. Đã sửa; không thí nghiệm nào ở đây dùng toán tử đó.
+3. *Lời phát biểu* của M5, M6 và M7 đã được viết lại cho chặt hơn. Kiểm thử cho hai lỗi trên: `src/test_ext.py`.
+
+**Phạm vi đóng góp.** DSV+ nối chính sách ODRL với các kỹ thuật đếm, gộp an toàn và nhiễu đã biết [1, 2, 10, 11]. Chúng tôi không nhận các công thức nền ở mục 5 là mới; phần của chúng tôi là đường nối từ chính sách tới chúng, cài đặt, và phép đo.
+
 ## 1. Kết quả chính
 | Câu hỏi | Kết quả đo |
 |---|---|
 | Planner có nhanh hơn được không? | 1.620 toán tử, mỗi lúc một tiến trình: 512 s (repo hiện nay), 270 s (bản tháng 11/2024), **2,6 s** (DSV+). Không so số giây này với bài báo (xem TN3). Kế hoạch sinh ra giống hệt, trừ một lỗi luật được sửa (TN2D). |
 | Vì sao planner gốc chậm? | 60% đến 90% thời gian là phân tích cú pháp SPARQL lặp lại, không phải khớp mẫu đồ thị như bài báo giải thích. |
-| So với công cụ khác, cùng 4 luật, 21.987.328 dòng | Mã gốc 129,8 s; Pandera 94,6 s; Great Expectations 37,8 s; pandas viết tay 29,2 s; **DSV+ pandas 15,8 s; DSV+ DuckDB 3,1 s** (4 luồng) hoặc 9,8 s (1 luồng). |
+| So với công cụ khác, cùng 4 luật, 21.987.328 dòng | Mã gốc 129,8 s; Pandera 94,6 s; Great Expectations 37,8 s; pandas viết tay 29,2 s; **DSV+ pandas 15,8 s; DSV+ DuckDB 3,1 s** (4 luồng) hoặc 9,8 s (1 luồng). Nhanh hơn mã gốc 41,8 lần khi chỉ tính đọc và kiểm tra, 29,9 lần khi tính cả khởi động và lập kế hoạch. |
 | Dùng GPU thì sao? (máy K, một GPU T4, 21.987.328 dòng) | **DSV+ cuDF 0,85 s**, so với DSV+ DuckDB 6,72 s, DSV+ pandas 21,37 s, mã gốc 152,87 s trên cùng máy. Tính cả khởi động thì 3,4 s, và GPU chỉ có lợi từ khoảng 5,5 triệu dòng. |
 | Kết quả có lặp lại trên máy khác không? | Có. Trên Kaggle, thứ tự các công cụ giữ nguyên và mọi kết quả về độ đúng trùng khớp (TN5). |
 | Bộ nhớ đỉnh ở cỡ đó | Bốn công cụ đọc cả bảng: 7,8 đến 10,1 GiB. DSV+: 0,2 đến 0,5 GiB. |
@@ -26,7 +33,7 @@ Bản này kiểm lại các kết luận mạnh nhất của bản trước, th
 | Chính sách của bài báo có đúng nghĩa không? | 0/6 tệp hợp chuẩn ODRL 2.2 hiện hành; DSV+ viết lại thì 6/6, kế hoạch không đổi. Hai chính sách **viết ngược**: p1v2 cho đạt 20/20 khi bảng lộ hẳn cột tuổi, p4 báo trượt mô hình công bằng tuyệt đối (TN7). |
 | Kiểm tra chung nhiều nơi mà không gom dữ liệu? | Lấy VÀ của từng nơi cho kết luận khác ở 2/10 chính sách (4 bệnh viện) và 3/10 (32 bang). Gộp an toàn cho đúng kết luận của hợp, kể cả khi có nơi mất kết nối (262/262 lần, TN11). |
 | Khi cần riêng tư vi phân thì hơn bài B bao nhiêu? | Tuỳ cỡ dữ liệu và loại chính sách. Với 5 chính sách có khoảng cách tới ngưỡng, UCI (920 bệnh nhân), ε = 1, so cùng cấu hình: cùng giữ ô nhỏ thì DSV+ sai 2,5%, bài B 10,7% (cấu hình có lợi nhất cho họ); cùng bỏ ô nhỏ thì 2,0% so với 12,2%. Trên 8,8 triệu bệnh nhân, cùng bỏ ô nhỏ: ngang nhau. Với 5 chính sách mà một bệnh nhân lật được, nhiễu DP không dùng được cho cả hai bên (UCI, ε = 1: sai từ 21% trở lên), phải gộp chính xác. Lý thuyết: khoảng cách cần có tới ngưỡng nhỏ hơn √P lần, P là số bên (TN12). |
-| Dữ liệu thật, không nhân bản, 8.830.345 dòng, 40 cột | Mã gốc 86,1 s và 12,9 GiB; DSV+ DuckDB **2,3 s** và 0,5 GiB (TN13). |
+| Dữ liệu thật, không nhân bản, 8.830.345 dòng, 40 cột | Mã gốc 86,1 s và 12,9 GiB; DSV+ DuckDB **2,3 s** và 0,5 GiB: 37,5 lần, hoặc 23,0 lần khi tính cả khởi động và lập kế hoạch (TN13). |
 | Thêm chính sách công bằng, k-ẩn danh, suy luận thuộc tính? | Thêm một luật SPARQL được 6 chỉ số, khớp thư viện độc lập 1.800/1.800. 9 chính sách trên 21.987.328 dòng: 9,8 s, pandas 46,9 s (TN9). |
 
 ## 2. Bảng nối: từ mục tiêu của bài báo đến bằng chứng
@@ -132,7 +139,7 @@ Vậy cái cần gộp là trạng thái h(D), không phải kết luận. Ba l�
 | 2 | biểu đồ tần suất H(X, Y), O(số nhóm) | công bằng, k-ẩn danh, lợi thế suy luận thuộc tính, phụ thuộc hàm, duy nhất |
 | 3 | không có trạng thái nhỏ | tấn công phải huấn luyện mô hình (p1v2) |
 
-Lớp 2 là phần mở rộng lần này. Deequ [1] đã dùng trạng thái tần suất cho tính duy nhất và entropy; điểm mới ở đây là dùng nó cho công bằng, k-ẩn danh và suy luận thuộc tính, sinh từ chính sách ODRL và gộp được giữa nhiều bên. Với H(X, Y) = số dòng theo từng cặp giá trị, H(A ⊎ B) = H(A) + H(B), và mọi chỉ số trong lớp là hàm của H. Với x là tổ hợp giá trị của X, n là tổng số dòng:
+Lớp 2 là phần mở rộng lần này. Deequ [1] đã dùng trạng thái tần suất cho tính duy nhất và entropy; phần thêm ở đây là dùng nó cho công bằng, k-ẩn danh và suy luận thuộc tính, sinh từ chính sách ODRL và gộp được giữa nhiều bên. Với H(X, Y) = số dòng theo từng cặp giá trị, H(A ⊎ B) = H(A) + H(B), và mọi chỉ số trong lớp là hàm của H. Với x là tổ hợp giá trị của X, n là tổng số dòng:
 - k-ẩn danh: `min_x Σ_y H(x, y)`; duy nhất: `số x / n`;
 - lợi thế suy luận: `(Σ_x max_y H(x, y) − max_y Σ_x H(x, y)) / n`, tức kẻ tấn công biết X đoán đúng Y hơn bao nhiêu so với đoán mò; đây cũng là một trừ sai số g3 của phụ thuộc hàm X → Y, trừ đi mức đoán mò;
 - công bằng: `max_x r(x) − min_x r(x)` với `r(x) = H(x, 1) / Σ_y H(x, y)`.
@@ -186,16 +193,18 @@ Ký hiệu: D là bảng, mỗi dòng là một bệnh nhân; ⊎ là hợp có 
 *Kiểm chứng:* TN11c.
 
 **M5. Khoảng cách lật quyết định chính sách nào dùng được với DP.**
-*Định nghĩa:* δ(D) là số dòng ít nhất phải thêm hay bớt để kết luận trên D đổi.
-*Phát biểu:* (a) với hai bảng cách nhau δ dòng và có kết luận khác nhau, mọi cơ chế ε-DP sai với xác suất ít nhất 1/(1 + e^(δε)) trên một trong hai bảng. Muốn sai không quá β trên cả hai thì cần δ ≥ ln((1−β)/β)/ε. (b) Với một số đếm và ngưỡng đặt chính giữa, một nhiễu Laplace đạt mức sai β khi δ ≥ 2·ln(1/(2β))/ε, dù có bao nhiêu bên. (c) Nhiễu tại chỗ cần δ ≈ 2z√(2P)/ε, với z là phân vị chuẩn mức 1 − β.
+*Định nghĩa:* δ(D) là số dòng ít nhất phải thêm hay bớt để kết luận trên D đổi. Nó phụ thuộc vào bảng, không chỉ vào chính sách.
+*Giả định cho (b) và (c):* kết luận là so một số đếm với một ngưỡng cố định, và mỗi dòng thêm hay bớt trên đường từ bảng này sang bảng kia làm số đếm đổi đúng 1. Nếu δ dòng chỉ làm số đếm lệch d < δ thì phải thay δ bằng d.
+*Phát biểu:* (a) với hai bảng bất kỳ cách nhau δ dòng và có kết luận khác nhau, mọi cơ chế ε-DP sai với xác suất ít nhất 1/(1 + e^(δε)) trên một trong hai bảng. Muốn sai không quá β trên cả hai thì cần δ ≥ ln((1−β)/β)/ε. (b) Với một số đếm và ngưỡng đặt chính giữa, một nhiễu Laplace đạt mức sai β khi δ ≥ 2·ln(1/(2β))/ε, dù có bao nhiêu bên. (c) Nhiễu tại chỗ cần δ ≈ 2z√(2P)/ε, với z là phân vị chuẩn mức 1 − β.
 *Chứng minh:* (a) đi qua δ bảng kề nhau, tính chất DP cho 1 − β₁ ≤ e^(δε)·α₀ và 1 − α₀ ≤ e^(δε)·β₁, với α₀ và β₁ là xác suất sai trên hai bảng; cộng lại được α₀ + β₁ ≥ 2/(1 + e^(δε)). (b) P(Laplace(1/ε) ≥ m) = ½e^(−εm), cho bằng β thì m = ln(1/(2β))/ε, và mỗi phía cần m. (c) Tổng P nhiễu Laplace có phương sai 2P/ε², xấp xỉ chuẩn khi P lớn. ∎
 *Hệ quả 1:* ở β = 5%, (b) là 4,61/ε và (a) là 2,94/ε: một nhiễu chung cách tối ưu không quá 1,6 lần với mọi P (dưới 2 lần với mọi β < ½). Nhiễu tại chỗ kém hơn khoảng √P lần.
-*Hệ quả 2:* luật không dung thứ và k-ẩn danh có δ = 1 (một người vào một nhóm đang trống là đủ lật từ đạt sang trượt), nên không cơ chế DP nào trả lời đáng tin ở ε nhỏ. Chỉ số tỉ lệ có δ tăng theo số dòng, nên dữ liệu càng lớn càng dễ. Riêng chênh lệch nhân khẩu chỉ như vậy khi đã quy ước bỏ qua nhóm quá nhỏ.
+*Hệ quả 2:* với luật không dung thứ, **mọi bảng đạt** có δ(D) = 1, vì thêm một dòng vi phạm là trượt. Với k-ẩn danh, mọi bảng đạt mà miền công khai còn nhóm trống cũng vậy (thêm một người vào nhóm trống). Vì có những cặp bảng kề nhau với kết luận khác nhau như thế, không cơ chế DP nào đáng tin trên *mọi* bảng ở ε nhỏ. Điều này không nói rằng mọi bảng đều khó: bảng có 3 dòng vi phạm có δ(D) = 3, và bảng có hàng trăm dòng vi phạm thì nhiễu gần như không đổi được kết luận. Với chỉ số tỉ lệ, bảng nằm sát ngưỡng cũng có δ nhỏ, nhưng với cùng khoảng cách tương đối tới ngưỡng thì δ tăng theo số dòng. Riêng chênh lệch nhân khẩu chỉ như vậy khi đã quy ước bỏ qua nhóm quá nhỏ.
+*Hệ quả 3:* `fedsafe.release` chọn cách công bố theo **loại luật**, tức theo trường hợp xấu nhất, không tính δ(D). Chọn theo δ(D) của dữ liệu thật thì chính lựa chọn đó làm lộ dữ liệu.
 *Kiểm chứng:* TN8c (δ = 1), TN12a, TN12b, TN12d.
 
 **M6. Chặn dưới 0 ở từng nơi làm lệch tổng.**
-*Phát biểu:* nếu một ô trống ở cả P nơi và mỗi nơi công bố max(0, Laplace(1/ε)), tổng có kỳ vọng P/(2ε) thay vì 0.
-*Chứng minh:* E[max(0, L)] = ∫₀^∞ x·(ε/2)·e^(−εx) dx = 1/(2ε); cộng P nơi. ∎
+*Phát biểu:* nếu một ô trống ở cả P nơi và mỗi nơi công bố max(0, Laplace(1/ε)), tổng có kỳ vọng P/(2ε) thay vì 0. Nếu đúng một nơi có 1 người thì kỳ vọng là 1 + (P − 1 + e^(−ε))/(2ε) thay vì 1.
+*Chứng minh:* E[max(0, L)] = ∫₀^∞ x·(ε/2)·e^(−εx) dx = 1/(2ε); cộng P nơi. Với nơi có 1 người, E[max(0, 1 + L)] = 1 + E[max(0, −1 − L)] = 1 + ∫₁^∞ (x − 1)·(ε/2)·e^(−εx) dx = 1 + e^(−ε)/(2ε). ∎
 *Kiểm chứng:* TN12e.
 
 **M7. Kết luận chắc chắn khi thiếu bên.**
@@ -211,7 +220,7 @@ Ký hiệu: D là bảng, mỗi dòng là một bệnh nhân; ⊎ là hợp có 
 | lợi thế suy luận A/n | từ (A−m)/(n+m) đến (A+m)/(n+m) |
 
 *Chứng minh:* các bên vắng có v ≤ m dòng, trong đó u ≤ v dòng góp vào tử số. (a+u)/(n+v) nhỏ nhất ở u = 0, v = m và lớn nhất ở u = v = m vì a ≤ n. Số đếm chỉ tăng. Với lợi thế suy luận, thêm một dòng làm mỗi hạng Σₓ max_y H và max_y Σₓ H tăng 0 hoặc 1, nên hiệu A đổi nhiều nhất 1. ∎
-*Hệ quả:* luật không dung thứ đã có vi phạm thì trượt chắc chắn dù thiếu bao nhiêu bên; chưa có vi phạm thì không bao giờ kết luận đạt được khi còn bên vắng.
+*Hệ quả:* luật không dung thứ đã có vi phạm thì trượt chắc chắn dù thiếu bao nhiêu bên; chưa có vi phạm thì không kết luận đạt được chừng nào m > 0. Khi m = 0 thì kết luận như bình thường. Với toán tử "khác", hai đầu khoảng cùng đạt là chưa đủ; phải xét cả giá trị ở giữa.
 *Kiểm chứng:* TN12f.
 
 
@@ -239,6 +248,7 @@ Trung vị 3 lần đo, giây:
 Cách đọc:
 - Mã gốc chậm hơn pandas viết tay khoảng 4,4 lần vì mỗi UDF tự đọc lại CSV và ghi lại ∆, tức đọc 4 lần cho 4 luật.
 - DSV+ pandas nhanh hơn pandas viết tay là nhờ chỉ đọc 2 cột cần thiết và đọc theo khối. Người viết tay có thể làm như vậy; DSV+ làm tự động từ chính sách.
+- **Tính cả khởi động và lập kế hoạch** (`prep_s` trong tệp thô: nạp thư viện, lập kế hoạch, sinh mã), ở 21.987.328 dòng: mã gốc 133,3 s, DSV+ DuckDB 4 luồng 4,5 s, tức 29,9 lần thay vì 41,8 lần; DSV+ pandas 17,3 s, tức 7,7 lần thay vì 8,2 lần.
 - Ở dữ liệu nhỏ (dưới khoảng 43.000 dòng), DuckDB chậm hơn pandas vì chi phí khởi động.
 - Số bộ nhớ dưới khoảng 176 MB không đáng tin, vì số đo ở đợt này thừa hưởng bộ nhớ của tiến trình cha. Mã trong notebook đã sửa cách đo; so sánh ở cỡ lớn không bị ảnh hưởng.
 
@@ -408,7 +418,7 @@ Hai công cụ bảng, chạy trên chính tệp CSV:
 
 - **Phần lớn khoảng cách mà bài báo gán cho SHACL là của pySHACL.** Ở 343.552 dòng, thay pySHACL bằng TopBraid hoặc Jena thì từ 167,7 s còn 11,4 và 12,8 s. So với mã gốc (2,17 s), SHACL chậm hơn khoảng 5 đến 6 lần, không phải 77 lần. Con số 1.782 lần của bài báo là so với cấu hình pySHACL kiểm tra 0 dòng.
 - SHACL vẫn đắt: cần 3 bộ ba cho mỗi dòng, Jena dùng 10,6 GiB ở 5,5 triệu dòng, rudof hết bộ nhớ ở 1,4 triệu dòng. So với DSV+ DuckDB một luồng, Jena và TopBraid chậm hơn 38 đến 66 lần, từ 343.552 dòng trở lên.
-- Cả 5 công cụ cho kết luận đúng trên 5 tệp cài lỗi biết trước (25/25, `exp6_faults.csv`), nên đây là so tốc độ giữa các cài đặt cùng làm đúng việc.
+- Cả 5 công cụ cho kết luận khớp đáp án trên 5 tệp cài lỗi biết trước (25/25, `exp6_faults.csv`). Có một chỗ đáp án để trống: khi cột ID rỗng hết, luật R3 (ID là chuỗi) không có câu trả lời duy nhất. Ở ca đó Jena, TopBraid, rudof và Data Contract CLI báo đạt (không có giá trị nào sai kiểu), còn Deequ báo trượt (không có giá trị nào là chuỗi). Ngoài chỗ này, năm công cụ trùng nhau ở mọi luật.
 - Data Contract CLI cũng chạy trên DuckDB và nhanh gần bằng DSV+ 4 luồng (3,8 so với 3,1 s). Deequ cần thêm khoảng 5 s khởi động Spark, không tính trong bảng.
 
 Hình: `figures/tn6_shacl_engines.png`.
@@ -495,7 +505,7 @@ Hình: `figures/tn8_federated.png`.
 ### TN9. Chính sách nhiều cột trên một trạng thái chung
 Thêm **một** luật SPARQL (`rules_ext/JointMetric.sparql`) vào planner của bài báo là có sáu chỉ số mới: k-ẩn danh, duy nhất, chênh lệch nhân khẩu, độ chính xác và lợi thế suy luận thuộc tính, sai số phụ thuộc hàm. Mã planner không đổi.
 
-**9a. Độ đúng.** 300 bảng ngẫu nhiên, 6 chỉ số, đáp án từ thư viện độc lập (fairlearn, pycanon, cây quyết định của scikit-learn, pandas): **1.800/1.800 khớp**. Chia mỗi bảng thành 2 đến 5 phần rồi gộp trạng thái: 300/300 bảng cho đúng trạng thái của cả bảng.
+**9a. Độ đúng.** 300 bảng ngẫu nhiên, 6 chỉ số, đáp án từ thư viện độc lập (fairlearn, pycanon, cây quyết định của scikit-learn, pandas): **1.800/1.800 khớp**. Chia mỗi bảng thành 2 đến 5 phần rồi gộp trạng thái: 300/300 bảng cho đúng trạng thái của cả bảng. Phép thử này không có hai chính sách trên cùng tập cột nên đã bỏ sót lỗi đè nhau nêu ở đầu tài liệu; `src/test_ext.py` thử riêng trường hợp đó trên 300 bảng, so với pandas và với cách chạy từng chính sách.
 
 **9b. Tốc độ** (4 luật của bài báo và 5 chính sách nhiều cột, trung vị 3 lần, giây, DuckDB 4 luồng, trong một tiến trình đã khởi động, nên không trộn với bảng TN1):
 
@@ -597,7 +607,7 @@ Dữ liệu thật có lỗi thật: 3.641 người được ghi trên 120 tuổ
 | D2. DSV+, chịu được 1/4 số bên vắng hoặc thông đồng | 11,2% | 2,8% | 0,2% | 8,7% | 8,4% | 8,1% |
 | **D3. D1, thêm bỏ ô nhỏ hơn mức nhiễu** | 11,5% | 2,0% | 0,3% | 0,1% | 0,2% | 0,1% |
 
-*Chính sách mà một bệnh nhân lật được* (điều cấm không dung thứ, k-ẩn danh; 5 chính sách):
+*Chính sách mà một bệnh nhân lật được* (điều cấm không dung thứ, k-ẩn danh; 5 chính sách). Tên này nói về loại luật trong trường hợp xấu nhất, không phải về từng bảng: ví dụ `cấm chol ≤ 0` trên UCI có 172 dòng vi phạm nên trên thực tế gần như không cơ chế nào sai (nhiều nhất 1%):
 
 | Cơ chế | UCI, ε = 0,5 | UCI, ε = 1 | UCI, ε = 2 | Mexico, ε = 0,5 | Mexico, ε = 1 | Mexico, ε = 2 |
 |---|---|---|---|---|---|---|
@@ -642,7 +652,7 @@ Dòng cuối là 225 cặp (bang, hệ thống y tế) có thật. Với 32 bang
 
 Hình: `figures/tn12_robust.png`.
 
-**12e. Chặn dưới 0 ở từng nơi làm lệch số đếm** (M6). Một nhóm có đúng 1 người, đáng ra phải làm k-ẩn danh (k = 5) trượt. Ở 32 bên và ε = 1 mỗi ô, trung bình số công bố là 16,7 người (công thức 17,0), và vi phạm bị che 99,9% số lần; không chặn dưới thì 32,9%; DSV+ 1,4%. Bài B không cộng số của nhiều nơi, nên đây là cảnh báo cho ai muốn cộng.
+**12e. Chặn dưới 0 ở từng nơi làm lệch số đếm** (M6). Một nhóm có đúng 1 người, đáng ra phải làm k-ẩn danh (k = 5) trượt. Ở 32 bên và ε = 1 mỗi ô, trung bình số công bố là 16,7 người (công thức M6: 16,7), và vi phạm bị che 99,9% số lần; không chặn dưới thì 32,9%; DSV+ 1,4%. Bài B không cộng số của nhiều nơi, nên đây là cảnh báo cho ai muốn cộng.
 
 **12f. Kết luận khi thiếu bên** (M7). Bỏ từng nơi hoặc nhiều nơi, chỉ biết chặn trên số dòng của phần thiếu (đúng, hoặc rộng gấp đôi). DSV+ trả lời đạt, trượt, hoặc chưa đủ căn cứ:
 
@@ -665,6 +675,8 @@ TN1 theo bài báo nên nhân đôi 671 dòng nhiều lần; mỗi cột chỉ c
 | DSV+ pandas | 9,9 s (9,8 đến 10,1) | 8,7 lần | 0,2 GiB |
 | DSV+ DuckDB, 1 luồng | 7,8 s (7,4 đến 7,8) | 11,0 lần | 0,3 GiB |
 | DSV+ DuckDB, 4 luồng | 2,3 s (2,2 đến 2,4) | 37,5 lần | 0,5 GiB |
+
+Thời gian trong bảng gồm đọc CSV và kiểm tra. Tính cả khởi động và lập kế hoạch thì mã gốc 89,8 s, DSV+ DuckDB 4 luồng 3,9 s, tức 23,0 lần thay vì 37,5 lần; DSV+ pandas 11,4 s, tức 7,9 lần thay vì 8,7 lần.
 
 Cả bảy cho cùng kết luận ở cả ba lần đo. Thứ tự và khoảng cách giống TN1, nên kết luận về tốc độ không phải do dữ liệu nhân bản.
 
@@ -699,7 +711,7 @@ So với hai bài ở mục 4:
 - DSV+ hỗ trợ p1, p2, p3, p5 và DICOM. Với p4, DSV+ tính công bằng từ nhãn dự đoán có sẵn trong bảng, chưa chạy mô hình pycaret của bài báo. p1v2 được thay bằng lợi thế suy luận thuộc tính, là một định nghĩa khác, không phải bản chạy nhanh hơn của p1v2.
 - Trạng thái lớp 2 lớn theo số nhóm. Kiểm tra tính duy nhất của một cột khoá trên bảng N dòng cần N ô.
 - Giá trị không phải số trong cột so sánh số được coi là rỗng, trong khi mã gốc báo lỗi.
-- Gộp an toàn (TN11) giả định các bên và máy chủ làm đúng giao thức nhưng tò mò. Máy chủ gian lận, ví dụ báo cho mỗi bên một danh sách bên còn khác nhau, cần thêm vòng ký xác nhận trong [10], chưa cài. Khoá công khai được coi là đúng của từng bên. Bộ sinh nhiễu dùng numpy, không phải bộ sinh ngẫu nhiên mật mã. Miền giá trị phải công khai trước.
+- Gộp an toàn (TN11) giả định các bên và máy chủ làm đúng giao thức nhưng tò mò. Máy chủ gian lận, ví dụ báo cho mỗi bên một danh sách bên còn khác nhau, cần thêm vòng ký xác nhận trong [10], chưa cài. Khoá công khai được coi là đúng của từng bên. Bộ sinh nhiễu dùng numpy, không phải bộ sinh ngẫu nhiên mật mã. Miền giá trị phải công khai trước, và đó là điều kiện của bảo đảm DP. Ở TN8 bản đầu, danh sách loại đau ngực (`cp`) được lấy từ chính dữ liệu, nằm ngoài bảo đảm này; nay thay bằng danh sách mã cố định của bộ UCI, và số đo không đổi. Giá trị nằm ngoài miền làm giao thức báo lỗi, bản thân việc báo lỗi cũng là một thông tin.
 - Gộp chính xác vẫn lộ tổng cho máy chủ, kể cả ô nhỏ, và kết luận công bố từ đó không được DP bảo vệ. Công bố nhiều lần trên các tập bên khác nhau có thể làm lộ phần chênh lệch.
 - Giao thức cần ít nhất t bên trả lời ở vòng cuối. Cách của bài B không cần các bên cùng trực tuyến, đó vẫn là ưu điểm của họ.
 - TN8, TN11 và TN12 mô phỏng các bên trên một máy. Tỉ lệ sai ở TN8 và TN12a phụ thuộc khoảng cách từ số đo đến ngưỡng, nên không suy ra cho bộ chính sách khác; phát biểu dùng chung được là TN12d và mệnh đề M5.
@@ -716,7 +728,7 @@ Chạy từng phần: `bash src/run_exp3.sh`, `bash src/run_exp1.sh 15`, `python
 
 TN6 đến TN10 được thêm sau lượt chạy Kaggle nên không nằm trong notebook; chạy từ `src/` trên máy X: `exp6_tools.py run|faults` (cần Jena, TopBraid, Deequ và ba môi trường Python riêng, đường dẫn ở biến `EXT_TOOLS`), `exp7_lint.py` (cần `odrl-validator`, biến `EXT_JS`), `exp8_federated.py 2000`, `exp9_joint.py check|time|remedy|trace`, `exp10_dicom.py`. Phần mở rộng nằm trong `src/dsvx.py` và `src/rules_ext/JointMetric.sparql`. `src/dsvplus.py` khác bản trong notebook một dòng (ánh xạ tên cột cho hai thuộc tính mới); kiểm tra lại 32/32 kế hoạch vẫn trùng với planner gốc.
 
-TN11 đến TN13 cũng chạy từ `src/`: `exp11_secure.py`, `exp12_robust.py 400` (tự tải 1,43 GB dữ liệu Mexico về `EXT_WORK`), rồi `exp13_real.py 3`. Giao thức và nhiễu nằm trong `src/fedsafe.py` (cần gói `cryptography` và `scipy`).
+TN11 đến TN13 cũng chạy từ `src/`: `exp11_secure.py`, `exp12_robust.py 400` (tự tải 1,43 GB dữ liệu Mexico về `EXT_WORK`), `exp12_robust.py 400 f` cho riêng 12f (hạt giống chạy lại từ đầu nên bộ bang bị bỏ khác với lượt chạy đủ; cả hai lượt đều 0 kết luận sai), rồi `exp13_real.py 3`. Giao thức và nhiễu nằm trong `src/fedsafe.py` (cần gói `cryptography` và `scipy`). Kiểm thử: `python test_ext.py`.
 
 ## Tài liệu
 1. Schelter et al., *Automating Large-Scale Data Quality Verification*, PVLDB 11(12), 2018. https://www.vldb.org/pvldb/vol11/p1781-schelter.pdf
