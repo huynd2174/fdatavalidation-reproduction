@@ -1,6 +1,6 @@
 """Side-by-side figures: the paper's published numbers against every public run.
 usage: python e30_figures.py <folder with the job outputs> <clone of the authors' repository> <results folder of e29> <figure folder>"""
-import csv, glob, os, statistics as st, sys
+import csv, glob, os, re, statistics as st, sys
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 R, A, O, F = sys.argv[1:5]; os.makedirs(F, exist_ok=True); D = os.path.join(A, "Connector/ValidationFramework/experiments"); rd = lambda f: list(csv.DictReader(open(f)))
 INK, SUB, GRID = "#191919", "#666666", "#e4e4e4"; COL = {"GitHub Linux": "#257de0", "Intel thế hệ 8": "#f47230", "Intel thế hệ 8, Linux": "#00b894"}; MK = {"GitHub Linux": "o", "Intel thế hệ 8": "s", "Intel thế hệ 8, Linux": "^"}
@@ -32,10 +32,10 @@ if b:
     a.set(xscale="log", yscale="log", xlabel="Số dòng", ylabel="Framework nhanh hơn RDFValidator (lần)"); fig.legend(loc="outside lower center", ncols=2, labelcolor=INK); save(fig, "so_sanh_14b_ti_so_theo_co")
     n = 343552; s = [r for r in b if int(r["size"]) == n and r["times_faster"]]
     if s:
-        jobs = sorted({r["job"] for r in s}, key=lambda j: (list(COL).index(next(r["machine_class"] for r in s if r["job"] == j)), j)); fig, a = plt.subplots(figsize=(10, .42 * len(jobs) + 1.8), layout="constrained"); paper = P["shacl"][n] / P["framework"][n]
+        name = lambda j: re.sub(r"\(R\)|\(TM\)|\(r\)| CPU.*| \d+-Core.*", "", next(r["cpu"] for r in s if r["job"] == j)).replace("INTEL", "Intel").replace("XEON", "Xeon").strip(); jobs = sorted({r["job"] for r in s}, key=lambda j: (list(COL).index(next(r["machine_class"] for r in s if r["job"] == j)), name(j), j)); fig, a = plt.subplots(figsize=(10, .42 * len(jobs) + 1.8), layout="constrained"); paper = P["shacl"][n] / P["framework"][n]
         for i, j in enumerate(jobs):
             r = [q for q in s if q["job"] == j]; c = r[0]["machine_class"]; a.scatter([float(q["times_faster"]) for q in r], [i] * len(r), color=COL[c], marker=MK[c], s=60, edgecolor="white", lw=1, zorder=3, label=c if j == next(k for k in jobs if next(q["machine_class"] for q in s if q["job"] == k) == c) else None)
-        a.axvline(paper, color=INK, ls="--", lw=1.6, label=f"Bài báo: {vi(paper)} lần"); a.set_yticks(range(len(jobs)), [next(r["cpu"] for r in s if r["job"] == j).replace("(R)", "").replace("(TM)", "").replace("Intel Core", "Core").split(" CPU")[0].split(" 80-Core")[0].split(" 96-Core")[0] for j in jobs]); a.invert_yaxis(); a.grid(axis="y", visible=False)
+        a.axvline(paper, color=INK, ls="--", lw=1.6, label=f"Bài báo: {vi(paper)} lần"); a.set_yticks(range(len(jobs)), [f"{name(j)}, máy {sum(name(k) == name(j) for k in jobs[:i + 1])}" for i, j in enumerate(jobs)]); a.xaxis.set_major_formatter(lambda x, _: vi(x)); a.invert_yaxis(); a.grid(axis="y", visible=False)
         a.set_xlim(left=0); a.set_xlabel("Framework nhanh hơn RDFValidator bao nhiêu lần ở 343.552 dòng, mỗi dấu là một lần chạy"); fig.legend(loc="outside lower center", ncols=4, labelcolor=INK); save(fig, "so_sanh_14b_so_lan")
 g = rd(f"{O}/fig14c_all_runs.csv") if os.path.exists(f"{O}/fig14c_all_runs.csv") else []
 if g:
