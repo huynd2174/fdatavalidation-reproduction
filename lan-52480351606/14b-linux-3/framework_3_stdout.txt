@@ -1,0 +1,44 @@
+CODE METADAT PATH, /home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/Connector/ValidationFramework/translator/code_metadata.json
+input /home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/DataProductLayer/DataProduct/Data/Explotation/UPENN-GBM_clinical_info_v2.1.csv type <class 'rdflib.term.Literal'>
+AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData
+kwargs {'attr': '/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/DataProductLayer/DataProduct/Data/Explotation/UPENN-GBM_clinical_info_v2.1.csv'}
+Translation http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Imp1
+
+def Imp1(p, *args, **kwargs):
+
+    import pandas
+
+    data = pandas.read_csv(p)
+
+    return data
+
+input http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#ID type <class 'rdflib.term.URIRef'>
+input http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#data type <class 'rdflib.term.URIRef'>
+AbstractOP http://www.w3.org/ns/odrl/2/anonymize
+kwargs {'attr': 'ID'}
+Translation http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Imp2
+
+def Imp2(data, attr, *args, **kwargs):
+
+    import pandas
+
+    data = data[attr].isna().all()
+
+    return data
+
+Framework Iteration 0 - Size: 671, Time: 0.01s, Memory: 0.42MB
+Framework Iteration 1 - Size: 1342, Time: 0.01s, Memory: 0.92MB
+Framework Iteration 2 - Size: 2684, Time: 0.01s, Memory: -5.71MB
+Framework Iteration 3 - Size: 5368, Time: 0.02s, Memory: 1.30MB
+Framework Iteration 4 - Size: 10736, Time: 0.02s, Memory: 4.38MB
+Framework Iteration 5 - Size: 21472, Time: 0.03s, Memory: 3.29MB
+Framework Iteration 6 - Size: 42944, Time: 0.05s, Memory: -3.57MB
+Framework Iteration 7 - Size: 85888, Time: 0.09s, Memory: 9.18MB
+Framework Iteration 8 - Size: 171776, Time: 0.17s, Memory: 7.43MB
+Framework Iteration 9 - Size: 343552, Time: 0.33s, Memory: -11.24MB
+Framework Iteration 10 - Size: 687104, Time: 0.65s, Memory: 0.12MB
+Framework Iteration 11 - Size: 1374208, Time: 1.30s, Memory: 0.12MB
+Framework Iteration 12 - Size: 2748416, Time: 2.62s, Memory: 0.85MB
+Framework Iteration 13 - Size: 5496832, Time: 5.11s, Memory: 8.19MB
+Framework Iteration 14 - Size: 10993664, Time: 10.36s, Memory: -18.59MB
+Framework Iteration 15 - Size: 21987328, Time: 20.75s, Memory: 35.52MB
