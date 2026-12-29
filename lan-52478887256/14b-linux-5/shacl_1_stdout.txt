@@ -1,0 +1,2 @@
+Iteration 0 - Size: 671, Time: 0.94s, Memory: 25.25MB
+Iteration 1 - Size: 1342, Time: 1.80s, Memory: 18.93MB
