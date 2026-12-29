@@ -1,0 +1,13 @@
+name: probe
+on: {push: {branches: [chung-minh], paths: [".github/workflows/probe.yml"]}}
+permissions: {contents: read}
+jobs:
+  cpu:
+    strategy: {fail-fast: false, matrix: {os: [macos-15-intel, macos-26-intel]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - run: sysctl machdep.cpu.brand_string hw.ncpu hw.physicalcpu hw.memsize hw.cpufrequency hw.cpufrequency_max hw.l1dcachesize hw.l2cachesize hw.l3cachesize kern.hv_support kern.hv_vmm_present machdep.cpu.family machdep.cpu.model machdep.cpu.stepping || true; sw_vers; df -h /; vm_stat | head; clang --version | head -1; which docker colima lima qemu-system-x86_64 || true
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11.9"}
+      - run: python -VV; python -c "import sysconfig;print(sysconfig.get_config_var('CONFIG_ARGS'))"
