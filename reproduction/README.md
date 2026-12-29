@@ -79,12 +79,12 @@ Trong từng cặp cùng phiên, cùng vòng, bản Python của tác giả làm
 - **Máy ảo Linux trên máy Intel đó:** quá chậm để dùng. Lần chạy duy nhất của framework mất 6,7 s ở 343.552 dòng và 3.372 s ở 21.987.328 dòng (bài báo 0,445 và 27,6 s), và RDFValidator chưa xong khi hết giới hạn 260 phút. Tệp thô: `results/chung_minh/may_ao/`. Hai lần chạy còn lại (Hình 14a và 14c; bật trang nhớ lớn) chưa có kết quả lúc 20h40 ngày 29/12/2026.
 - **Hình 14a** chưa khớp ở mọi loại máy: máy Linux của GitHub nhanh hơn bài báo khoảng 20% đến 58%, máy macOS chậm hơn khoảng 1,7 lần. Riêng Kaggle A (đo ngày 24/12) cho 538 đến 642 ms, gần bài báo nhất, nhưng Kaggle A lại lệch ở các hình khác.
 
-**Đi tìm nguyên nhân của Hình 14a.** Trên EPYC 7763, Hình 14c lệch 4% mà Hình 14a lệch hơn 20%, nên tốc độ máy không đủ để giải thích. Ba giả thuyết được viết trước, rồi đo xen kẽ 10 vòng trên 11 máy, mỗi lần một tiến trình mới (`e34_fig14a_conditions.py`, `e35_fig14a_effects.py`, `results/chung_minh/fig14a_conditions_effects.csv`):
+**Đi tìm nguyên nhân của Hình 14a.** Trên EPYC 7763, Hình 14c lệch 4% mà Hình 14a lệch hơn 20%, nên tốc độ máy không đủ để giải thích. Ba giả thuyết được viết trước, rồi đo xen kẽ 10 vòng trên 12 máy, mỗi lần một tiến trình mới (`e34_fig14a_conditions.py`, `e35_fig14a_effects.py`, `results/chung_minh/fig14a_conditions_effects.csv`):
 
 | Giả thuyết | Thời gian planner thay đổi thế nào, trung vị (thấp nhất đến cao nhất) | Kết luận |
 |---|---|---|
 | Lần chạy đầu của tiến trình chậm hơn; tác giả chỉ chạy một lần | lần sau bằng 0,93 lần đầu (0,89 đến 0,99) | Có thật, khoảng 7%, không đủ |
-| Đồ thị lúc đo lớn hơn bản công bố | đồ thị 16/12/2024, nhiều bộ ba hơn 1,5 lần: 1,01 (1,00 đến 1,03); 24/11/2024: 0,90 (0,85 đến 0,94); 21/11/2024: 0,94 (0,85 đến 1,01) | Không phải |
+| Đồ thị lúc đo lớn hơn bản công bố | đồ thị 16/12/2024, nhiều bộ ba hơn 1,5 lần: 1,01 (0,99 đến 1,03); 24/11/2024: 0,90 (0,85 đến 0,94); 21/11/2024: 0,94 (0,85 đến 1,01) | Không phải |
 | Trang nhớ lớn như Debian 12 | 1,01 (0,99 đến 1,03) | Không phải |
 
 Số chính, lần chạy đầu trên bốn máy EPYC 7763, có trung vị 467 ms (451 đến 498), thấp hơn 22% so với 597 ms của bài báo. Tiêu chí 5% **không đạt**. Nguyên nhân của phần còn lại chưa biết. Tác giả chỉ chạy một lần, và log của họ trong tháng 12/2024 ghi RAM đã dùng 84% và 92%, nên máy đang bận là một khả năng, nhưng chúng tôi không kiểm tra được.
