@@ -1,0 +1,48 @@
+# Thêm sau khi bắt đầu đo (xem cuối TIEU-CHI.md): Hình 14a và 14c trên máy Intel thế hệ 8, trong máy ảo Linux với bản Python dựng như của tác giả. Tách riêng vì máy ảo lồng nhau dễ hỏng.
+name: chung minh, may ao linux 14a 14c
+on:
+  push:
+    branches: [chung-minh]
+    paths: [".github/workflows/chung-minh-vm-14ac.yml"]
+permissions: {contents: write}
+defaults: {run: {shell: bash}}
+jobs:
+  dung-python:      # dựng trên máy Linux thường rồi chép sang máy ảo, cùng đường dẫn /b, để hai bên dùng đúng một bản Python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo mkdir /b; sudo chown "$USER" /b; cp -r . /b/; cd /b; bash .github/dung-python.sh ml
+          cd reproduction/scripts; LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w ../../work/main/bin/python -c "import common; common.base_repo()"
+          rm -rf /b/work/fpy/cpython-3.11.9 /b/.git/config; tar czf "$GITHUB_WORKSPACE/b.tgz" -C / b; ls -lh "$GITHUB_WORKSPACE/b.tgz"
+      - uses: actions/upload-artifact@v4
+        with: {name: b, path: b.tgz, retention-days: 3, compression-level: 0}
+  hinh-14a-14c-intel-the-he-8-linux:
+    needs: dung-python
+    runs-on: macos-15-intel
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@v4
+      - name: Máy ảo Linux trên máy Intel thế hệ 8
+        timeout-minutes: 15
+        run: |
+          sysctl kern.hv_support machdep.cpu.brand_string; sw_vers -productVersion; mkdir -p "$HOME/lima"
+          V=$(curl -sIL -o /dev/null -w '%{url_effective}' https://github.com/lima-vm/lima/releases/latest | sed 's/.*v//'); echo "lima $V"
+          for v in "$V" 1.2.1; do curl -fsSL "https://github.com/lima-vm/lima/releases/download/v$v/lima-$v-Darwin-x86_64.tar.gz" | tar xz -C "$HOME/lima" && break; done
+          export PATH="$HOME/lima/bin:$PATH"; echo "$HOME/lima/bin" >> "$GITHUB_PATH"; limactl --version
+          limactl start --tty=false --name u --vm-type vz --cpus 4 --memory 12 --disk 40 --mount-none --containerd none --timeout 10m "$(find "$HOME/lima/share/lima" -name ubuntu-24.04.yaml | head -1)" || { limactl list; tail -n 60 ~/.lima/u/*.log; exit 1; }
+          limactl shell --workdir / u sh -c 'uname -a; grep -m1 "model name" /proc/cpuinfo; free -g'
+      - uses: actions/download-artifact@v4
+        with: {name: b}
+      - name: Chép bản Python của tác giả vào máy ảo, rồi đo Hình 14a, Hình 14c hai lượt, và lại Hình 14a
+        run: |
+          . .github/chay.env; limactl shell --workdir / u sh -c 'sudo tar xz -C / && sudo chown -R "$(id -u)" /b' < b.tgz; rm b.tgz
+          E='export LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w PYTHONUNBUFFERED=1 O=/b/work/14ac-intel8-linux; mkdir -p $O; cd /b/reproduction/scripts'
+          limactl shell --workdir / u bash -c "$E; grep -m1 'model name' /proc/cpuinfo | tee \$O/cpu.txt; grep . /sys/devices/system/cpu/vulnerabilities/* | tee \$O/vulnerabilities.txt; REPRO_OUT=\$O E2_REPS=10 ../../work/ml/bin/python e2_policy_times.py"
+          limactl shell --workdir / u bash -c "$E; for r in 1 2; do REPRO_OUT=\$O ../../work/main/bin/python e4_ecosystem.py luot\$r $(seq 10 10 $GRID | paste -sd, -) nov2024; done"
+          limactl shell --workdir / u bash -c "$E; REPRO_OUT=\$O/sau E2_REPS=10 ../../work/ml/bin/python e2_policy_times.py"
+      - if: always()
+        run: mkdir -p work; limactl shell --workdir / u sh -c 'tar cz -C /b/work 14ac-intel8-linux' | tar xz -C work
+      - if: always()
+        run: bash .github/giu-lai.sh work/14ac-intel8-linux

@@ -39,3 +39,4 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 ## Ghi thêm sau khi bắt đầu đo
 - 15h45 ngày 29/12/2026: job máy ảo Linux trên máy Intel (lần chạy 52480351688) hỏng vì hạ tầng: Homebrew cài máy ảo quá 25 phút, chưa đo được điểm nào. Chạy lại với bản dựng sẵn của Lima, tham số đo giữ nguyên.
 - 16h03 ngày 29/12/2026: lần chạy thứ hai (52484538454) cũng hỏng vì hạ tầng: máy ảo khởi động được, nhưng biên dịch Python bên trong bị lỗi, chưa đo được điểm nào. Chạy lại lần ba với bản Python dựng trên máy Linux của GitHub (cùng công thức) rồi chép vào, tham số đo giữ nguyên.
+- 16h32 ngày 29/12/2026: thêm một phép đo ngoài bảng ban đầu: Hình 14a (2 x 10 lần) và Hình 14c (2 lượt, 10 đến 100 data product) trong máy ảo Linux trên máy Intel thế hệ 8. Lý do: macOS cho số dao động mạnh (hai lượt Hình 14c lệch nhau tới 1,9 lần), còn tác giả dùng Linux. Thêm sau khi đã thấy số trên macOS, nên khi chấm phải ghi rõ là đo thêm.
