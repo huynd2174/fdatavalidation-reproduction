@@ -1,0 +1,43 @@
+CODE METADAT PATH, /Users/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/Connector/ValidationFramework/translator/code_metadata.json
+input /Users/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/DataProductLayer/DataProduct/Data/Explotation/UPENN-GBM_clinical_info_v2.1.csv type <class 'rdflib.term.Literal'>
+AbstractOP http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#LoadData
+kwargs {'attr': '/Users/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_4819bfd/DataProductLayer/DataProduct/Data/Explotation/UPENN-GBM_clinical_info_v2.1.csv'}
+Translation http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Imp1
+
+def Imp1(p, *args, **kwargs):
+
+    import pandas
+
+    data = pandas.read_csv(p)
+
+    return data
+
+input http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#ID type <class 'rdflib.term.URIRef'>
+input http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#data type <class 'rdflib.term.URIRef'>
+AbstractOP http://www.w3.org/ns/odrl/2/anonymize
+kwargs {'attr': 'ID'}
+Translation http://www.semanticweb.org/acraf/ontologies/2024/healthmesh/abox#Imp2
+
+def Imp2(data, attr, *args, **kwargs):
+
+    import pandas
+
+    data = data[attr].isna().all()
+
+    return data
+
+Framework Iteration 0 - Size: 671, Time: 0.04s, Memory: 0.57MB
+Framework Iteration 1 - Size: 1342, Time: 0.03s, Memory: 2.10MB
+Framework Iteration 2 - Size: 2684, Time: 0.04s, Memory: 2.35MB
+Framework Iteration 3 - Size: 5368, Time: 0.05s, Memory: -9.17MB
+Framework Iteration 4 - Size: 10736, Time: 0.06s, Memory: -7.48MB
+Framework Iteration 5 - Size: 21472, Time: 0.09s, Memory: -4.46MB
+Framework Iteration 6 - Size: 42944, Time: 0.13s, Memory: 0.07MB
+Framework Iteration 7 - Size: 85888, Time: 0.22s, Memory: 6.04MB
+Framework Iteration 8 - Size: 171776, Time: 0.49s, Memory: 18.39MB
+Framework Iteration 9 - Size: 343552, Time: 0.72s, Memory: 45.36MB
+Framework Iteration 10 - Size: 687104, Time: 1.79s, Memory: 121.35MB
+Framework Iteration 11 - Size: 1374208, Time: 3.02s, Memory: 203.09MB
+Framework Iteration 12 - Size: 2748416, Time: 5.96s, Memory: 231.37MB
+Framework Iteration 13 - Size: 5496832, Time: 12.15s, Memory: 649.46MB
+Framework Iteration 14 - Size: 10993664, Time: 35.71s, Memory: 1069.00MB
