@@ -22,6 +22,14 @@ if b:
         x = sorted(P[k]); a.plot(x, [P[k][i] for i in x], color=INK, lw=1.6, ls="--", marker="D", ms=4.5, label="Bài báo (CSV của tác giả)", zorder=5)
         a.set(xscale="log", yscale="log", xlabel="Số dòng", ylabel="Thời gian (giây)"); a.set_title(t, loc="left", color=INK, fontsize=12, fontweight="bold")
     h, l = ax[1].get_legend_handles_labels(); fig.legend(h, l, loc="outside lower center", ncols=2, labelcolor=INK); save(fig, "so_sanh_14b")
+    fig, a = plt.subplots(figsize=(9, 5), layout="constrained")
+    for c in cl:
+        pts = {}
+        for r in b:
+            if r["machine_class"] == c and r["times_faster"]: pts.setdefault(int(r["size"]), []).append(float(r["times_faster"]))
+        if pts: band(a, pts, c)
+    x = sorted(P["shacl"]); y = [P["shacl"][i] / P["framework"][i] for i in x]; a.plot(x, y, color=INK, lw=1.6, ls="--", marker="D", ms=4.5, label="Bài báo (tính từ CSV của tác giả)", zorder=5); a.annotate(f"{vi(y[-1])} lần", (x[-1], y[-1]), xytext=(-8, 10), textcoords="offset points", ha="right", color=INK)
+    a.set(xscale="log", yscale="log", xlabel="Số dòng", ylabel="Framework nhanh hơn RDFValidator (lần)"); fig.legend(loc="outside lower center", ncols=2, labelcolor=INK); save(fig, "so_sanh_14b_ti_so_theo_co")
     n = 343552; s = [r for r in b if int(r["size"]) == n and r["times_faster"]]
     if s:
         jobs = sorted({r["job"] for r in s}, key=lambda j: (list(COL).index(next(r["machine_class"] for r in s if r["job"] == j)), j)); fig, a = plt.subplots(figsize=(10, .42 * len(jobs) + 1.8), layout="constrained"); paper = P["shacl"][n] / P["framework"][n]

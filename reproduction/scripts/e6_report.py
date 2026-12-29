@@ -51,8 +51,8 @@ if f is not None and s is not None:
     else: am = ok; ax.plot(ok["size"], ok.execution_time, "-o", color=ORANGE, label="RDFValidator, ours")
     ax.plot(pf["size"], pf.execution_time, "--o", color=BLUE, alpha=.45, mfc="white", label="Framework, paper")
     ax.plot(ft.index, ft.values, "-o", color=BLUE, label="Framework, ours: plan + translate + UDF (paper text)")
-    if af is not None: fm = af.groupby("size").execution_time.median()
-    ax.plot(fm.index, fm.values, ":o", color=BLUE, ms=4, label="Framework, ours: UDF only (published script)")
+    drawn = af.groupby("size").execution_time.median() if af is not None else fm   # for the figure only: summary.json keeps the two experiments apart
+    ax.plot(drawn.index, drawn.values, ":o", color=BLUE, ms=4, label="Framework, ours: UDF only (published script)")
     ax.plot(ok["size"], ok.rdf_conversion_time + ok.fixed_shape_no_inference_time, "-s", color=AQUA, label="RDF + SHACL, fixed shape, no inference (extra)")
     for d, y, col in [(am.iloc[-1]["size"], am.iloc[-1].execution_time, ORANGE), (ft.index[-1], ft.iloc[-1], BLUE)]:
         ax.annotate(f"{y:,.1f} s\n{int(d):,} rows", (d, y), xytext=(8, -4), textcoords="offset points", fontsize=9, color=INK)

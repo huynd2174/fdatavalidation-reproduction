@@ -66,4 +66,5 @@ for f in sorted(glob.glob(f"{R}/ket-luan-*/tp5_fig13b_query_text.csv")): print(f
 flat = [dict(job=r["job"], cpu=cpu[r["job"]], machine_class=r["cl"], run=r["rep"], size=n, framework_s=E(r["framework"][n]), rdfvalidator_s=E(r["shacl"][n]) if n in r["shacl"] else "", shacl_s=r["shacl"][n]["shacl_validation_time"] if n in r["shacl"] else "", times_faster=round(E(r["shacl"][n]) / E(r["framework"][n]), 1) if n in r["shacl"] else "") for r in runs for n in sorted(r["framework"])]
 w = csv.DictWriter(open(f"{O}/fig14b_all_runs.csv", "w", newline=""), flat[0]); w.writeheader(); w.writerows(flat)
 flat = [dict(job=d, machine_class=c, file=f, data_products=n, policies=g[n]["policies"], execution_time=E(g[n]), operations=g[n]["operations"], paper_time=E(G[n]), paper_operations=G[n]["operations"]) for d, c, f, g in grid for n in sorted(g) if n in G]
+if not flat: sys.exit("no Fig. 14c run yet")
 w = csv.DictWriter(open(f"{O}/fig14c_all_runs.csv", "w", newline=""), flat[0]); w.writeheader(); w.writerows(flat)
