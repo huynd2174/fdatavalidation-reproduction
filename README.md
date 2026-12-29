@@ -5,7 +5,7 @@ Repo này chạy lại toàn bộ thực nghiệm của bài báo Hmimou et al.,
 ## Kết quả tái hiện
 Mọi số là số đo thật, không chỉnh cho khớp; mọi lần chạy đều được báo cáo. Tiêu chí được [viết trước khi đo](reproduction/TIEU-CHI.md), và nhật ký chạy là công khai: [lần đo chính thức](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52480351606), xác nhận trên EPYC 7763 ([1](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52494213733), [2](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52494520187)), [bộ nhớ như Debian 12](https://github.com/huynd2174/fdatavalidation-reproduction/actions/runs/52496319722).
 
-| Phép đo | Bài báo | Xác nhận: 3 máy AMD EPYC 7763 | Lần đo chính thức: máy Linux nhiều loại CPU |
+| Phép đo | Bài báo | Xác nhận: 3 máy AMD EPYC 7763 | Lần đo chính thức: máy Linux của GitHub, nhiều loại CPU |
 |---|---|---|---|
 | Hình 14c, 30 / 60 / 90 data product | 30,7 / 129,5 / 307,8 s | **30,2 / 125,0 / 295,0 s** | 21,6 / 89,3 / 225,7 s (3 máy) |
 | Hình 14c, số phép toán | `results.csv` | khớp 30/30 | khớp 300/300 |
@@ -18,7 +18,7 @@ Mọi số là số đo thật, không chỉnh cho khớp; mọi lần chạy đ
 | Hình 12; Hình 13b; Bảng 2 (mã đã sửa ba lỗi) | false; hàm `count()/len()`; 5 mẫu policy | | trùng |
 | **Hình 13a, P2 trên DP1** | **false** | | false chỉ khi chạy mã ngày 21/11/2024 trên dữ liệu nhân bản 16 lần (18/30 lần); dữ liệu gốc: không lần nào |
 
-Số giây và tỉ số đổi theo loại CPU, theo bản Python, và theo cấu hình trang nhớ lớn của hệ điều hành. Khi đặt trang nhớ lớn như mặc định của Debian 12 (hệ điều hành trong log của tác giả), 9 máy cho 1.736 lần (1.556 đến 2.269), và EPYC 7763 cho 2.138 lần, cao hơn bài báo. Vì vậy các số trên cho thấy cùng mã cho ra con số tương đương, không cho thấy điều kiện đo giống hệt của tác giả. Các lần đo trước trên container, Kaggle và laptop, bảng các chỗ lệch và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
+Số giây và tỉ số đổi theo loại CPU, theo bản Python, và theo cấu hình trang nhớ lớn của hệ điều hành. Khi đặt trang nhớ lớn như mặc định của Debian 12 (hệ điều hành trong log của tác giả), 9 máy cho 1.736 lần (1.556 đến 2.269), và EPYC 7763 cho 2.138 lần, cao hơn bài báo. Trên Kaggle (Xeon 2,20 GHz) tỉ số thấp hơn: trung vị 1.511 lần với bản Python giống của tác giả và 1.163 lần với bản Python khác, đo thành từng cặp. Vì vậy các số trên cho thấy cùng mã cho ra con số tương đương, không cho thấy điều kiện đo giống hệt của tác giả. Các lần đo trước trên container, Kaggle và laptop, bảng các chỗ lệch và mức chắc chắn nằm trong [reproduction/README.md](reproduction/README.md).
 
 Phần mở rộng và các giới hạn của nó nằm trong [extension/README.md](extension/README.md).
 
