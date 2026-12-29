@@ -1,0 +1,47 @@
+Iteration 0 - Size: 671, Time: 0.76s, Memory: 25.05MB
+Iteration 1 - Size: 1342, Time: 1.54s, Memory: 18.94MB
+Iteration 2 - Size: 2684, Time: 3.03s, Memory: 36.98MB
+Iteration 3 - Size: 5368, Time: 6.28s, Memory: 67.54MB
+Iteration 4 - Size: 10736, Time: 12.50s, Memory: 170.05MB
+Iteration 5 - Size: 21472, Time: 24.93s, Memory: 313.74MB
+Iteration 6 - Size: 42944, Time: 50.86s, Memory: 627.06MB
+Iteration 7 - Size: 85888, Time: 109.93s, Memory: 1189.45MB
+Iteration 8 - Size: 171776, Time: 234.42s, Memory: 2991.88MB
+Iteration 9 - Size: 343552, Time: 430.29s, Memory: 5799.99MB
+Exception ignored in: <generator object RangeIndex.__iter__ at 0x7f3454b3c880>
+Traceback (most recent call last):
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/main/lib/python3.11/site-packages/pandas/core/frame.py", line 1557, in iterrows
+MemoryError: 
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_9b88655/Connector/ValidationFramework/experiments/framework_comparision/shacl_benchmark.py", line 95, in convert_to_rdf
+    predicate = URIRef(ab[col])
+                ^^^^^^^^^^^^^^^
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/main/lib/python3.11/site-packages/rdflib/term.py", line 293, in __new__
+    rt = str.__new__(cls, value)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/fpy/flatpak/lib/python3.11/logging/__init__.py", line 1110, in emit
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/fpy/flatpak/lib/python3.11/logging/__init__.py", line 953, in format
+    return fmt.format(record)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/fpy/flatpak/lib/python3.11/logging/__init__.py", line 689, in format
+    record.asctime = self.formatTime(record, self.datefmt)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/fpy/flatpak/lib/python3.11/logging/__init__.py", line 624, in formatTime
+    ct = self.converter(record.created)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError
+Call stack:
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_9b88655/Connector/ValidationFramework/experiments/framework_comparision/shacl_benchmark.py", line 188, in <module>
+    shacl_metrics = run_shacl_benchmark(initial_df.copy(), shape_path)
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_9b88655/Connector/ValidationFramework/experiments/framework_comparision/shacl_benchmark.py", line 141, in run_shacl_benchmark
+    abox_graph = convert_to_rdf(current_df, abox)
+  File "/home/runner/work/fdatavalidation-reproduction/fdatavalidation-reproduction/work/w/tree_9b88655/Connector/ValidationFramework/experiments/framework_comparision/shacl_benchmark.py", line 99, in convert_to_rdf
+    logging.error(f"Error converting DataFrame to RDF: {str(e)}")
+Message: 'Error converting DataFrame to RDF: '
+Arguments: ()
