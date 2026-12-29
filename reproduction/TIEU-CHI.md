@@ -55,3 +55,4 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 - **Đã biết trước khi chạy:** thay đổi này sẽ làm tỉ số tăng khoảng 17%. Vì vậy có máy sẽ tới gần 1.782 hơn, và có máy (EPYC 7763) có thể vượt quá. Cả hai trường hợp đều phải báo.
 - **Cách làm và cách chấm:** 9 máy Linux x 3 lần, giống hệt lần đo chính thức, chỉ khác THP. Báo riêng thành loại máy "GitHub Linux, THP như Debian", không trộn với lần đo chính thức, và không bỏ lần nào.
 - **Chưa chắc:** tác giả có giữ mặc định của Debian không thì không kiểm tra được.
+- 17h01: thêm cùng phép đo đó (1 máy x 3 lần) trong máy ảo Linux trên máy Intel thế hệ 8, với cùng lý do. Kiểm tra gói nhân của Debian đã xong: `CONFIG_TRANSPARENT_HUGEPAGE_ALWAYS=y`.
