@@ -33,5 +33,12 @@ def neq_with_missing():
     return 3
 
 
+def noise_gap():
+    """gap() của một nhiễu khớp công thức Laplace rời rạc; h = P/2 cần 17 dòng ở eps = 0,2 và khớp mô phỏng."""
+    e, q = .2, np.exp(-.2); assert f.gap(e, 1) == next(k for k in range(1, 99) if q ** k / (1 + q) <= .05) == 12 and f.gap(e, 2) == 17
+    z = sum(f.share_noise(rng, e, 16, 400_000) for _ in range(32)); assert (z >= 17).mean() < .0515 and (z >= 16).mean() > .05
+    return 2
+
+
 if __name__ == "__main__":
-    for t in (shared_columns, whole_interval, neq_with_missing): print(t.__name__, "đạt", t())
+    for t in (shared_columns, whole_interval, neq_with_missing, noise_gap): print(t.__name__, "đạt", t())

@@ -5,7 +5,7 @@ Phần này tách riêng với `reproduction/`. Mã gốc: github.com/HealthMesh
 Bản này kiểm lại các kết luận mạnh nhất của bản trước, thêm bảy mệnh đề có chứng minh (mục 5.7), mỗi mệnh đề ứng với một phép đo (TN11 đến TN13).
 
 **Đã sửa so với bản trước:**
-1. *"Sai 9,3% so với 32,2%" không phải kết luận chung.* Phần lớn khoảng cách do cách chia ngân sách trong mã của bài B, và nó chỉ có trên dữ liệu nhỏ. Trên 8.830.345 bệnh nhân ở 32 bang, với chính sách có khoảng cách tới ngưỡng, khi cả hai bên cùng bỏ các ô nhỏ hơn mức nhiễu thì đều sai khoảng 0,1% (TN12).
+1. *"Sai 9,3% so với 32,2%" không phải kết luận chung.* Phần lớn khoảng cách do cách chia ngân sách trong mã của bài B, và nó chỉ có trên dữ liệu nhỏ. Trên 8.830.345 hồ sơ ở 32 bang, với 5 chính sách có khoảng cách tới ngưỡng, khi cả hai bên cùng bỏ các ô nhỏ hơn mức nhiễu thì đều sai khoảng 0,1% (TN12).
 2. *Bản trước của DSV+ có lỗi thiết kế.* Nhiễu tạo ra "nhóm ma" ở những ô không có ai. Trên dữ liệu Mexico nó báo sai k-ẩn danh (tuổi, giới) trong 97% số lần. k-ẩn danh nay thuộc loại phải gộp chính xác, các chỉ số tỉ lệ thì bỏ ô nhỏ hơn mức nhiễu.
 3. *Bảo đảm riêng tư của bản trước chỉ đúng khi mọi bên có mặt và không ai thông đồng.* Thiếu 1 trong 4 bệnh viện thì ε = 0,2 thật ra là 0,395. Đã sửa (mệnh đề M4, TN11).
 4. *Hai chính sách viết ngược: đứng vững*, và có thêm bằng chứng từ lịch sử mã của tác giả (TN7b).
@@ -14,13 +14,14 @@ Bản này kiểm lại các kết luận mạnh nhất của bản trước, th
 1. *Lỗi mã:* hai chính sách nhiều cột trên cùng một tập cột (A → B cùng với B → A, hoặc k-ẩn danh trên A, B cùng với A → B) đè lên nhau, và chính sách bị đè có thể đạt sai. Đã sửa, và mã nay báo lỗi nếu một biểu đồ không đếm đủ số dòng. Không thí nghiệm nào ở đây dùng bộ chính sách trùng tập cột; chạy lại TN8, TN9a, TN9c, TN9d, TN10, TN11 và TN12 cho đúng các tỉ lệ và kết luận cũ (12f chạy với hạt giống khác, vẫn 0 kết luận sai). TN9b chỉ đo tốc độ nên không chạy lại.
 2. *Lỗi mã:* khi thiếu bên, luật dùng toán tử "khác" (`neq`) có thể bị kết luận đạt quá sớm. Đã sửa; không thí nghiệm nào ở đây dùng toán tử đó.
 3. *Lời phát biểu* của M5, M6 và M7 đã được viết lại cho chặt hơn. Kiểm thử cho hai lỗi trên: `src/test_ext.py`.
+4. *Vòng soát thứ hai, cùng ngày, không đổi số đo nào:* (a) nhiễu `√2/ε` và lợi thế √P chỉ đúng khi số bên góp nhiễu bằng đúng h; đặt h = P/2 để chịu được bên vắng thì nhiễu lớn hơn √2 lần và lợi thế còn khoảng √(P/2) (5.6, M4, M5, TN12d). (b) 262/262 là đúng tổng của **các bên đã gửi**, không phải của mọi bên. (c) Dòng dữ liệu Mexico là hồ sơ, không chắc mỗi hồ sơ là một người riêng. (d) Trên dữ liệu Mexico hai cách chỉ gần 0 khi cùng bỏ ô nhỏ.
 
 **Phạm vi đóng góp.** DSV+ nối chính sách ODRL với các kỹ thuật đếm, gộp an toàn và nhiễu đã biết [1, 2, 10, 11]. Chúng tôi không nhận các công thức nền ở mục 5 là mới; phần của chúng tôi là đường nối từ chính sách tới chúng, cài đặt, và phép đo.
 
 ## 1. Kết quả chính
 | Câu hỏi | Kết quả đo |
 |---|---|
-| Planner có nhanh hơn được không? | 1.620 toán tử, mỗi lúc một tiến trình: 512 s (repo hiện nay), 270 s (bản tháng 11/2024), **2,6 s** (DSV+). Không so số giây này với bài báo (xem TN3). Kế hoạch sinh ra giống hệt, trừ một lỗi luật được sửa (TN2D). |
+| Planner có nhanh hơn được không? | 1.620 toán tử, mỗi lúc một tiến trình: 512 s (repo hiện nay), 270 s (bản tháng 11/2024), **2,6 s** (DSV+). Không so số giây này với bài báo (xem TN3). Kế hoạch trùng với planner gốc ở 32/32 phép so trên hai bộ chính sách nhỏ hơn (7 và 23 kế hoạch, không so ở cỡ 1.620), trừ một lỗi luật được sửa (TN2D). |
 | Vì sao planner gốc chậm? | 60% đến 90% thời gian là phân tích cú pháp SPARQL lặp lại, không phải khớp mẫu đồ thị như bài báo giải thích. |
 | So với công cụ khác, cùng 4 luật, 21.987.328 dòng | Mã gốc 129,7 s; Pandera 94,6 s; Great Expectations 37,8 s; pandas viết tay 29,2 s; **DSV+ pandas 15,8 s; DSV+ DuckDB 3,1 s** (4 luồng) hoặc 9,8 s (1 luồng). Nhanh hơn mã gốc 41,8 lần khi chỉ tính đọc và kiểm tra, 29,9 lần khi tính cả khởi động và lập kế hoạch. |
 | Dùng GPU thì sao? (máy K, một GPU T4, 21.987.328 dòng) | **DSV+ cuDF 0,85 s**, so với DSV+ DuckDB 6,72 s, DSV+ pandas 21,37 s, mã gốc 152,87 s trên cùng máy. Tính cả khởi động thì 3,4 s, và GPU chỉ có lợi từ khoảng 5,5 triệu dòng. |
@@ -30,9 +31,9 @@ Bản này kiểm lại các kết luận mạnh nhất của bản trước, th
 | Kết luận có đúng không? | 48 ca toán tử ODRL: mã gốc đúng 8, DSV+ đúng 48. Tám chính sách cấm cùng lúc: mã gốc kiểm tra sai ràng buộc cả 8. |
 | 32 chính sách trên một data product | Mã gốc 66,5 s; DSV+ pandas 1,3 s; DSV+ DuckDB 0,24 s. |
 | Thêm 1% dữ liệu vào 5,5 triệu dòng | Quét lại: 71 đến 77 s (mã gốc), khoảng 5 s (DSV+). Cộng dồn trạng thái: khoảng **0,05 s**. |
-| Chính sách của bài báo có đúng nghĩa không? | 0/6 tệp hợp chuẩn ODRL 2.2 hiện hành; DSV+ viết lại thì 6/6, kế hoạch không đổi. Hai chính sách **viết ngược**: p1v2 cho đạt 20/20 khi bảng lộ hẳn cột tuổi, p4 báo trượt mô hình công bằng tuyệt đối (TN7). |
-| Kiểm tra chung nhiều nơi mà không gom dữ liệu? | Lấy VÀ của từng nơi cho kết luận khác ở 2/10 chính sách (4 bệnh viện) và 3/10 (32 bang). Gộp an toàn cho đúng kết luận của hợp, kể cả khi có nơi mất kết nối (262/262 lần, TN11). |
-| Khi cần riêng tư vi phân thì hơn bài B bao nhiêu? | Tuỳ cỡ dữ liệu và loại chính sách. Với 5 chính sách có khoảng cách tới ngưỡng, UCI (920 bệnh nhân), ε = 1, so cùng cấu hình: cùng giữ ô nhỏ thì DSV+ sai 2,5%, bài B 10,7% (cấu hình có lợi nhất cho họ); cùng bỏ ô nhỏ thì 2,0% so với 12,2%. Trên 8,8 triệu bệnh nhân, cùng bỏ ô nhỏ: ngang nhau. Với 5 chính sách mà một bệnh nhân lật được, nhiễu DP không dùng được cho cả hai bên (UCI, ε = 1: sai từ 21% trở lên), phải gộp chính xác. Lý thuyết: khoảng cách cần có tới ngưỡng nhỏ hơn √P lần, P là số bên (TN12). |
+| Chính sách của bài báo có đúng nghĩa không? | 0/6 tệp hợp chuẩn ODRL 2.2 hiện hành; DSV+ viết lại thì 6/6, kế hoạch không đổi. Hai chính sách **viết ngược**: p1v2 cho đạt 20/20 khi bảng lộ hẳn cột tuổi, p4 báo trượt mô hình có tỉ lệ dự đoán dương bằng nhau giữa hai nhóm (TN7). |
+| Kiểm tra chung nhiều nơi mà không gom dữ liệu? | Lấy VÀ của từng nơi cho kết luận khác ở 2/10 chính sách (4 bệnh viện) và 3/10 (32 bang). Đủ mọi nơi thì gộp an toàn cho đúng kết luận của hợp. Có nơi mất kết nối thì cho đúng tổng của các nơi đã gửi (262/262 lần đủ ngưỡng, TN11); muốn nói về cả hợp phải biết chặn trên của phần thiếu, và có thể phải trả lời "chưa đủ căn cứ" (M7, TN12f). |
+| Khi cần riêng tư vi phân thì hơn bài B bao nhiêu? | Tuỳ cỡ dữ liệu và loại chính sách. Với 5 chính sách có khoảng cách tới ngưỡng, UCI (920 bệnh nhân), ε = 1, so cùng cấu hình: cùng giữ ô nhỏ thì DSV+ sai 2,5%, bài B 10,7% (cấu hình có lợi nhất cho họ); cùng bỏ ô nhỏ thì 2,0% so với 12,2%. Trên 8,8 triệu hồ sơ: cùng bỏ ô nhỏ thì cả hai gần 0; cùng giữ ô nhỏ thì cả hai sai 7,8% đến 9,4% (ε = 0,5 đến 2) và không hơn kém rõ. Với 5 chính sách mà một dòng có thể lật kết luận trong trường hợp xấu nhất, nhiễu DP không đáng tin (UCI, ε = 1: trung bình sai từ 21% trở lên), nên DSV+ gộp chính xác, và **kết luận công bố khi đó không có bảo đảm riêng tư vi phân**. Lý thuyết: khoảng cách cần có tới ngưỡng nhỏ hơn khoảng √P lần khi mọi bên góp nhiễu trung thực (h = P), khoảng √(P/2) lần khi chịu được một nửa số bên vắng (TN12). |
 | Dữ liệu thật, không nhân bản, 8.830.345 dòng, 40 cột | Mã gốc 86,1 s và 12,9 GiB; DSV+ DuckDB **2,3 s** và 0,5 GiB: 37,5 lần, hoặc 23,0 lần khi tính cả khởi động và lập kế hoạch (TN13). |
 | Thêm chính sách công bằng, k-ẩn danh, suy luận thuộc tính? | Thêm một luật SPARQL được 6 chỉ số, khớp thư viện độc lập 1.800/1.800. 9 chính sách trên 21.987.328 dòng: 9,8 s, pandas 46,9 s (TN9). |
 
@@ -60,7 +61,7 @@ Mỗi cải tiến bắt đầu từ một mục tiêu mà bài báo tự đặt
 - Cấu hình ghi trong `results/machine_*.json` (máy X) và `kaggle/results/machine_*.json` (máy K); TN3 và TN4 chạy trên cùng máy và môi trường.
 - **Dữ liệu:** CSV UPENN-GBM 671 dòng trong repo, nhân đôi như bài báo thành 671·2^k dòng.
 - **Dữ liệu thứ hai (TN8, TN9d):** UCI Heart Disease, 920 bệnh nhân, 4 bệnh viện, không nhân bản. Dùng bản CSV gộp đăng lại trên GitHub (mã băm ghi trong `exp8_federated.py`); một dòng của Hungary bị gắn nhầm Cleveland đã sửa lại, khớp số bệnh nhân mà UCI công bố.
-- **Dữ liệu thứ ba (TN12, TN13):** hồ sơ COVID-19 của Bộ Y tế Mexico, năm 2021, cập nhật 2022-08-09: 8.830.345 dòng, mỗi dòng một mã bệnh nhân riêng, 40 cột, 32 bang (bang của cơ sở y tế). Dùng bản đăng lại trên Hugging Face [14] (commit và mã băm ghi trong `exp12_robust.py`); chưa đối chiếu được với tệp gốc của Bộ Y tế. Nghĩa của các mã theo hướng dẫn [15]: 97 không áp dụng, 98 không rõ, 99 không khai; mã 98 và 99 được coi là thiếu.
+- **Dữ liệu thứ ba (TN12, TN13):** hồ sơ COVID-19 của Bộ Y tế Mexico, năm 2021, cập nhật 2022-08-09: 8.830.345 dòng, mỗi dòng một mã hồ sơ riêng (`ID_REGISTRO`; dữ liệu không cho biết hai hồ sơ có phải của cùng một người), 40 cột, 32 bang (bang của cơ sở y tế). Dùng bản đăng lại trên Hugging Face [14] (commit và mã băm ghi trong `exp12_robust.py`); chưa đối chiếu được với tệp gốc của Bộ Y tế. Nghĩa của các mã theo hướng dẫn [15]: 97 không áp dụng, 98 không rõ, 99 không khai; mã 98 và 99 được coi là thiếu.
 - **Mã gốc dùng để so** là bản chỉ sửa một lỗi: hai đoạn mã trùng `@id` `ab:Imp4Code` (không sửa thì p5 hỏng ngẫu nhiên). Trong TN3, planner gốc không sửa gì.
 
 | Thực nghiệm | Tệp kết quả | Số lần đo | Cách chạy |
@@ -158,13 +159,13 @@ Cách này là đủ và đúng cho mọi tổ hợp ràng buộc số trên cù
 ### 5.6. Riêng tư khi gộp giữa nhiều bên
 Có P bên, mỗi số đếm được cấp ngân sách ε, thêm hay bớt một bệnh nhân làm số đếm đổi nhiều nhất 1.
 - **Nhiễu tại chỗ (bài B):** mỗi bên cộng Laplace(1/ε). Tổng có độ lệch chuẩn `√(2P)/ε`, tăng theo số bên.
-- **DSV+:** mỗi bên cộng *một phần* nhiễu, là hiệu hai biến nhị thức âm [11], rồi che bằng mặt nạ của cộng an toàn [10]. Các mặt nạ triệt tiêu, tổng có đúng **một** nhiễu Laplace rời rạc, độ lệch chuẩn khoảng `√2/ε` dù P bằng bao nhiêu. Điều kiện để bảo đảm này đúng khi có bên vắng hoặc thông đồng nằm ở mệnh đề M4.
+- **DSV+:** mỗi bên cộng *một phần* nhiễu, là hiệu hai biến nhị thức âm [11], rồi che bằng mặt nạ của cộng an toàn [10]. Các mặt nạ triệt tiêu. Gọi h là số phần đủ thành một nhiễu và m là số bên thật sự góp: tổng có nhiễu với độ lệch chuẩn khoảng `√(m/h)·√2/ε`. Khi m = h thì đó là đúng **một** nhiễu Laplace rời rạc, khoảng `√2/ε` dù P bằng bao nhiêu. Chọn h nhỏ hơn P thì chịu được bên vắng hoặc thông đồng nhưng nhiễu lớn hơn; điều kiện nằm ở mệnh đề M4.
 - **Biểu đồ tần suất:** mỗi bệnh nhân nằm ở đúng một ô, nên các ô hợp *song song* và mỗi ô dùng trọn ε. Mã của bài B chia đều ε cho các ô.
 
 **Giới hạn không vượt được.** Với luật không dung thứ (0 dòng vi phạm là đạt, 1 dòng là trượt), mọi cơ chế ε-DP có một trong hai loại sai ít nhất `1/(1 + e^ε)`. Chứng minh: gọi α là xác suất báo trượt khi có 0 dòng, β là xác suất báo đạt khi có 1 dòng. Hai tập dữ liệu kề nhau nên `1 − β ≤ e^ε·α` và `1 − α ≤ e^ε·β`; cộng lại được `α + β ≥ 2/(1 + e^ε)`. Với ε = 1 là 26,9%. Vì vậy luật không dung thứ phải dùng gộp an toàn **chính xác** và chỉ công bố kết luận, còn nhiễu DP dành cho các con số được công bố. Mệnh đề M5 mở rộng kết quả này cho mọi chính sách.
 
 ### 5.7. Bảy mệnh đề dùng trong báo cáo
-Ký hiệu: D là bảng, mỗi dòng là một bệnh nhân; ⊎ là hợp có giữ lặp; P là số bên; hai bảng *kề nhau* nếu khác đúng một dòng (thêm hoặc bớt).
+Ký hiệu: D là bảng, mỗi dòng là một bệnh nhân (với dữ liệu Mexico: một hồ sơ; người có nhiều hồ sơ thì bảo đảm DP là cho từng hồ sơ); ⊎ là hợp có giữ lặp; P là số bên; hai bảng *kề nhau* nếu khác đúng một dòng (thêm hoặc bớt).
 
 **M1. Trạng thái gộp được, một lần quét là đủ.**
 *Giả định:* mỗi dòng nằm ở đúng một nơi (một bệnh nhân khám hai nơi sẽ bị đếm hai lần).
@@ -195,9 +196,9 @@ Ký hiệu: D là bảng, mỗi dòng là một bệnh nhân; ⊎ là hợp có 
 **M5. Khoảng cách lật quyết định chính sách nào dùng được với DP.**
 *Định nghĩa:* δ(D) là số dòng ít nhất phải thêm hay bớt để kết luận trên D đổi. Nó phụ thuộc vào bảng, không chỉ vào chính sách.
 *Giả định cho (b) và (c):* kết luận là so một số đếm với một ngưỡng cố định, và mỗi dòng thêm hay bớt trên đường từ bảng này sang bảng kia làm số đếm đổi đúng 1. Nếu δ dòng chỉ làm số đếm lệch d < δ thì phải thay δ bằng d.
-*Phát biểu:* (a) với hai bảng bất kỳ cách nhau δ dòng và có kết luận khác nhau, mọi cơ chế ε-DP sai với xác suất ít nhất 1/(1 + e^(δε)) trên một trong hai bảng. Muốn sai không quá β trên cả hai thì cần δ ≥ ln((1−β)/β)/ε. (b) Với một số đếm và ngưỡng đặt chính giữa, một nhiễu Laplace đạt mức sai β khi δ ≥ 2·ln(1/(2β))/ε, dù có bao nhiêu bên. (c) Nhiễu tại chỗ cần δ ≈ 2z√(2P)/ε, với z là phân vị chuẩn mức 1 − β.
+*Phát biểu:* (a) với hai bảng bất kỳ cách nhau δ dòng và có kết luận khác nhau, mọi cơ chế ε-DP sai với xác suất ít nhất 1/(1 + e^(δε)) trên một trong hai bảng. Muốn sai không quá β trên cả hai thì cần δ ≥ ln((1−β)/β)/ε. (b) Với một số đếm và ngưỡng đặt chính giữa, một nhiễu Laplace đạt mức sai β khi δ ≥ 2·ln(1/(2β))/ε, dù có bao nhiêu bên; ở M4 đó là trường hợp số bên góp m = h. (c) Nhiễu tại chỗ cần δ ≈ 2z√(2P)/ε, với z là phân vị chuẩn mức 1 − β.
 *Chứng minh:* (a) đi qua δ bảng kề nhau, tính chất DP cho 1 − β₁ ≤ e^(δε)·α₀ và 1 − α₀ ≤ e^(δε)·β₁, với α₀ và β₁ là xác suất sai trên hai bảng; cộng lại được α₀ + β₁ ≥ 2/(1 + e^(δε)). (b) P(Laplace(1/ε) ≥ m) = ½e^(−εm), cho bằng β thì m = ln(1/(2β))/ε, và mỗi phía cần m. (c) Tổng P nhiễu Laplace có phương sai 2P/ε², xấp xỉ chuẩn khi P lớn. ∎
-*Hệ quả 1:* ở β = 5%, (b) là 4,61/ε và (a) là 2,94/ε: một nhiễu chung cách tối ưu không quá 1,6 lần với mọi P (dưới 2 lần với mọi β < ½). Nhiễu tại chỗ kém hơn khoảng √P lần.
+*Hệ quả 1:* ở β = 5%, (b) là 4,61/ε và (a) là 2,94/ε: một nhiễu chung (m = h) cách tối ưu không quá 1,6 lần với mọi P (dưới 2 lần với mọi β < ½). Nhiễu tại chỗ kém hơn khoảng √P lần. Khi m > h, lợi thế này còn khoảng √h lần, vì tỉ số độ lệch chuẩn là √(2m)/√(2m/h) = √h.
 *Hệ quả 2:* với luật không dung thứ, **mọi bảng đạt** có δ(D) = 1, vì thêm một dòng vi phạm là trượt. Với k-ẩn danh, mọi bảng đạt mà miền công khai còn nhóm trống cũng vậy (thêm một người vào nhóm trống). Vì có những cặp bảng kề nhau với kết luận khác nhau như thế, không cơ chế DP nào đáng tin trên *mọi* bảng ở ε nhỏ. Điều này không nói rằng mọi bảng đều khó: bảng có 3 dòng vi phạm có δ(D) = 3, và bảng có hàng trăm dòng vi phạm thì nhiễu gần như không đổi được kết luận. Với chỉ số tỉ lệ, bảng nằm sát ngưỡng cũng có δ nhỏ, nhưng với cùng khoảng cách tương đối tới ngưỡng thì δ tăng theo số dòng. Riêng chênh lệch nhân khẩu chỉ như vậy khi đã quy ước bỏ qua nhóm quá nhỏ.
 *Hệ quả 3:* `fedsafe.release` chọn cách công bố theo **loại luật**, tức theo trường hợp xấu nhất, không tính δ(D). Chọn theo δ(D) của dữ liệu thật thì chính lựa chọn đó làm lộ dữ liệu.
 *Kiểm chứng:* TN8c (δ = 1), TN12a, TN12b, TN12d.
@@ -430,10 +431,10 @@ Hình: `figures/tn6_shacl_engines.png`.
 
 | Chính sách | Phát hiện | Kiểm chứng |
 |---|---|---|
-| p4 (công bằng) | Ngược chiều: đòi chênh lệch nhân khẩu **≥ 0,1**, trong khi càng thấp càng công bằng | Gọi đúng hàm fairlearn của bài báo với mô hình công bằng tuyệt đối: chênh lệch 0, chính sách báo trượt |
+| p4 (công bằng) | Ngược chiều: đòi chênh lệch nhân khẩu **≥ 0,1**, trong khi càng thấp càng công bằng | Gọi đúng hàm fairlearn của bài báo với mô hình có tỉ lệ dự đoán dương bằng nhau giữa hai nhóm: chênh lệch 0, chính sách báo trượt |
 | p1v2 (suy luận thành viên) | Không nói kẻ tấn công biết những cột nào | Mã trả về tỉ lệ đoán **sai** rồi đòi < 50. Bảng có sẵn bản sao cột tuổi: đạt 20/20 lần. Bảng độc lập với tuổi: chỉ đạt 9/20. Trên dữ liệu thật: trung vị 44,3 (36,3 đến 53,0) |
 | p5 (điều cấm) | Ràng buộc `≥ 10` thừa vì đã có `≥ 25` | Tính tập khoảng. Ngoài ra, đọc theo ODRL thì p5 cấm mọi bệnh nhân từ 25 tuổi; mã gốc lại chạy theo nghĩa ngược (mục 5.3) |
-| p1 và p3 | Mâu thuẫn trên cùng cột ID: p1 đòi rỗng hết, p3 đòi kiểu chuỗi | Cột ID rỗng hết đọc bằng pandas có kiểu float64, nên p1 đạt thì p3 trượt |
+| p1 và p3 | Mâu thuẫn trên cùng cột ID: p1 đòi rỗng hết, p3 đòi kiểu chuỗi | Theo cách mã gốc suy kiểu bằng pandas: cột ID rỗng hết có kiểu float64, nên p1 đạt thì p3 trượt. Bộ kiểm tra khác có thể không thấy mâu thuẫn, vì cột rỗng không có giá trị nào sai kiểu (TN6) |
 
 **Có phải tác giả cố ý không?** Đã kiểm lại trong lịch sử mã và sổ tay của chính họ:
 - *p4:* trước commit `9918558` (16/12/2024) chính sách là `FairnessDegree ≥ 99`, càng cao càng tốt. Commit đó đổi chỉ số sang `DemographicParity` và số sang `0,1` nhưng giữ nguyên `gteq`. Sổ tay `fairnessAssesment.ipynb` của họ in ra chênh lệch 0,027 cho mô hình của họ: khá công bằng, nhưng theo p4 hiện nay thì trượt. Nhiều khả năng đây là sót khi sửa.
@@ -535,7 +536,7 @@ DSV+ đọc phần đầu tệp thành bảng (mỗi tệp một dòng, thẻ đ
 ### TN11. Gộp an toàn khi có bên vắng hoặc thông đồng (M2, M3, M4)
 Bài B có một ưu điểm mà bản trước của DSV+ không có: các nơi không cần cùng trực tuyến. Ở bản trước, chỉ cần một trong bốn bên biến mất thì tổng thành số vô nghĩa (đúng 0/100 lần thử). Bản mới cài giao thức hai lớp mặt nạ của Bonawitz et al. [10]: khoá cặp X25519, mặt nạ ChaCha20, chia bí mật Shamir, mảnh khoá được mã hoá khi đi qua máy chủ (`src/fedsafe.py`).
 
-**11a. Đúng.** 600 lần chạy ngẫu nhiên, 3 đến 10 bên, ngưỡng và bên mất (trước hoặc sau khi gửi) chọn ngẫu nhiên: đủ ngưỡng thì **262/262** lần cho đúng tổng của các bên đã gửi, không đủ thì **338/338** lần từ chối. Không lần nào ra số sai.
+**11a. Đúng.** 600 lần chạy ngẫu nhiên, 3 đến 10 bên, ngưỡng và bên mất (trước hoặc sau khi gửi) chọn ngẫu nhiên: đủ ngưỡng thì **262/262** lần cho đúng tổng của các bên đã gửi (không phải của mọi bên; phần thiếu xử lý ở TN12f), không đủ thì **338/338** lần từ chối. Không lần nào ra số sai.
 
 **11b. Chi phí** (trung vị 3 lần, 1.000 khoá; bộ 10 chính sách ở TN12 cần chưa đến 1.000 khoá):
 
@@ -575,7 +576,7 @@ Vậy bản trước hứa nhiều hơn những gì nó bảo đảm. Bản mớ
 Đúng như M2: luật không dung thứ không sai chiều nào; tỉ lệ và k-ẩn danh chỉ sai theo chiều "quá khắt khe"; công bằng và suy luận thuộc tính sai theo cả hai chiều.
 
 ### TN12. Kết quả so với bài B có đứng vững không (M5, M6, M7)
-**Thiết kế.** Mười chính sách cùng cơ cấu với TN8, chạy trên UCI (920 bệnh nhân, 4 nơi) và trên hồ sơ COVID-19 Mexico (8.830.345 bệnh nhân, 32 bang). Bài B được thử với năm cấu hình, gồm cả những cấu hình có lợi hơn mã của họ. Kết luận thật trên hợp của Mexico:
+**Thiết kế.** Mười chính sách cùng cơ cấu với TN8, chạy trên UCI (920 bệnh nhân, 4 nơi) và trên dữ liệu COVID-19 Mexico (8.830.345 hồ sơ, 32 bang). Các nơi được mô phỏng trên một máy; ε ghi trong các bảng 12a đến 12c là của cả báo cáo; B1 đến B5 là cơ chế nhiễu của bài B do chúng tôi cài lại và cộng qua các nơi, không phải số của bài B. Bài B được thử với năm cấu hình, gồm cả những cấu hình có lợi hơn mã của họ. Kết luận thật trên hợp của Mexico:
 
 | Chính sách | Giá trị trên hợp | Hợp | Số bang đạt | VÀ của 32 bang |
 |---|---|---|---|---|
@@ -621,8 +622,8 @@ Dữ liệu thật có lỗi thật: 3.641 người được ghi trên 120 tuổ
 | **D3. D1, thêm bỏ ô nhỏ hơn mức nhiễu** | 53,2% | 60,6% | 58,1% | 30,2% | 29,6% | 29,4% |
 
 - **Loại thứ nhất, dữ liệu nhỏ:** DSV+ hơn rõ khi so cùng cấu hình. UCI, ε = 1: cùng giữ ô nhỏ, D1 sai 2,5% và B4 sai 10,7%; cùng bỏ ô nhỏ, D3 sai 2,0% và B5 sai 12,2%. Kết quả này chỉ cho 5 chính sách của bảng thứ nhất. Với 5 chính sách của bảng thứ hai, cũng ở UCI và ε = 1, D1 sai 21,1% và B4 28,6%, còn D3 sai 60,6% và B5 58,0%: bỏ ô nhỏ làm cả hai bên tệ hơn, vì nó che mất chính các nhóm nhỏ mà k-ẩn danh phải tìm.
-- **Loại thứ nhất, dữ liệu lớn:** khi cả hai cùng bỏ ô nhỏ hơn mức nhiễu (B5 và D3) thì ngang nhau. Không bỏ ô nhỏ thì cả hai đều sai vì nhóm ma: một nhóm giới tính không có ai được nhiễu cho vài người, và tỉ lệ nhập viện của nhóm đó là ngẫu nhiên.
-- **Loại thứ hai:** không cơ chế DP nào dùng được, và DSV+ có lúc còn sai nhiều hơn (Mexico, ε = 2: D1 28,9% so với B4 19,1%). M5 nói đây là giới hạn chung, không phải do cài đặt. DSV+ nay tự chọn gộp chính xác cho loại này (`fedsafe.release`) và sai 0%; đổi lại, kết luận công bố không được DP bảo vệ.
+- **Loại thứ nhất, dữ liệu lớn:** khi cả hai cùng bỏ ô nhỏ hơn mức nhiễu (B5 và D3) thì đều gần 0. Giữ ô nhỏ thì B4 sai 9,3% và D1 7,8% ở ε = 1, còn ở ε = 0,5 thì ngược lại, 8,6% và 9,4%, nên không bên nào hơn rõ. Toàn bộ phần sai này đến từ một chính sách, chênh lệch tỉ lệ nhập viện theo giới, vì nhóm ma: một nhóm giới tính không có ai được nhiễu cho vài người, và tỉ lệ nhập viện của nhóm đó là ngẫu nhiên.
+- **Loại thứ hai:** không cơ chế DP nào đáng tin trên mọi bảng, và DSV+ có lúc còn sai nhiều hơn (Mexico, ε = 2: D1 28,9% so với B4 19,1%). Từng luật thì khác nhau nhiều: `cấm EDAD > 120` không cơ chế nào sai, còn `cấm nam mang thai` sai gần một nửa. Cận dưới ở M5 áp cho *ít nhất một trong hai* bảng của một cặp, không áp cho từng bảng hay cho các số trung bình ở đây. DSV+ nay chọn gộp chính xác cho loại này theo loại luật (`fedsafe.release`) và sai 0% khi đủ mọi bên; đổi lại, **kết luận công bố không có bảo đảm DP**.
 
 **12b. Theo cỡ dữ liệu.** Lấy một ngày (27.621 người), một tuần, một tháng, cả năm của Mexico, ε = 2, loại thứ nhất: D3 sai 0,1%, 0,1%, 0,1%, 0,2%; B5 sai 0,1%, 0,1%, 0,1%, 0,3%. Từ khoảng 27 nghìn người trở lên, bộ chính sách này không còn phân biệt được hai cách.
 
@@ -635,7 +636,7 @@ Dữ liệu thật có lỗi thật: 3.641 người được ghi trên 120 tuổ
 | Mexico | tại chỗ | 0,00% | 0,00% | 0,00% | 0,00% |
 | Mexico | DSV+ | 0,00% | 0,00% | 0,00% | 0,00% |
 
-Ở ε mặc định của họ (3) hai bên đều sai 0%. **Với mục đích mà bài B đặt ra, cơ chế của họ là đủ tốt**; DSV+ chỉ hơn khi dữ liệu nhỏ và ε nhỏ.
+Ở ε mặc định của họ (3) hai bên đều sai 0%. **Với mục đích mà bài B đặt ra, cơ chế của họ là đủ tốt**; với loại phép kiểm này, trên hai bộ dữ liệu đã thử, DSV+ chỉ hơn khi dữ liệu nhỏ và ε nhỏ.
 
 **12d. Khoảng cách tới ngưỡng cần có để sai không quá 5%** (số dòng, ε = 0,2 mỗi số đếm). Đây là phát biểu không phụ thuộc vào bộ dữ liệu hay cách chọn chính sách:
 
@@ -648,7 +649,7 @@ Dữ liệu thật có lỗi thật: 3.641 người được ghi trên 120 tuổ
 | 32 | 65,6 (65,8) | 12 (11,5) | 5,5 | 5,7 | 7,4 |
 | 225 | 183,3 (174,5) | 12 (11,5) | 15,3 | 15,0 | 7,4 |
 
-Dòng cuối là 225 cặp (bang, hệ thống y tế) có thật. Với 32 bang, nhiễu tại chỗ cần cách ngưỡng khoảng 66 dòng, DSV+ 12 dòng. So với 920 bệnh nhân thì khác biệt này lớn, so với 8,8 triệu thì không đáng kể.
+Dòng cuối là 225 cặp (bang, hệ thống y tế) có thật. Với 32 bang, nhiễu tại chỗ cần cách ngưỡng khoảng 66 dòng, DSV+ 12 dòng. Cột DSV+ ở đây là trường hợp h = P (mọi bên góp nhiễu trung thực). Nếu đặt h = P/2 để chịu được một nửa số bên vắng hoặc thông đồng, DSV+ cần 17 dòng khi mọi bên có mặt (tính từ hàm khối, `fedsafe.gap`), tức vẫn ít hơn nhiễu tại chỗ khoảng 3,9 lần ở 32 bang, và 1,4 lần ở 4 bên. So với 920 bệnh nhân thì khác biệt này lớn, so với 8,8 triệu hồ sơ thì không đáng kể.
 
 Hình: `figures/tn12_robust.png`.
 
@@ -664,7 +665,7 @@ Hình: `figures/tn12_robust.png`.
 Với UCI, thiếu một trong bốn bệnh viện là thiếu 13% đến 33% dữ liệu, nên phần lớn câu trả lời phải là chưa đủ căn cứ. Với Mexico, thiếu một bang vẫn kết luận được 75% số câu hỏi.
 
 ### TN13. Bốn luật của TN1 trên dữ liệu thật, không nhân bản
-TN1 theo bài báo nên nhân đôi 671 dòng nhiều lần; mỗi cột chỉ có vài trăm giá trị khác nhau. TN13 dùng 8.830.345 dòng thật, 40 cột, 8.830.345 mã bệnh nhân khác nhau (tệp CSV 1,43 GB). Chỉ đổi tên hai cột để mã gốc chạy nguyên vẹn.
+TN1 theo bài báo nên nhân đôi 671 dòng nhiều lần; mỗi cột chỉ có vài trăm giá trị khác nhau. TN13 dùng 8.830.345 dòng thật, 40 cột, 8.830.345 mã hồ sơ khác nhau (tệp CSV 1,43 GB). Chỉ đổi tên hai cột để mã gốc chạy nguyên vẹn.
 
 | Công cụ | Thời gian, trung vị (nhỏ nhất đến lớn nhất) | So với mã gốc | Bộ nhớ đỉnh |
 |---|---|---|---|

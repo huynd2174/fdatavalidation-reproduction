@@ -107,6 +107,13 @@ def loss(eps, r, K=None):
     return float(np.abs(np.diff(np.log(g))).max())
 
 
+def gap(eps, r, beta=.05):
+    """Khoảng cách nhỏ nhất (số dòng, một phía) để nhiễu của r = m/h phần đẩy số đếm qua ngưỡng với xác suất <= beta. r = 1: đúng một nhiễu."""
+    from scipy.stats import nbinom
+    K = int(80 / eps) + 50; f = nbinom.pmf(np.arange(K), r, 1 - math.exp(-eps)); tail = np.array([f[k:] @ f[:K - k] for k in range(K)])[::-1].cumsum()[::-1]
+    return int(np.argmax(tail <= beta))
+
+
 # ---------------------------------------------------------------- 4. kết luận khi thiếu bên
 def bounds(plan, st, m, cells=None):
     """{chính sách: (thấp nhất, cao nhất)} của giá trị trên hợp đầy đủ, biết các bên vắng có tổng cộng 0..m dòng. cells: {bộ cột: số ô trong miền công khai}."""
