@@ -1,0 +1,36 @@
+# Hình 14b với trang nhớ lớn (THP) đặt như mặc định của Debian 12, hệ điều hành trong log của tác giả. Lý do và cách chấm nằm ở cuối TIEU-CHI.md.
+name: chung minh, bo nho nhu Debian 12
+on:
+  push:
+    branches: [chung-minh]
+    paths: [".github/workflows/chung-minh-debian.yml"]
+permissions: {contents: write}
+defaults: {run: {shell: bash}}
+jobs:
+  mac-dinh-cua-debian:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đọc cấu hình trong chính gói nhân 6.1.0-26-amd64 của Debian
+        run: |
+          O=$PWD/work/debian-kernel; mkdir -p $O; cd $O
+          H=$(curl -fsSL "https://snapshot.debian.org/mr/binary/linux-image-6.1.0-26-amd64-unsigned/" | tee phien-ban.json | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['binary_version'])"); echo "$H"
+          S=$(curl -fsSL "https://snapshot.debian.org/mr/binary/linux-image-6.1.0-26-amd64-unsigned/$H/binfiles?fileinfo=1" | python3 -c "import json,sys;d=json.load(sys.stdin);print(next(r['hash'] for r in d['result'] if r['architecture']=='amd64'))")
+          curl -fsSL "https://snapshot.debian.org/file/$S" -o k.deb; dpkg-deb --info k.deb | grep -E "Package|Version" | tee goi.txt; dpkg-deb --fsys-tarfile k.deb | tar xO --wildcards './boot/config-*' > config.txt; rm k.deb
+          grep TRANSPARENT_HUGEPAGE config.txt | tee thp.txt; mv config.txt config-6.1.0-26-amd64.txt
+      - if: always()
+        run: bash .github/giu-lai.sh work/debian-kernel
+  hinh-14b-linux-thp:
+    strategy: {fail-fast: false, matrix: {may: [1, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/dung-python.sh
+      - name: Hai script gốc của tác giả, THP bật cho mọi tiến trình
+        run: |
+          . .github/chay.env; T=/sys/kernel/mm/transparent_hugepage; echo always | sudo tee $T/enabled; O=$PWD/work/14b-thp-${{ matrix.may }}; mkdir -p $O; grep . $T/enabled $T/defrag | tee $O/thp.txt
+          export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w; cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py $O $REPS $NF $NS
+      - if: always()
+        run: bash .github/giu-lai.sh work/14b-thp-${{ matrix.may }}

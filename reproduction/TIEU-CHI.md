@@ -49,3 +49,9 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 - **Cách làm:** xin 12 máy GitHub; máy nào không phải EPYC 7763 thì dừng ngay và được ghi lại. Mỗi máy đúng loại chạy Hình 14b 3 lần, Hình 14a 10 lần và Hình 14c ở 10 mốc.
 - **Cách chấm:** gộp mọi lần chạy của các máy mới, không gộp 3 máy cũ; báo trung vị, thấp nhất, cao nhất. Trung vị của mọi loại CPU vẫn được nêu bên cạnh.
 - 16h48: đợt xin đầu chỉ có 1 trên 12 máy là EPYC 7763. Xin thêm từng đợt cho tới khi có ít nhất 3 máy đúng loại; chưa có số đo nào khi quyết định điều này.
+
+## Đo thêm Hình 14b với bộ nhớ đặt như Debian 12, viết 16h59 ngày 29/12/2026, trước khi chạy
+- **Vì sao:** log của tác giả ghi nhân `6.1.0-26-amd64` của Debian 12. Debian bật trang nhớ lớn (THP) cho mọi tiến trình, Ubuntu của GitHub thì không (job `mac-dinh-cua-debian` đọc cấu hình trong chính gói nhân đó để kiểm tra). Phép đo xen kẽ trên một máy Intel Xeon 8573C (4 vòng) cho thấy bật THP làm framework nhanh hơn 15% ở 343.552 dòng và 18% ở 1.374.208 dòng, còn RDFValidator gần như không đổi (1%).
+- **Đã biết trước khi chạy:** thay đổi này sẽ làm tỉ số tăng khoảng 17%. Vì vậy có máy sẽ tới gần 1.782 hơn, và có máy (EPYC 7763) có thể vượt quá. Cả hai trường hợp đều phải báo.
+- **Cách làm và cách chấm:** 9 máy Linux x 3 lần, giống hệt lần đo chính thức, chỉ khác THP. Báo riêng thành loại máy "GitHub Linux, THP như Debian", không trộn với lần đo chính thức, và không bỏ lần nào.
+- **Chưa chắc:** tác giả có giữ mặc định của Debian không thì không kiểm tra được.
