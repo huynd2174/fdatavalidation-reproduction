@@ -1,0 +1,12 @@
+{
+ "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+ "cores": 4,
+ "ram_gb": 11.7,
+ "python": "3.11.9",
+ "rdflib": "7.0.0",
+ "pandas": "2.2.2",
+ "numpy": "2.1.0",
+ "repo_commit": "9b88655",
+ "system": "Linux 6.8.0-155-generic x86_64",
+ "python_build": "3.11.9 (main, Dec 29 2026, 09:04:53) [GCC 13.3.0]"
+}

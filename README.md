@@ -41,6 +41,7 @@ Chạy đầy đủ dễ nhất là trên Kaggle: mở [reproduction_kaggle.ipyn
 | Hình 14c | `e4_ecosystem.py` |
 | Tìm nguyên nhân lệch số giây | `e10_cause_probe.py`, `e11_build_python.sh`, `e13_cause_table.py`, `e15_one_machine_factor.py` |
 | Số chính xác của Hình 14a, và các phiên bản mã | `e16_digitize_fig14a.py`, `e17_policy_times_versions.py` |
+| Hình 14a: lần chạy đầu, cỡ đồ thị, trang nhớ lớn | `e34_fig14a_conditions.py`, `e35_fig14a_effects.py` |
 | Đo xen kẽ trong cùng một buổi | `e18_interleaved.sh`, `e19_ratios_between_workloads.py`, `e20_headline_interleaved.sh` |
 | Đo trên máy GitHub và laptop, so từng cỡ với bài báo | `e21_other_machine.py`, `e26_compare_machines.py`, `.github/workflows/other-machines.yml` |
 | Lần đo công khai 29/12/2026: chạy nguyên script gốc, chấm, so từng điểm, vẽ hình | `e27_original_scripts.py`, `e28_fig13a_as_printed.py`, `e29_verdicts.py`, `e30_figures.py`, `e31_every_point.py`, `e33_added_runs.py`, `.github/workflows/` |

@@ -26,6 +26,7 @@ run so_cac_may             "$B/main/bin/python" e26_compare_machines.py "$B/repo
 K="$C/reproduction_copy/results/chung_minh/tho"; mkdir -p "$C/chung_minh"
 run cham_lan_do_chinh_thuc "$B/main/bin/python" e29_verdicts.py "$K" "$B/repo" "$C/chung_minh"
 run cham_lan_do_them       "$B/main/bin/python" e29_verdicts.py "$K" "$B/repo" "$C/chung_minh" added
+run hinh_14a_dieu_kien     "$B/main/bin/python" e35_fig14a_effects.py "$K" "$C/chung_minh/fig14a_conditions_effects.csv"
 run so_tung_diem           "$B/main/bin/python" e31_every_point.py "$K" "$B/repo" "$C/chung_minh"
 run xac_nhan_epyc_7763     "$B/main/bin/python" e33_added_runs.py "$K" "$K" "$B/repo" "$C/chung_minh" "$C/chung_minh"
 ) &
