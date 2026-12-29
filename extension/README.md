@@ -25,7 +25,7 @@ Bản này kiểm lại các kết luận mạnh nhất của bản trước, th
 | Thêm 1% dữ liệu vào 5,5 triệu dòng | Quét lại: 71 đến 77 s (mã gốc), khoảng 5 s (DSV+). Cộng dồn trạng thái: khoảng **0,05 s**. |
 | Chính sách của bài báo có đúng nghĩa không? | 0/6 tệp hợp chuẩn ODRL 2.2 hiện hành; DSV+ viết lại thì 6/6, kế hoạch không đổi. Hai chính sách **viết ngược**: p1v2 cho đạt 20/20 khi bảng lộ hẳn cột tuổi, p4 báo trượt mô hình công bằng tuyệt đối (TN7). |
 | Kiểm tra chung nhiều nơi mà không gom dữ liệu? | Lấy VÀ của từng nơi cho kết luận khác ở 2/10 chính sách (4 bệnh viện) và 3/10 (32 bang). Gộp an toàn cho đúng kết luận của hợp, kể cả khi có nơi mất kết nối (262/262 lần, TN11). |
-| Khi cần riêng tư vi phân thì hơn bài B bao nhiêu? | Tuỳ cỡ dữ liệu. Chính sách có khoảng cách tới ngưỡng, so với cấu hình có lợi nhất cho bài B: 920 bệnh nhân, ε = 1: sai 2,0% so với 10,7%; 8,8 triệu bệnh nhân: ngang nhau. Lý thuyết: khoảng cách cần có tới ngưỡng nhỏ hơn √P lần, P là số bên (TN12). |
+| Khi cần riêng tư vi phân thì hơn bài B bao nhiêu? | Tuỳ cỡ dữ liệu và loại chính sách. Với 5 chính sách có khoảng cách tới ngưỡng, UCI (920 bệnh nhân), ε = 1, so cùng cấu hình: cùng giữ ô nhỏ thì DSV+ sai 2,5%, bài B 10,7% (cấu hình có lợi nhất cho họ); cùng bỏ ô nhỏ thì 2,0% so với 12,2%. Trên 8,8 triệu bệnh nhân, cùng bỏ ô nhỏ: ngang nhau. Với 5 chính sách mà một bệnh nhân lật được, nhiễu DP không dùng được cho cả hai bên (UCI, ε = 1: sai từ 21% trở lên), phải gộp chính xác. Lý thuyết: khoảng cách cần có tới ngưỡng nhỏ hơn √P lần, P là số bên (TN12). |
 | Dữ liệu thật, không nhân bản, 8.830.345 dòng, 40 cột | Mã gốc 86,1 s và 12,9 GiB; DSV+ DuckDB **2,3 s** và 0,5 GiB (TN13). |
 | Thêm chính sách công bằng, k-ẩn danh, suy luận thuộc tính? | Thêm một luật SPARQL được 6 chỉ số, khớp thư viện độc lập 1.800/1.800. 9 chính sách trên 21.987.328 dòng: 9,8 s, pandas 46,9 s (TN9). |
 
@@ -610,7 +610,7 @@ Dữ liệu thật có lỗi thật: 3.641 người được ghi trên 120 tuổ
 | D2. DSV+, chịu được 1/4 số bên vắng hoặc thông đồng | 29,4% | 21,6% | 19,2% | 23,3% | 26,7% | 28,8% |
 | **D3. D1, thêm bỏ ô nhỏ hơn mức nhiễu** | 53,2% | 60,6% | 58,1% | 30,2% | 29,6% | 29,4% |
 
-- **Loại thứ nhất, dữ liệu nhỏ:** DSV+ hơn rõ. Ở ε = 1 và so với B4, là 2,0% với 10,7%.
+- **Loại thứ nhất, dữ liệu nhỏ:** DSV+ hơn rõ khi so cùng cấu hình. UCI, ε = 1: cùng giữ ô nhỏ, D1 sai 2,5% và B4 sai 10,7%; cùng bỏ ô nhỏ, D3 sai 2,0% và B5 sai 12,2%. Kết quả này chỉ cho 5 chính sách của bảng thứ nhất. Với 5 chính sách của bảng thứ hai, cũng ở UCI và ε = 1, D1 sai 21,1% và B4 28,6%, còn D3 sai 60,6% và B5 58,0%: bỏ ô nhỏ làm cả hai bên tệ hơn, vì nó che mất chính các nhóm nhỏ mà k-ẩn danh phải tìm.
 - **Loại thứ nhất, dữ liệu lớn:** khi cả hai cùng bỏ ô nhỏ hơn mức nhiễu (B5 và D3) thì ngang nhau. Không bỏ ô nhỏ thì cả hai đều sai vì nhóm ma: một nhóm giới tính không có ai được nhiễu cho vài người, và tỉ lệ nhập viện của nhóm đó là ngẫu nhiên.
 - **Loại thứ hai:** không cơ chế DP nào dùng được, và DSV+ có lúc còn sai nhiều hơn (Mexico, ε = 2: D1 28,9% so với B4 19,1%). M5 nói đây là giới hạn chung, không phải do cài đặt. DSV+ nay tự chọn gộp chính xác cho loại này (`fedsafe.release`) và sai 0%; đổi lại, kết luận công bố không được DP bảo vệ.
 

@@ -183,10 +183,10 @@ def tn12():
     lines(ax[0], z, {"l": C["original"], "d": C["dsv_pandas"]}, {"l": "Nhiễu ở từng nơi (cách của bài B)", "d": "DSV+: một nhiễu cho cả tổng"}, " dòng")
     ax[0].plot(d.index, d.any_dp_lower_bound, ls="--", lw=1.5, color="#6b6b6b", label="Cận dưới của mọi cơ chế DP (M5)"); ax[0].set_xscale("log", base=2); logfmt(ax[0], "x"); ax[0].set_ylim(0); ax[0].margins(x=.14); ax[0].set_title("Khoảng cách tới ngưỡng cần có để sai ≤ 5%, ε = 0,2"); ax[0].set_xlabel("Số bên tham gia"); ax[0].set_ylabel("Số dòng"); ax[0].legend(fontsize=11, loc="upper left")
     import numpy as np
-    K = [("UCI", 1, "UCI, 920 người\nε = 1"), ("UCI", 2, "UCI, 920 người\nε = 2"), ("Mexico", 1, "Mexico, 8,8 triệu\nε = 1"), ("Mexico", 2, "Mexico, 8,8 triệu\nε = 2")]; M = {"B4": ("Cách của bài B, không bỏ ô nhỏ", "#e2a14c"), "B5": ("Cách của bài B, bỏ ô nhỏ hơn mức nhiễu", C["original"]), "D3": ("DSV+, bỏ ô nhỏ hơn mức nhiễu", C["dsv_pandas"])}
+    K = [("UCI", 1, "UCI, 920 người\nε = 1"), ("UCI", 2, "UCI, 920 người\nε = 2"), ("Mexico", 1, "Mexico, 8,8 triệu\nε = 1"), ("Mexico", 2, "Mexico, 8,8 triệu\nε = 2")]; M = {"B4": ("Bài B, giữ ô nhỏ", "#9cc3f5"), "D1": ("DSV+, giữ ô nhỏ", "#f9b993"), "B5": ("Bài B, bỏ ô nhỏ hơn mức nhiễu", C["original"]), "D3": ("DSV+, bỏ ô nhỏ hơn mức nhiễu", C["dsv_pandas"])}
     for j, (k, (n, c)) in enumerate(M.items()):
-        v = [a[(a.data == x) & (a.report_eps == e) & a.mechanism.str.startswith(k)].wrong_pct.mean() for x, e, _ in K]; b = ax[1].bar(np.arange(4) + (j - 1) * .27, v, .25, color=c, label=n); ax[1].bar_label(b, [f"{i:.1f}".replace(".", ",") for i in v], fontsize=10, padding=2)
-    ax[1].set_xticks(range(4), [i[2] for i in K], fontsize=10); ax[1].set_title("Kết luận sai, 5 chính sách có khoảng cách tới ngưỡng"); ax[1].set_ylabel("Tỉ lệ kết luận sai (%)"); ax[1].legend(fontsize=11); fig.tight_layout(); fig.savefig(FIG / "tn12_robust.png", dpi=170); plt.close(fig)
+        v = [a[(a.data == x) & (a.report_eps == e) & a.mechanism.str.startswith(k)].wrong_pct.mean() for x, e, _ in K]; b = ax[1].bar(np.arange(4) + (-.33, -.12, .12, .33)[j], v, .2, color=c, label=n); ax[1].bar_label(b, [f"{i:.1f}".replace(".", ",") for i in v], fontsize=9, padding=2)
+    ax[1].set_xticks(range(4), [i[2] for i in K], fontsize=10); ax[1].set_title("Kết luận sai, 5 chính sách có khoảng cách tới ngưỡng"); ax[1].set_ylabel("Tỉ lệ kết luận sai (%)"); ax[1].set_ylim(0, 16.5); ax[1].legend(fontsize=10.5, ncol=2, loc="upper center"); fig.tight_layout(); fig.savefig(FIG / "tn12_robust.png", dpi=170); plt.close(fig)
 
 
 for fn in (tn1, tn2, tn3, tn4, tn5, tn6, tn8, tn12): fn()
