@@ -1,0 +1,31 @@
+# Phép thử xác nhận, viết sau khi thấy 3 máy AMD EPYC 7763 cho 1.739 đến 1.829 lần: máy mới cùng loại CPU có ra lại không? Giả thuyết và cách chấm nằm ở cuối TIEU-CHI.md.
+name: xac nhan tren AMD EPYC 7763
+on:
+  push:
+    branches: [chung-minh]
+    paths: [".github/workflows/xac-nhan-7763.yml"]
+permissions: {contents: write}
+defaults: {run: {shell: bash}}
+jobs:
+  xac-nhan:
+    strategy: {fail-fast: false, matrix: {may: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: GitHub cấp CPU nào? Khác 7763 thì dừng, và vẫn ghi lại
+        id: cpu
+        run: |
+          O=work/xn-${{ matrix.may }}; mkdir -p $O; grep -m1 "model name" /proc/cpuinfo | tee $O/cpu.txt; grep -q 7763 $O/cpu.txt && echo dung=1 >> $GITHUB_OUTPUT || echo dung=0 >> $GITHUB_OUTPUT
+      - if: steps.cpu.outputs.dung == '1'
+        run: bash .github/dung-python.sh ml
+      - name: Hình 14b, hai script gốc, 3 lần
+        if: steps.cpu.outputs.dung == '1'
+        run: |
+          . .github/chay.env; export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w; O=$PWD/work/xn-${{ matrix.may }}; cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py $O $REPS $NF $NS
+      - name: Hình 14a 10 lần, Hình 14c ở 10, 20, ... data product
+        if: steps.cpu.outputs.dung == '1'
+        run: |
+          export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/xn-${{ matrix.may }}; cd reproduction/scripts; E2_REPS=10 ../../work/ml/bin/python e2_policy_times.py; ../../work/main/bin/python e4_ecosystem.py muoi $(seq -s, 10 10 100) nov2024
+      - if: always()
+        run: bash .github/giu-lai.sh work/xn-${{ matrix.may }}

@@ -42,3 +42,9 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 - 16h32 ngày 29/12/2026: thêm một phép đo ngoài bảng ban đầu: Hình 14a (2 x 10 lần) và Hình 14c (2 lượt, 10 đến 100 data product) trong máy ảo Linux trên máy Intel thế hệ 8. Lý do: macOS cho số dao động mạnh (hai lượt Hình 14c lệch nhau tới 1,9 lần), còn tác giả dùng Linux. Thêm sau khi đã thấy số trên macOS, nên khi chấm phải ghi rõ là đo thêm.
 - 16h45 ngày 29/12/2026, sau khi đã thấy số của một số máy: soát độc lập chỉ ra rằng script chấm tính hệ số góc của framework chỉ từ 85.888 dòng, trong khi tiêu chí ở trên không ghi mốc nào. Đã sửa: mức được xếp theo **mọi cỡ**, đúng chữ của tiêu chí; hệ số góc từ 85.888 dòng chỉ in ra để tham khảo.
 - Cùng lúc: script chấm nay in số lần chạy tìm thấy so với dự kiến và liệt kê lần chạy thiếu, và mỗi dòng ghi loại máy đạt mức đó. Các dòng "Tương đương" có thể đạt trên những loại máy khác nhau, nên không được đọc thành "một máy khớp mọi số". "Trùng một phần" là nhãn thêm cho giá trị rời rạc chỉ giống bài báo ở một số lần chạy.
+
+## Phép thử xác nhận trên AMD EPYC 7763, viết 16h46 ngày 29/12/2026, trước khi chạy
+- **Vì sao:** trong 8 máy Linux đã xong của lần đo chính thức, 3 máy có CPU AMD EPYC 7763 cho trung vị 1.795, 1.792 và 1.792 lần ở 343.552 dòng (cả 9 lần chạy từ 1.739 đến 1.829), bài báo 1.782. Các CPU khác cho 1.350 đến 1.752 lần. Nhận ra loại CPU này là sau khi đã xem số, nên cần đo lại trên máy mới.
+- **Giả thuyết:** máy mới có cùng loại CPU cho tỉ số có trung vị lệch không quá 5% so với 1.782.
+- **Cách làm:** xin 12 máy GitHub; máy nào không phải EPYC 7763 thì dừng ngay và được ghi lại. Mỗi máy đúng loại chạy Hình 14b 3 lần, Hình 14a 10 lần và Hình 14c ở 10 mốc.
+- **Cách chấm:** gộp mọi lần chạy của các máy mới, không gộp 3 máy cũ; báo trung vị, thấp nhất, cao nhất. Trung vị của mọi loại CPU vẫn được nêu bên cạnh.
