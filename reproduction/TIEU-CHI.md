@@ -56,3 +56,13 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 - **Cách làm và cách chấm:** 9 máy Linux x 3 lần, giống hệt lần đo chính thức, chỉ khác THP. Báo riêng thành loại máy "GitHub Linux, THP như Debian", không trộn với lần đo chính thức, và không bỏ lần nào.
 - **Chưa chắc:** tác giả có giữ mặc định của Debian không thì không kiểm tra được.
 - 17h01: thêm cùng phép đo đó (1 máy x 3 lần) trong máy ảo Linux trên máy Intel thế hệ 8, với cùng lý do. Kiểm tra gói nhân của Debian đã xong: `CONFIG_TRANSPARENT_HUGEPAGE_ALWAYS=y`.
+
+## Bổ sung lúc 20h21 ngày 29/12/2026 (giờ Việt Nam): Hình 14a, viết trước khi chạy
+Hình 14a là chỗ lệch lớn nhất còn lại: 437 đến 507 ms mỗi policy trên EPYC 7763, bài báo 526 đến 616 ms (trung vị 597 ms). Script gốc `policy_times.py` chạy một lần và vẽ đúng lần đó, còn chúng tôi chạy 10 lần trong cùng một tiến trình rồi lấy trung vị. Ba giả thuyết:
+1. **Lần chạy đầu của tiến trình chậm hơn các lần sau.** Khi đó số đúng để so là lần đầu của mỗi tiến trình mới.
+2. **Đồ thị `sdm.ttl` lúc đo lớn hơn bản công bố.** Mã của tác giả ghi thêm kế hoạch vào tệp này mỗi lần chạy. Thử ba bản mà chính tác giả đã commit: 21/11, 24/11 và 16/12/2024.
+3. **Trang nhớ lớn (THP) như Debian 12** làm đổi thời gian planner. Chưa biết theo chiều nào.
+
+Cách đo: 12 máy GitHub Linux, 10 vòng xen kẽ, mỗi lần một tiến trình mới, mọi loại CPU được giữ lại. **Số chính để chấm:** lần chạy đầu, đồ thị công bố cùng hình, THP theo mặc định của Ubuntu, trung vị của năm policy trên hình. Đạt nếu lệch không quá 5% so với 597 ms trên EPYC 7763. Các điều kiện còn lại chỉ để tìm nguyên nhân: dù cho số gần hơn cũng không thay số chính, vì không biết lúc vẽ hình tác giả dùng bản đồ thị nào.
+
+Bản chạy thử một vòng trên container (chỉ để kiểm tra script) cho thấy bản đồ thị 21/11 chỉ có P2 và bản 24/11 chỉ có P2, P3, P4, nên khi so các bản đồ thị chỉ so từng policy có mặt ở cả hai bên.

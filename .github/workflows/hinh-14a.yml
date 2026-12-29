@@ -1,0 +1,21 @@
+# Hình 14a: lần chạy đầu của tiến trình, cỡ đồ thị, trang nhớ lớn. Giả thuyết và cách chấm nằm ở cuối TIEU-CHI.md.
+name: hinh 14a, dieu kien do
+on:
+  push:
+    branches: [chung-minh]
+    paths: [".github/workflows/hinh-14a.yml"]
+permissions: {contents: write}
+defaults: {run: {shell: bash}}
+jobs:
+  h14a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {may: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/dung-python.sh ml
+      - name: Đo xen kẽ 10 vòng
+        run: |
+          O=$PWD/work/h14a-${{ matrix.may }}; mkdir -p $O; grep -m1 "model name" /proc/cpuinfo | tee $O/cpu.txt; export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w; cd reproduction/scripts; ../../work/ml/bin/python e34_fig14a_conditions.py $O 10 | tee $O/tom-tat.txt
+      - if: always()
+        run: bash .github/giu-lai.sh work/h14a-${{ matrix.may }}
