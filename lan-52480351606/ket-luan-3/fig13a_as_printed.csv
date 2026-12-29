@@ -1,0 +1,31 @@
+condition,commit,run,rows,udf_returned,fig13a_query,paper
+A,fe91780,1,671,true,true,false
+A,fe91780,2,671,true,true,false
+A,fe91780,3,671,true,true,false
+A,fe91780,4,671,true,no report stored,false
+A,fe91780,5,671,true,true,false
+A,fe91780,6,671,true,no report stored,false
+A,fe91780,7,671,true,true,false
+A,fe91780,8,671,true,no report stored,false
+A,fe91780,9,671,true,true,false
+A,fe91780,10,671,true,true,false
+B,fe91780,1,10736,false,false,false
+B,fe91780,2,10736,false,no report stored,false
+B,fe91780,3,10736,false,no report stored,false
+B,fe91780,4,10736,false,false,false
+B,fe91780,5,10736,false,false,false
+B,fe91780,6,10736,false,false,false
+B,fe91780,7,10736,false,false,false
+B,fe91780,8,10736,false,no report stored,false
+B,fe91780,9,10736,false,false,false
+B,fe91780,10,10736,false,false,false
+C,4819bfd,1,10736,true,True,false
+C,4819bfd,2,10736,true,True,false
+C,4819bfd,3,10736,true,True,false
+C,4819bfd,4,10736,true,True,false
+C,4819bfd,5,10736,true,True,false
+C,4819bfd,6,10736,true,True,false
+C,4819bfd,7,10736,true,True,false
+C,4819bfd,8,10736,true,True,false
+C,4819bfd,9,10736,true,True,false
+C,4819bfd,10,10736,true,True,false
