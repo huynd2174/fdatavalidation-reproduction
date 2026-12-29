@@ -13,13 +13,13 @@ Mọi lần chạy dưới đây chạy trên máy của GitHub, nhật ký ai c
 | Con số | Bài báo | Ba máy EPYC 7763 mới, trung vị (thấp nhất đến cao nhất) | Lệch |
 |---|---|---|---|
 | Hình 14c, 30 data product | 30,7 s | 30,2 s (28,7 đến 33,5) | −2% |
-| Hình 14c, 60 data product | 129,5 s | 125,0 s (120,3 đến 126,1) | −3% |
+| Hình 14c, 60 data product | 129,5 s | 125,0 s (120,3 đến 126,1) | −4% |
 | Hình 14c, 90 data product | 307,8 s | 295,0 s (290,8 đến 310,3) | −4% |
 | Hình 14b, nhanh hơn bao nhiêu lần, 343.552 dòng | 1.782 lần | 1.746 lần (1.604 đến 1.812, 9 lần chạy) | −2% |
 | Hình 14b, RDFValidator, 343.552 dòng | 793,9 s | 668,2 s (659,8 đến 690,0) | −16% |
 | Hình 14b, framework, 343.552 dòng | 0,445 s | 0,382 s (0,376 đến 0,415) | −14% |
 | Hình 14b, framework, 21.987.328 dòng | 27,6 s | 25,3 s (24,9 đến 25,7) | −8% |
-| Hình 14a, planner mỗi policy | 526 đến 616 ms | 437 đến 507 ms (trung vị từng máy, từng policy) | khoảng −20% |
+| Hình 14a, planner mỗi policy | 526 đến 616 ms | 437 đến 507 ms (trung vị từng máy, từng policy); trung vị mỗi máy 463, 442, 443 ms | −22% đến −26% so với trung vị 597 ms |
 
 ![Hình 14c](results/chung_minh/hinh/so_sanh_14c_epyc7763.png)
 
@@ -77,9 +77,9 @@ Trong từng cặp cùng phiên, cùng vòng, bản Python của tác giả làm
 
 - **Máy Intel thế hệ 8 (macOS):** cùng thế hệ CPU với laptop của tác giả nhưng dao động rất mạnh (tỉ số từ 558 đến 2.882 lần trong 9 lần chạy), nên chúng tôi không dùng nó làm bằng chứng. Chậm hơn bài báo khoảng 1,7 lần ở RDFValidator và 1,5 lần ở Hình 14c.
 - **Máy ảo Linux trên máy Intel đó:** quá chậm để dùng. Lần chạy duy nhất của framework mất 6,7 s ở 343.552 dòng và 3.372 s ở 21.987.328 dòng (bài báo 0,445 và 27,6 s), và RDFValidator chưa xong khi hết giới hạn 260 phút. Tệp thô: `results/chung_minh/may_ao/`. Hai lần chạy còn lại (Hình 14a và 14c; bật trang nhớ lớn) chưa có kết quả lúc 20h40 ngày 29/12/2026.
-- **Hình 14a** chưa khớp ở mọi loại máy: máy Linux của GitHub nhanh hơn bài báo khoảng 20% đến 58%, máy macOS chậm hơn khoảng 1,7 lần. Riêng Kaggle A (đo ngày 24/12) cho 538 đến 642 ms, gần bài báo nhất, nhưng Kaggle A lại lệch ở các hình khác.
+- **Hình 14a** chưa khớp ở mọi loại máy: máy Linux của GitHub nhanh hơn bài báo khoảng 17% đến 58% (trung vị từng máy, tính cả 12 máy đo thêm bên dưới), máy macOS chậm hơn khoảng 1,7 lần. Riêng Kaggle A (đo ngày 24/12) cho 538 đến 642 ms, gần bài báo nhất, nhưng Kaggle A lại lệch ở các hình khác.
 
-**Đi tìm nguyên nhân của Hình 14a.** Trên EPYC 7763, Hình 14c lệch 4% mà Hình 14a lệch hơn 20%, nên tốc độ máy không đủ để giải thích. Ba giả thuyết được viết trước, rồi đo xen kẽ 10 vòng trên 12 máy, mỗi lần một tiến trình mới (`e34_fig14a_conditions.py`, `e35_fig14a_effects.py`, `results/chung_minh/fig14a_conditions_effects.csv`):
+**Đi tìm nguyên nhân của Hình 14a.** Trên EPYC 7763, Hình 14c lệch 2% đến 4% mà Hình 14a lệch 22% đến 26%, nên tốc độ máy không đủ để giải thích. Ba giả thuyết được viết trước, rồi đo xen kẽ 10 vòng trên 12 máy, mỗi lần một tiến trình mới (`e34_fig14a_conditions.py`, `e35_fig14a_effects.py`, `results/chung_minh/fig14a_conditions_effects.csv`):
 
 | Giả thuyết | Thời gian planner thay đổi thế nào, trung vị (thấp nhất đến cao nhất) | Kết luận |
 |---|---|---|
@@ -87,7 +87,7 @@ Trong từng cặp cùng phiên, cùng vòng, bản Python của tác giả làm
 | Đồ thị lúc đo lớn hơn bản công bố | đồ thị 16/12/2024, nhiều bộ ba hơn 1,5 lần: 1,01 (0,99 đến 1,03); 24/11/2024: 0,90 (0,85 đến 0,94); 21/11/2024: 0,94 (0,85 đến 1,01) | Không phải |
 | Trang nhớ lớn như Debian 12 | 1,01 (0,99 đến 1,03) | Không phải |
 
-Số chính, lần chạy đầu trên bốn máy EPYC 7763, có trung vị 467 ms (451 đến 498), thấp hơn 22% so với 597 ms của bài báo. Tiêu chí 5% **không đạt**. Nguyên nhân của phần còn lại chưa biết. Tác giả chỉ chạy một lần, và log của họ trong tháng 12/2024 ghi RAM đã dùng 84% và 92%, nên máy đang bận là một khả năng, nhưng chúng tôi không kiểm tra được.
+Số chính, lần chạy đầu trên bốn máy EPYC 7763, có trung vị 467 ms (451 đến 498), thấp hơn 22% so với 597 ms của bài báo. Tiêu chí 5% **không đạt**. Con số này khác các số 463, 442, 443 ms ở bảng đầu trang vì hai phép đo khác nhau: ở đây là bốn máy khác và chỉ lấy lần chạy đầu của mỗi tiến trình mới, còn ở bảng đầu trang là ba máy xác nhận, lấy trung vị 10 lần chạy liền trong một tiến trình, nên phần lớn là các lần chạy sau, vốn nhanh hơn. Nguyên nhân của phần còn lại chưa biết. Tác giả chỉ chạy một lần, và log của họ trong tháng 12/2024 ghi RAM đã dùng 84% và 92%, nên máy đang bận là một khả năng, nhưng chúng tôi không kiểm tra được.
 - **Hình 13a:** false chỉ xuất hiện khi chạy mã ngày 21/11/2024 trên dữ liệu nhân bản 16 lần (18/30 lần; 12 lần còn lại không ghi báo cáo). Trên dữ liệu gốc không lần nào false.
 
 Tính lại: `scripts/e29_verdicts.py`, `e31_every_point.py`, `e33_added_runs.py`, `e30_figures.py`.
