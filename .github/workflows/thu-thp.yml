@@ -1,0 +1,24 @@
+# Giả thuyết: laptop của tác giả chạy Debian 12, nhân mặc định bật trang nhớ lớn (THP) cho mọi tiến trình; Ubuntu của GitHub chỉ bật khi chương trình xin. Đo xen kẽ hai chế độ trên cùng một máy.
+name: thu trang nho lon
+on:
+  push:
+    branches: [chung-minh]
+    paths: [".github/workflows/thu-thp.yml"]
+permissions: {contents: write}
+defaults: {run: {shell: bash}}
+jobs:
+  thp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {may: [1, 2]}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/dung-python.sh
+      - name: Đo xen kẽ, 4 vòng, mỗi vòng một lần cho mỗi chế độ, đổi thứ tự sau mỗi vòng
+        run: |
+          O=$PWD/work/thp-${{ matrix.may }}; mkdir -p $O; T=/sys/kernel/mm/transparent_hugepage; cat $T/enabled $T/defrag | tee $O/mac-dinh.txt; grep -i TRANSPARENT_HUGEPAGE /boot/config-$(uname -r) | tee -a $O/mac-dinh.txt
+          export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w; cd reproduction/scripts
+          for v in 1 2 3 4; do [ $((v % 2)) = 1 ] && M="madvise always" || M="always madvise"
+            for m in $M; do echo $m | sudo tee $T/enabled >/dev/null; echo "vong $v che do $m: $(cat $T/enabled)" | tee -a $O/mac-dinh.txt; GITHUB_STEP_SUMMARY= ../../work/main/bin/python e27_original_scripts.py $O/$m-$v 1 12 8; done; done
+      - if: always()
+        run: bash .github/giu-lai.sh work/thp-${{ matrix.may }}
