@@ -38,4 +38,4 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 
 ## Ghi thêm sau khi bắt đầu đo
 - 15h45 ngày 29/12/2026: job máy ảo Linux trên máy Intel (lần chạy 52480351688) hỏng vì hạ tầng: Homebrew cài máy ảo quá 25 phút, chưa đo được điểm nào. Chạy lại với bản dựng sẵn của Lima, tham số đo giữ nguyên.
-- 16h08 ngày 29/12/2026: lần chạy thứ hai (52484538454) cũng hỏng vì hạ tầng: máy ảo khởi động được, nhưng biên dịch Python bên trong bị lỗi, chưa đo được điểm nào. Chạy lại lần ba với bản Python dựng trên máy Linux của GitHub (cùng công thức) rồi chép vào, tham số đo giữ nguyên.
+- 16h03 ngày 29/12/2026: lần chạy thứ hai (52484538454) cũng hỏng vì hạ tầng: máy ảo khởi động được, nhưng biên dịch Python bên trong bị lỗi, chưa đo được điểm nào. Chạy lại lần ba với bản Python dựng trên máy Linux của GitHub (cùng công thức) rồi chép vào, tham số đo giữ nguyên.
