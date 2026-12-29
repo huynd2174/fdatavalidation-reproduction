@@ -1,0 +1,99 @@
+# Chạy lại thực nghiệm của bài báo từ đầu trên máy của GitHub. Nhật ký công khai; mọi kết quả được giữ ở nhánh ket-qua-chung-minh, kể cả khi hỏng.
+name: chung minh
+on:
+  push:
+    branches: [chung-minh]
+    paths: [".github/chay.env"]
+permissions: {contents: write}
+env: {MPLBACKEND: Agg, PYTHONUNBUFFERED: "1"}
+defaults: {run: {shell: bash}}
+jobs:
+  hinh-14b-linux:
+    strategy: {fail-fast: false, matrix: {may: [1, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dựng Python như của tác giả
+        run: bash .github/dung-python.sh
+      - name: Chạy hai script gốc của tác giả
+        run: |
+          . .github/chay.env; export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w; O=$PWD/work/14b-linux-${{ matrix.may }}
+          cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py $O $REPS $NF $NS
+      - if: always()
+        run: bash .github/giu-lai.sh work/14b-linux-${{ matrix.may }}
+  hinh-14b-intel-the-he-8:
+    strategy: {fail-fast: false, matrix: {may: [1, 2, 3]}}
+    runs-on: macos-15-intel
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11.9"}
+      - run: pip install -q -r requirements/main.txt
+      - name: Chạy hai script gốc của tác giả
+        run: |
+          . .github/chay.env; export REPRO_WORK=$PWD/work/w; O=$PWD/work/14b-intel8-${{ matrix.may }}; mkdir -p $O
+          cd reproduction/scripts && python e27_original_scripts.py $O $REPS $NF $NS
+      - name: Hình 14a
+        if: always()
+        run: |
+          export REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/14b-intel8-${{ matrix.may }}; cd reproduction/scripts && E2_REPS=10 python e2_policy_times.py || true
+      - if: always()
+        run: bash .github/giu-lai.sh work/14b-intel8-${{ matrix.may }}
+  hinh-14b-intel-the-he-8-linux:
+    runs-on: macos-15-intel
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@v4
+      - name: Máy ảo Linux trên máy Intel thế hệ 8
+        run: |
+          brew install -q colima docker >/dev/null 2>&1; colima start --cpu 4 --memory 12 --disk 60 --vm-type vz || colima start --cpu 4 --memory 12 --disk 60 --vm-type qemu; docker run --rm ubuntu:24.04 sh -c 'uname -a; grep -m1 "model name" /proc/cpuinfo; free -g'
+      - name: Dựng Python như của tác giả, rồi chạy hai script gốc
+        run: |
+          . .github/chay.env; docker run --rm -v "$PWD":/src:ro -v "$PWD/work":/ra ubuntu:24.04 bash -c "cp -r /src /b && cd /b && rm -rf work && bash .github/dung-python.sh && export LD_LIBRARY_PATH=/b/work/fpy/flatpak/lib REPRO_WORK=/b/work/w PYTHONUNBUFFERED=1 && cd reproduction/scripts && ../../work/main/bin/python e27_original_scripts.py /b/work/14b-intel8-linux $REPS $NF $NS; cp -r /b/work/14b-intel8-linux /ra/"
+      - if: always()
+        run: bash .github/giu-lai.sh work/14b-intel8-linux
+  hinh-14c-linux:
+    strategy: {fail-fast: false, matrix: {may: [1, 2, 3]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/dung-python.sh
+      - name: Cả lưới của Hình 14c, lần lượt từng điểm
+        run: |
+          . .github/chay.env; export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/14c-linux-${{ matrix.may }}; mkdir -p $REPRO_OUT; grep -m1 "model name" /proc/cpuinfo | tee $REPRO_OUT/cpu.txt
+          cd reproduction/scripts && ../../work/main/bin/python e4_ecosystem.py grid $(seq -s, 1 $GRID) nov2024
+      - if: always()
+        run: bash .github/giu-lai.sh work/14c-linux-${{ matrix.may }}
+  hinh-14c-intel-the-he-8:
+    runs-on: macos-15-intel
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11.9"}
+      - run: pip install -q -r requirements/main.txt
+      - name: Hình 14c ở 10, 20, ... data product, hai lượt
+        run: |
+          . .github/chay.env; export REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/14c-intel8; mkdir -p $REPRO_OUT; sysctl -n machdep.cpu.brand_string | tee $REPRO_OUT/cpu.txt
+          cd reproduction/scripts && for r in 1 2; do python e4_ecosystem.py luot$r $(seq 10 10 $GRID | paste -sd, -) nov2024; done
+      - if: always()
+        run: bash .github/giu-lai.sh work/14c-intel8
+  bang-2-hinh-12-13-14a:
+    strategy: {fail-fast: false, matrix: {may: [1, 2, 3]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/dung-python.sh ml
+      - name: Bảng 2, Hình 12, Hình 13
+        run: |
+          . .github/chay.env; export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/ket-luan-${{ matrix.may }}; mkdir -p $REPRO_OUT; cd reproduction/scripts
+          ../../work/ml/bin/python e1_workflow.py patched 0; ../../work/main/bin/python e1b_fig13_paper.py; ../../work/main/bin/python e28_fig13a_as_printed.py $FIG13
+      - name: Hình 14a
+        run: |
+          export LD_LIBRARY_PATH=$PWD/work/fpy/flatpak/lib REPRO_WORK=$PWD/work/w REPRO_OUT=$PWD/work/ket-luan-${{ matrix.may }}; cd reproduction/scripts; E2_REPS=10 ../../work/ml/bin/python e2_policy_times.py
+      - if: always()
+        run: bash .github/giu-lai.sh work/ket-luan-${{ matrix.may }}
