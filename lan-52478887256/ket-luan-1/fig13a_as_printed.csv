@@ -1,0 +1,7 @@
+condition,commit,run,rows,udf_returned,fig13a_query,paper
+A,fe91780,1,671,true,no report stored,false
+A,fe91780,2,671,true,true,false
+B,fe91780,1,10736,false,false,false
+B,fe91780,2,10736,false,false,false
+C,4819bfd,1,10736,true,True,false
+C,4819bfd,2,10736,true,True,false
