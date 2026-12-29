@@ -48,3 +48,4 @@ Với xu hướng: hệ số góc log-log của thời gian theo cỡ dữ liệ
 - **Giả thuyết:** máy mới có cùng loại CPU cho tỉ số có trung vị lệch không quá 5% so với 1.782.
 - **Cách làm:** xin 12 máy GitHub; máy nào không phải EPYC 7763 thì dừng ngay và được ghi lại. Mỗi máy đúng loại chạy Hình 14b 3 lần, Hình 14a 10 lần và Hình 14c ở 10 mốc.
 - **Cách chấm:** gộp mọi lần chạy của các máy mới, không gộp 3 máy cũ; báo trung vị, thấp nhất, cao nhất. Trung vị của mọi loại CPU vẫn được nêu bên cạnh.
+- 16h48: đợt xin đầu chỉ có 1 trên 12 máy là EPYC 7763. Xin thêm từng đợt cho tới khi có ít nhất 3 máy đúng loại; chưa có số đo nào khi quyết định điều này.
